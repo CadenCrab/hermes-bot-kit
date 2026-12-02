@@ -43,6 +43,7 @@ import { RunningDot, UnreadDot } from './Unread'
 import { UnreadPills, useUnreadPill } from './UnreadPill'
 import { OverlayScroll } from './OverlayScroll'
 import { RoomsSection } from './Rooms'
+import { KitUsageChip } from './KitUsageChip'
 
 function useNow(ms = 30_000) {
   const [now, setNow] = React.useState(() => Date.now())
@@ -509,6 +510,7 @@ export function RosterPane() {
             {person.known ? <span className="account__name gbo-user-name">{person.name}</span> : null}
           </span>
         </div>
+        <KitUsageChip />
         {/* Only actions that really exist: Hermes Settings, when the host
             offers the plugin door to it. */}
         {canOpenSettings() ? (

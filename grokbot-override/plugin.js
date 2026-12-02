@@ -51970,6 +51970,16 @@ var ROSTER_CSS = (
 .gbo-meter-bar.is-high > span { background: var(--gbo-warning); }
 .gbo-status-meter { display: inline-flex; align-items: center; gap: 6px; font: 11px/16px var(--gbo-font); }
 .gbo-status-meter .gbo-meter-bar { width: 44px; height: 4px; }
+/* roster footer: with the usage chip, the avatar keeps its size and the name gives way */
+.gbo-roster-foot:has(.gbo-kit-usage) .account { flex: 0 0 auto; }
+.gbo-roster-foot:has(.gbo-kit-usage) .account__name { display: none; }
+.gbo-kit-usage { display: inline-flex; align-items: center; gap: 6px; min-width: 0; flex: 1 1 auto; justify-content: flex-start; height: 28px; padding: 0 8px; border: 0; border-radius: var(--radius-full, 999px); background: none; color: var(--color-text-secondary, inherit); font: 11px/16px var(--gbo-font); cursor: pointer; }
+.gbo-kit-usage:hover { background: var(--color-bg-hover, rgba(127,127,127,.12)); }
+.gbo-kit-usage-label { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font-variant-numeric: tabular-nums; }
+.gbo-kit-usage-dot { flex: none; width: 7px; height: 7px; border-radius: 50%; background: #8b8b8b; opacity: .6; }
+.gbo-kit-usage-dot.is-good { background: #8b5cf6; opacity: 1; }
+.gbo-kit-usage-dot.is-warn { background: #f59e0b; opacity: 1; }
+.gbo-kit-usage-dot.is-bad { background: #ef4444; opacity: 1; }
 
 /* bot screen: a near-black surround in both themes, the desk image centred
    and scaled to fit, and one white control pill centred just under it (Grok
@@ -64009,7 +64019,7 @@ function ChatWorkspace({ slot = mainSlot } = {}) {
 }
 
 // src/ui/Roster.tsx
-import * as React29 from "react";
+import * as React30 from "react";
 
 // src/core/person.js
 function initialsOf(name) {
@@ -64251,11 +64261,62 @@ function UnreadPills({ sides, jump }) {
   ] });
 }
 
-// src/ui/Roster.tsx
-import { Fragment as Fragment18, jsx as jsx31, jsxs as jsxs28 } from "react/jsx-runtime";
-function useNow(ms = 3e4) {
-  const [now, setNow] = React29.useState(() => Date.now());
+// src/ui/KitUsageChip.tsx
+import * as React29 from "react";
+
+// src/core/kitUsage.js
+var USAGE_EVENT_UPDATE = "hermes-bot-kit:usage-meter:update";
+var USAGE_EVENT_REQUEST = "hermes-bot-kit:usage-meter:request";
+var USAGE_EVENT_OPEN = "hermes-bot-kit:usage-meter:open";
+var TONES = /* @__PURE__ */ new Set(["good", "warn", "bad", "muted"]);
+function readUsageDetail(detail) {
+  if (!detail || typeof detail !== "object") return null;
+  const label = typeof detail.label === "string" ? detail.label.trim().slice(0, 120) : "";
+  if (!label) return null;
+  return { label, tone: TONES.has(detail.tone) ? detail.tone : "muted" };
+}
+
+// src/ui/KitUsageChip.tsx
+import { jsx as jsx31, jsxs as jsxs28 } from "react/jsx-runtime";
+function KitUsageChip() {
+  const [chip, setChip] = React29.useState(null);
   React29.useEffect(() => {
+    if (typeof window === "undefined") return;
+    const onUpdate = (e2) => setChip(readUsageDetail(e2.detail));
+    window.addEventListener(USAGE_EVENT_UPDATE, onUpdate);
+    try {
+      window.dispatchEvent(new CustomEvent(USAGE_EVENT_REQUEST));
+    } catch {
+    }
+    return () => window.removeEventListener(USAGE_EVENT_UPDATE, onUpdate);
+  }, []);
+  if (!chip) return null;
+  return /* @__PURE__ */ jsxs28(
+    "button",
+    {
+      type: "button",
+      className: "gbo-kit-usage",
+      title: `${chip.label} left. Click for details.`,
+      "aria-label": `Subscription usage: ${chip.label}`,
+      onClick: () => {
+        try {
+          window.dispatchEvent(new CustomEvent(USAGE_EVENT_OPEN));
+        } catch {
+        }
+      },
+      children: [
+        /* @__PURE__ */ jsx31("span", { className: `gbo-kit-usage-dot is-${chip.tone}`, "aria-hidden": "true" }),
+        /* @__PURE__ */ jsx31("span", { className: "gbo-kit-usage-label", children: chip.label })
+      ]
+    }
+  );
+}
+
+// src/ui/Roster.tsx
+import { Fragment as Fragment18, jsx as jsx32, jsxs as jsxs29 } from "react/jsx-runtime";
+function useNow(ms = 3e4) {
+  const [now, setNow] = React30.useState(() => Date.now());
+  React30.useEffect(() => {
     const id = setInterval(() => setNow(Date.now()), ms);
     return () => clearInterval(id);
   }, [ms]);
@@ -64270,8 +64331,8 @@ function BotRow({ bot, selected, working, livePreview, now, hidden = false }) {
   const age = at ? shortAge(at, now) : "";
   const attention = attentionFor(bot);
   const entries = botMenuEntries(bot);
-  return /* @__PURE__ */ jsxs28("div", { className: "gbo-row-wrap", children: [
-    /* @__PURE__ */ jsx31(ContextMenuFor, { entries, children: /* @__PURE__ */ jsxs28(
+  return /* @__PURE__ */ jsxs29("div", { className: "gbo-row-wrap", children: [
+    /* @__PURE__ */ jsx32(ContextMenuFor, { entries, children: /* @__PURE__ */ jsxs29(
       "button",
       {
         type: "button",
@@ -64281,32 +64342,32 @@ function BotRow({ bot, selected, working, livePreview, now, hidden = false }) {
         onClick: () => selectBot(bot),
         onPointerEnter: () => warmBot(bot),
         children: [
-          /* @__PURE__ */ jsxs28("span", { className: "bot-row__avatar gbo-row-face", children: [
-            /* @__PURE__ */ jsx31(BotAvatar, { shapeKey: rowKey(bot), name: bot.name, meta, size: 40, working }),
-            /* @__PURE__ */ jsx31(RunningDot, { bot })
+          /* @__PURE__ */ jsxs29("span", { className: "bot-row__avatar gbo-row-face", children: [
+            /* @__PURE__ */ jsx32(BotAvatar, { shapeKey: rowKey(bot), name: bot.name, meta, size: 40, working }),
+            /* @__PURE__ */ jsx32(RunningDot, { bot })
           ] }),
-          /* @__PURE__ */ jsxs28("span", { className: "bot-row__text gbo-row-main", children: [
-            /* @__PURE__ */ jsxs28("span", { className: "gbo-row-line", children: [
-              /* @__PURE__ */ jsx31("span", { className: "bot-row__name gbo-row-name", children: name }),
-              meta?.pinned ? /* @__PURE__ */ jsx31(IconPin, {}) : null,
-              hidden ? /* @__PURE__ */ jsx31("span", { className: "gbo-row-flag", title: "Hidden from the roster", children: /* @__PURE__ */ jsx31(IconEyeOff, {}) }) : null,
-              attention ? /* @__PURE__ */ jsx31("span", { className: "gbo-attn", role: "img", "aria-label": "needs attention", title: botAttentionHint(attention.reason), children: /* @__PURE__ */ jsx31(IconWarn, {}) }) : null
+          /* @__PURE__ */ jsxs29("span", { className: "bot-row__text gbo-row-main", children: [
+            /* @__PURE__ */ jsxs29("span", { className: "gbo-row-line", children: [
+              /* @__PURE__ */ jsx32("span", { className: "bot-row__name gbo-row-name", children: name }),
+              meta?.pinned ? /* @__PURE__ */ jsx32(IconPin, {}) : null,
+              hidden ? /* @__PURE__ */ jsx32("span", { className: "gbo-row-flag", title: "Hidden from the roster", children: /* @__PURE__ */ jsx32(IconEyeOff, {}) }) : null,
+              attention ? /* @__PURE__ */ jsx32("span", { className: "gbo-attn", role: "img", "aria-label": "needs attention", title: botAttentionHint(attention.reason), children: /* @__PURE__ */ jsx32(IconWarn, {}) }) : null
             ] }),
-            /* @__PURE__ */ jsx31("span", { className: `bot-row__preview gbo-row-preview${working ? " is-working" : ""}`, children: line })
+            /* @__PURE__ */ jsx32("span", { className: `bot-row__preview gbo-row-preview${working ? " is-working" : ""}`, children: line })
           ] }),
-          /* @__PURE__ */ jsx31(UnreadDot, { bot })
+          /* @__PURE__ */ jsx32(UnreadDot, { bot })
         ]
       }
     ) }),
-    /* @__PURE__ */ jsx31(MenuButton, { entries, label: `Actions for ${name}`, className: "icon-btn gbo-row-more" })
+    /* @__PURE__ */ jsx32(MenuButton, { entries, label: `Actions for ${name}`, className: "icon-btn gbo-row-more" })
   ] });
 }
 function SectionNameField({ initial = "", label, onCommit, onCancel }) {
-  const [value, setValue] = React29.useState(initial);
-  const ref = React29.useRef(null);
-  const done = React29.useRef(false);
-  const mountedAt = React29.useRef(Date.now());
-  React29.useEffect(() => {
+  const [value, setValue] = React30.useState(initial);
+  const ref = React30.useRef(null);
+  const done = React30.useRef(false);
+  const mountedAt = React30.useRef(Date.now());
+  React30.useEffect(() => {
     const focus = () => {
       if (done.current) return;
       ref.current?.focus();
@@ -64323,7 +64384,7 @@ function SectionNameField({ initial = "", label, onCommit, onCancel }) {
     if (save && name) onCommit(name);
     else onCancel();
   };
-  return /* @__PURE__ */ jsx31("div", { className: "gbo-section-edit", children: /* @__PURE__ */ jsx31(
+  return /* @__PURE__ */ jsx32("div", { className: "gbo-section-edit", children: /* @__PURE__ */ jsx32(
     "input",
     {
       ref,
@@ -64357,7 +64418,7 @@ function PinnedBot({ bot, size, selected, working }) {
   const meta = metaFor(bot);
   const name = displayName(bot, meta);
   const dim = sourceUnreachable(bot);
-  return /* @__PURE__ */ jsx31("div", { className: "gbo-pin-wrap", children: /* @__PURE__ */ jsx31(ContextMenuFor, { entries: botMenuEntries(bot), children: /* @__PURE__ */ jsxs28(
+  return /* @__PURE__ */ jsx32("div", { className: "gbo-pin-wrap", children: /* @__PURE__ */ jsx32(ContextMenuFor, { entries: botMenuEntries(bot), children: /* @__PURE__ */ jsxs29(
     "button",
     {
       type: "button",
@@ -64367,18 +64428,18 @@ function PinnedBot({ bot, size, selected, working }) {
       onClick: () => selectBot(bot),
       onPointerEnter: () => warmBot(bot),
       children: [
-        /* @__PURE__ */ jsxs28("span", { className: "pinned__avatar gbo-row-face gbo-pin-face", children: [
-          /* @__PURE__ */ jsx31(BotAvatar, { shapeKey: rowKey(bot), name: bot.name, meta, size, working }),
-          /* @__PURE__ */ jsx31(RunningDot, { bot }),
-          /* @__PURE__ */ jsx31(UnreadDot, { bot })
+        /* @__PURE__ */ jsxs29("span", { className: "pinned__avatar gbo-row-face gbo-pin-face", children: [
+          /* @__PURE__ */ jsx32(BotAvatar, { shapeKey: rowKey(bot), name: bot.name, meta, size, working }),
+          /* @__PURE__ */ jsx32(RunningDot, { bot }),
+          /* @__PURE__ */ jsx32(UnreadDot, { bot })
         ] }),
-        /* @__PURE__ */ jsx31("span", { className: "pinned__label gbo-pin-name", children: name })
+        /* @__PURE__ */ jsx32("span", { className: "pinned__label gbo-pin-name", children: name })
       ]
     }
   ) }) });
 }
 function useRosterShown(ref) {
-  React29.useEffect(() => {
+  React30.useEffect(() => {
     app.rosterShown.set(true);
     const el = ref.current;
     const RO = globalThis.ResizeObserver;
@@ -64395,7 +64456,7 @@ function useRosterShown(ref) {
 }
 var NAV_KEYS = /* @__PURE__ */ new Set(["Tab", "ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight", "Home", "End"]);
 function usePointerMode(ref) {
-  React29.useEffect(() => {
+  React30.useEffect(() => {
     const el = ref.current;
     const doc = el?.ownerDocument;
     if (!el || !doc) return;
@@ -64428,11 +64489,11 @@ function RosterPane() {
   const sectionEdit = useStore(roster2.sectionEdit);
   const sectionDelete = useStore(roster2.sectionDelete);
   const person = footerPerson(useStore(app.userName));
-  React29.useEffect(() => loadUserName(), []);
-  const [searching, setSearching] = React29.useState(false);
+  React30.useEffect(() => loadUserName(), []);
+  const [searching, setSearching] = React30.useState(false);
   const now = useNow();
-  const rootRef = React29.useRef(null);
-  const scrollRef = React29.useRef(null);
+  const rootRef = React30.useRef(null);
+  const scrollRef = React30.useRef(null);
   const unreadPill = useUnreadPill(scrollRef);
   useRosterShown(rootRef);
   usePointerMode(rootRef);
@@ -64447,7 +64508,7 @@ function RosterPane() {
   const hiddenListed = pinned ? withoutPinned(view.hidden, pinned, rowKey) : view.hidden;
   const list = buildSections(listed, { metaFor, sections: ownSections, query: "", keepEmpty: !view.hasConstraint });
   const ownCount = list.filter((section) => section.own).length;
-  const newSectionField = sectionEdit?.kind === "new" ? /* @__PURE__ */ jsx31(
+  const newSectionField = sectionEdit?.kind === "new" ? /* @__PURE__ */ jsx32(
     SectionNameField,
     {
       label: "New section name",
@@ -64472,7 +64533,7 @@ function RosterPane() {
   const chatKey = chat ? rowKey(chat.bot) : "";
   const row = (bot, hidden = false) => {
     const key = rowKey(bot);
-    return /* @__PURE__ */ jsx31(
+    return /* @__PURE__ */ jsx32(
       BotRow,
       {
         bot,
@@ -64486,12 +64547,12 @@ function RosterPane() {
     );
   };
   const showSearchBox = searching || Boolean(query) || Boolean(view.showFilters && view.activeFilterCount);
-  return /* @__PURE__ */ jsxs28("div", { "data-gbo-root": "", className: "sidebar gbo-roster", ref: rootRef, children: [
-    /* @__PURE__ */ jsxs28("div", { className: "sidebar__titlebar gbo-roster-top", children: [
-      /* @__PURE__ */ jsx31("h2", { className: "gbo-roster-title", children: "Bots" }),
-      /* @__PURE__ */ jsxs28("div", { className: "sidebar__controls", children: [
-        canToggleSidebar() ? /* @__PURE__ */ jsx31("button", { type: "button", className: "icon-btn icon-btn--plain", title: "Hide sidebar (⌘B)", "aria-label": "Hide sidebar", onClick: () => void toggleSidebar(), children: /* @__PURE__ */ jsx31(IconSidebar, {}) }) : null,
-        /* @__PURE__ */ jsx31(
+  return /* @__PURE__ */ jsxs29("div", { "data-gbo-root": "", className: "sidebar gbo-roster", ref: rootRef, children: [
+    /* @__PURE__ */ jsxs29("div", { className: "sidebar__titlebar gbo-roster-top", children: [
+      /* @__PURE__ */ jsx32("h2", { className: "gbo-roster-title", children: "Bots" }),
+      /* @__PURE__ */ jsxs29("div", { className: "sidebar__controls", children: [
+        canToggleSidebar() ? /* @__PURE__ */ jsx32("button", { type: "button", className: "icon-btn icon-btn--plain", title: "Hide sidebar (⌘B)", "aria-label": "Hide sidebar", onClick: () => void toggleSidebar(), children: /* @__PURE__ */ jsx32(IconSidebar, {}) }) : null,
+        /* @__PURE__ */ jsx32(
           "button",
           {
             type: "button",
@@ -64503,15 +64564,15 @@ function RosterPane() {
               setSearching((v) => !v);
               if (showSearchBox) app.query.set("");
             },
-            children: /* @__PURE__ */ jsx31(IconSearch, {})
+            children: /* @__PURE__ */ jsx32(IconSearch, {})
           }
         ),
-        /* @__PURE__ */ jsx31(MenuButton, { entries: newMenuEntries(), label: "New bot or group", className: "icon-btn", children: /* @__PURE__ */ jsx31(IconPlus, {}) })
+        /* @__PURE__ */ jsx32(MenuButton, { entries: newMenuEntries(), label: "New bot or group", className: "icon-btn", children: /* @__PURE__ */ jsx32(IconPlus, {}) })
       ] })
     ] }),
-    showSearchBox ? /* @__PURE__ */ jsx31("div", { className: "gbo-search-row", children: /* @__PURE__ */ jsxs28("label", { className: "text-input gbo-search", children: [
-      /* @__PURE__ */ jsx31(IconSearch, {}),
-      /* @__PURE__ */ jsx31(
+    showSearchBox ? /* @__PURE__ */ jsx32("div", { className: "gbo-search-row", children: /* @__PURE__ */ jsxs29("label", { className: "text-input gbo-search", children: [
+      /* @__PURE__ */ jsx32(IconSearch, {}),
+      /* @__PURE__ */ jsx32(
         "input",
         {
           autoFocus: searching,
@@ -64526,56 +64587,56 @@ function RosterPane() {
           }
         }
       ),
-      view.showFilters ? /* @__PURE__ */ jsxs28("span", { className: "gbo-search-filter", children: [
-        /* @__PURE__ */ jsx31(
+      view.showFilters ? /* @__PURE__ */ jsxs29("span", { className: "gbo-search-filter", children: [
+        /* @__PURE__ */ jsx32(
           MenuButton,
           {
             entries: filterMenuEntries(view, groupCount),
             label: view.activeFilterCount ? `Filter roster, ${view.activeFilterCount} active` : "Filter roster",
             className: `icon-btn icon-btn--plain${view.activeFilterCount ? " has-filters" : ""}`,
-            children: /* @__PURE__ */ jsx31(IconFilter, {})
+            children: /* @__PURE__ */ jsx32(IconFilter, {})
           }
         ),
-        view.activeFilterCount ? /* @__PURE__ */ jsx31("span", { className: "gbo-filter-count", children: view.activeFilterCount }) : null
+        view.activeFilterCount ? /* @__PURE__ */ jsx32("span", { className: "gbo-filter-count", children: view.activeFilterCount }) : null
       ] }) : null
     ] }) }) : null,
-    unreachable2.length ? /* @__PURE__ */ jsxs28("div", { className: "gbo-source-retry", role: "status", children: [
-      /* @__PURE__ */ jsx31(IconWarn, {}),
-      /* @__PURE__ */ jsx31("span", { children: unreachable2.length === 1 ? `${unreachable2[0].label || unreachable2[0].connectionId} is not reachable` : `${unreachable2.length} connections are not reachable` }),
-      /* @__PURE__ */ jsx31("button", { type: "button", className: "gbo-link-btn", disabled: retrying, onClick: () => void retrySources(), children: retrying ? "Retrying…" : "Retry" })
+    unreachable2.length ? /* @__PURE__ */ jsxs29("div", { className: "gbo-source-retry", role: "status", children: [
+      /* @__PURE__ */ jsx32(IconWarn, {}),
+      /* @__PURE__ */ jsx32("span", { children: unreachable2.length === 1 ? `${unreachable2[0].label || unreachable2[0].connectionId} is not reachable` : `${unreachable2.length} connections are not reachable` }),
+      /* @__PURE__ */ jsx32("button", { type: "button", className: "gbo-link-btn", disabled: retrying, onClick: () => void retrySources(), children: retrying ? "Retrying…" : "Retry" })
     ] }) : null,
-    /* @__PURE__ */ jsxs28(
+    /* @__PURE__ */ jsxs29(
       OverlayScroll,
       {
         wrapClassName: "gbo-roster-scroll",
         className: "sidebar__scroll gbo-roster-list",
         role: "list",
         scrollRef,
-        before: /* @__PURE__ */ jsx31(UnreadPills, { sides: unreadPill.sides, jump: unreadPill.jump }),
+        before: /* @__PURE__ */ jsx32(UnreadPills, { sides: unreadPill.sides, jump: unreadPill.jump }),
         children: [
-          pinned?.shown.length ? /* @__PURE__ */ jsx31("div", { className: `pinned gbo-pins is-${pinned.shown.length}`, role: "group", "aria-label": "Pinned bots", children: pinned.shown.map((bot) => {
+          pinned?.shown.length ? /* @__PURE__ */ jsx32("div", { className: `pinned gbo-pins is-${pinned.shown.length}`, role: "group", "aria-label": "Pinned bots", children: pinned.shown.map((bot) => {
             const key = rowKey(bot);
-            return /* @__PURE__ */ jsx31(PinnedBot, { bot, size: PIN_AVATAR[pinned.shown.length - 1], selected: key === selectedKey, working: key === workingKey }, key);
+            return /* @__PURE__ */ jsx32(PinnedBot, { bot, size: PIN_AVATAR[pinned.shown.length - 1], selected: key === selectedKey, working: key === workingKey }, key);
           }) }) : null,
-          roster.rows.length === 0 ? /* @__PURE__ */ jsx31("div", { className: "gbo-roster-empty", children: roster.origin === "none" && !roster.error ? "Loading bots…" : roster.error ? /* @__PURE__ */ jsxs28("div", { className: "gbo-empty-card", children: [
-            /* @__PURE__ */ jsxs28("span", { children: [
+          roster.rows.length === 0 ? /* @__PURE__ */ jsx32("div", { className: "gbo-roster-empty", children: roster.origin === "none" && !roster.error ? "Loading bots…" : roster.error ? /* @__PURE__ */ jsxs29("div", { className: "gbo-empty-card", children: [
+            /* @__PURE__ */ jsxs29("span", { children: [
               "Could not load bots: ",
               roster.error
             ] }),
-            /* @__PURE__ */ jsxs28("button", { type: "button", className: "gbo-btn is-small", disabled: retrying, onClick: () => void retrySources(), children: [
-              /* @__PURE__ */ jsx31(IconRefresh, {}),
+            /* @__PURE__ */ jsxs29("button", { type: "button", className: "gbo-btn is-small", disabled: retrying, onClick: () => void retrySources(), children: [
+              /* @__PURE__ */ jsx32(IconRefresh, {}),
               retrying ? "Retrying…" : "Retry now"
             ] })
-          ] }) : "No bots yet." }) : view.allHidden && !hiddenExpanded ? /* @__PURE__ */ jsxs28("div", { className: "gbo-empty-card", children: [
-            /* @__PURE__ */ jsx31("strong", { children: "All bots are hidden" }),
-            /* @__PURE__ */ jsx31("span", { children: "Hidden bots keep working; they are just not listed." }),
-            /* @__PURE__ */ jsx31("button", { type: "button", className: "gbo-btn is-small", onClick: () => roster2.hiddenExpanded.set(true), children: "Show hidden" })
-          ] }) : list.length === 0 && hiddenListed.length === 0 && !pinned?.shown.length ? filters.kind === "groups" ? null : /* @__PURE__ */ jsx31("div", { className: "gbo-roster-empty", role: "status", children: query ? `No bot matches “${query}”.` : "No bot matches these filters." }) : /* @__PURE__ */ jsxs28(Fragment18, { children: [
+          ] }) : "No bots yet." }) : view.allHidden && !hiddenExpanded ? /* @__PURE__ */ jsxs29("div", { className: "gbo-empty-card", children: [
+            /* @__PURE__ */ jsx32("strong", { children: "All bots are hidden" }),
+            /* @__PURE__ */ jsx32("span", { children: "Hidden bots keep working; they are just not listed." }),
+            /* @__PURE__ */ jsx32("button", { type: "button", className: "gbo-btn is-small", onClick: () => roster2.hiddenExpanded.set(true), children: "Show hidden" })
+          ] }) : list.length === 0 && hiddenListed.length === 0 && !pinned?.shown.length ? filters.kind === "groups" ? null : /* @__PURE__ */ jsx32("div", { className: "gbo-roster-empty", role: "status", children: query ? `No bot matches “${query}”.` : "No bot matches these filters." }) : /* @__PURE__ */ jsxs29(Fragment18, { children: [
             ownCount === 0 ? newSectionField : null,
             list.map((section, index) => {
               const isCollapsed = section.own ? section.collapsed : collapsed.includes(section.name);
               const renaming = section.own && sectionEdit?.kind === "rename" && sectionEdit.id === section.id;
-              const head = renaming ? /* @__PURE__ */ jsx31(
+              const head = renaming ? /* @__PURE__ */ jsx32(
                 SectionNameField,
                 {
                   initial: section.name,
@@ -64586,7 +64647,7 @@ function RosterPane() {
                   },
                   onCancel: () => roster2.sectionEdit.set(null)
                 }
-              ) : section.own || list.length > 1 || section.name !== "Unassigned" ? /* @__PURE__ */ jsx31(ContextMenuFor, { entries: sectionMenuEntries(section), children: /* @__PURE__ */ jsxs28(
+              ) : section.own || list.length > 1 || section.name !== "Unassigned" ? /* @__PURE__ */ jsx32(ContextMenuFor, { entries: sectionMenuEntries(section), children: /* @__PURE__ */ jsxs29(
                 "button",
                 {
                   type: "button",
@@ -64594,22 +64655,22 @@ function RosterPane() {
                   "aria-expanded": !isCollapsed,
                   onClick: () => section.own ? toggleOwnSection(section.id) : toggleSection(section.name),
                   children: [
-                    /* @__PURE__ */ jsx31(IconChevronDown, {}),
+                    /* @__PURE__ */ jsx32(IconChevronDown, {}),
                     section.name,
-                    /* @__PURE__ */ jsx31("span", { className: "gbo-count", children: section.bots.length })
+                    /* @__PURE__ */ jsx32("span", { className: "gbo-count", children: section.bots.length })
                   ]
                 }
               ) }) : null;
-              return /* @__PURE__ */ jsxs28(React29.Fragment, { children: [
-                /* @__PURE__ */ jsxs28("div", { role: "group", "aria-label": section.name, className: "bot-list", children: [
+              return /* @__PURE__ */ jsxs29(React30.Fragment, { children: [
+                /* @__PURE__ */ jsxs29("div", { role: "group", "aria-label": section.name, className: "bot-list", children: [
                   head,
                   isCollapsed ? null : section.bots.map((bot) => row(bot))
                 ] }),
                 section.own && index === ownCount - 1 ? newSectionField : null
               ] }, section.own ? `own:${section.id}` : `default:${section.name}`);
             }),
-            view.showHiddenSection ? /* @__PURE__ */ jsxs28("div", { role: "group", "aria-label": "Hidden", className: "bot-list gbo-hidden-head", children: [
-              /* @__PURE__ */ jsxs28(
+            view.showHiddenSection ? /* @__PURE__ */ jsxs29("div", { role: "group", "aria-label": "Hidden", className: "bot-list gbo-hidden-head", children: [
+              /* @__PURE__ */ jsxs29(
                 "button",
                 {
                   type: "button",
@@ -64618,29 +64679,30 @@ function RosterPane() {
                   disabled: view.hasConstraint,
                   onClick: () => roster2.hiddenExpanded.set(!hiddenExpanded),
                   children: [
-                    /* @__PURE__ */ jsx31(IconChevronDown, {}),
+                    /* @__PURE__ */ jsx32(IconChevronDown, {}),
                     "Hidden",
-                    /* @__PURE__ */ jsx31("span", { className: "gbo-count", children: view.hasConstraint ? view.hidden.length : view.hiddenCount })
+                    /* @__PURE__ */ jsx32("span", { className: "gbo-count", children: view.hasConstraint ? view.hidden.length : view.hiddenCount })
                   ]
                 }
               ),
-              view.showHiddenRows ? hiddenListed.length ? hiddenListed.map((bot) => row(bot, true)) : /* @__PURE__ */ jsx31("div", { className: "gbo-roster-empty", children: "No hidden bot matches." }) : null
+              view.showHiddenRows ? hiddenListed.length ? hiddenListed.map((bot) => row(bot, true)) : /* @__PURE__ */ jsx32("div", { className: "gbo-roster-empty", children: "No hidden bot matches." }) : null
             ] }) : null
           ] }),
-          showGroups ? /* @__PURE__ */ jsx31(RoomsSection, { query }) : null
+          showGroups ? /* @__PURE__ */ jsx32(RoomsSection, { query }) : null
         ]
       }
     ),
-    /* @__PURE__ */ jsxs28("div", { className: "sidebar__footer gbo-roster-foot", title: roster.rows.length ? `${roster.rows.length} bots` : void 0, children: [
-      /* @__PURE__ */ jsx31("div", { className: "sidebar__fade" }),
-      /* @__PURE__ */ jsx31("div", { className: "account", children: /* @__PURE__ */ jsxs28("span", { className: "account__btn", children: [
-        /* @__PURE__ */ jsx31("span", { className: "account__initials gbo-user-dot", "aria-hidden": "true", children: person.initials }),
-        person.known ? /* @__PURE__ */ jsx31("span", { className: "account__name gbo-user-name", children: person.name }) : null
+    /* @__PURE__ */ jsxs29("div", { className: "sidebar__footer gbo-roster-foot", title: roster.rows.length ? `${roster.rows.length} bots` : void 0, children: [
+      /* @__PURE__ */ jsx32("div", { className: "sidebar__fade" }),
+      /* @__PURE__ */ jsx32("div", { className: "account", children: /* @__PURE__ */ jsxs29("span", { className: "account__btn", children: [
+        /* @__PURE__ */ jsx32("span", { className: "account__initials gbo-user-dot", "aria-hidden": "true", children: person.initials }),
+        person.known ? /* @__PURE__ */ jsx32("span", { className: "account__name gbo-user-name", children: person.name }) : null
       ] }) }),
-      canOpenSettings() ? /* @__PURE__ */ jsx31("button", { type: "button", className: "icon-btn gbo-foot-btn", title: "Hermes settings", "aria-label": "Open Hermes settings", onClick: () => void openSettings(), children: /* @__PURE__ */ jsx31(IconSettings, {}) }) : null
+      /* @__PURE__ */ jsx32(KitUsageChip, {}),
+      canOpenSettings() ? /* @__PURE__ */ jsx32("button", { type: "button", className: "icon-btn gbo-foot-btn", title: "Hermes settings", "aria-label": "Open Hermes settings", onClick: () => void openSettings(), children: /* @__PURE__ */ jsx32(IconSettings, {}) }) : null
     ] }),
-    /* @__PURE__ */ jsx31(RosterDialogs, {}),
-    /* @__PURE__ */ jsx31(
+    /* @__PURE__ */ jsx32(RosterDialogs, {}),
+    /* @__PURE__ */ jsx32(
       Confirm,
       {
         open: Boolean(sectionDelete),
@@ -64797,10 +64859,10 @@ function contractNotice(result) {
 }
 
 // src/ui/UsageMeter.tsx
-import { jsx as jsx32, jsxs as jsxs29 } from "react/jsx-runtime";
+import { jsx as jsx33, jsxs as jsxs30 } from "react/jsx-runtime";
 function Bar({ percent }) {
   if (percent === null) return null;
-  return /* @__PURE__ */ jsx32("span", { className: `gbo-meter-bar${percent >= 80 ? " is-high" : ""}`, role: "meter", "aria-valuemin": 0, "aria-valuemax": 100, "aria-valuenow": percent, "aria-label": "Context used", children: /* @__PURE__ */ jsx32("span", { style: { width: `${percent}%` } }) });
+  return /* @__PURE__ */ jsx33("span", { className: `gbo-meter-bar${percent >= 80 ? " is-high" : ""}`, role: "meter", "aria-valuemin": 0, "aria-valuemax": 100, "aria-valuenow": percent, "aria-label": "Context used", children: /* @__PURE__ */ jsx33("span", { style: { width: `${percent}%` } }) });
 }
 function UsageStatusChip() {
   const u = useStore(roster2.usage);
@@ -64808,10 +64870,10 @@ function UsageStatusChip() {
   const label = usageContextLabel(u.usage);
   if (!enabled || !u.runtimeId || !label) return null;
   const cost = costLabel(u.usage);
-  return /* @__PURE__ */ jsxs29("span", { "data-gbo-root": "", className: "gbo-status-meter", style: { height: "auto", width: "auto" }, title: "Open Bot Chat: context used", children: [
-    /* @__PURE__ */ jsx32(Bar, { percent: contextPercent(u.usage) }),
-    /* @__PURE__ */ jsx32("span", { children: label }),
-    cost ? /* @__PURE__ */ jsxs29("span", { children: [
+  return /* @__PURE__ */ jsxs30("span", { "data-gbo-root": "", className: "gbo-status-meter", style: { height: "auto", width: "auto" }, title: "Open Bot Chat: context used", children: [
+    /* @__PURE__ */ jsx33(Bar, { percent: contextPercent(u.usage) }),
+    /* @__PURE__ */ jsx33("span", { children: label }),
+    cost ? /* @__PURE__ */ jsxs30("span", { children: [
       "· ",
       cost
     ] }) : null
@@ -64881,7 +64943,7 @@ function unwireParity() {
 }
 
 // src/index.tsx
-import { jsx as jsx33 } from "react/jsx-runtime";
+import { jsx as jsx34 } from "react/jsx-runtime";
 var contractEvents = createEventLog();
 var NOTICE_FLAG = "__grokbotOverrideContractNoticed";
 var CONTRACT_PROBE_MS = 8e3;
@@ -64967,13 +65029,13 @@ var index_default = {
   description: 'A chat-app Bot Mode screen (roster, Bot Chat, profile panel) on the same chats and gateway as Hermes Bot Mode. Command palette (⌘K / Ctrl+K): "Grokbot Override: toggle" switches back to stock Bot Mode instantly.',
   register(ctx) {
     setRenderers({
-      roster: () => /* @__PURE__ */ jsx33(OverrideBoundary, { area: "roster", children: /* @__PURE__ */ jsx33(RosterPane, {}) }),
-      workspace: () => /* @__PURE__ */ jsx33(OverrideBoundary, { area: "chat", children: /* @__PURE__ */ jsx33(ChatWorkspace, {}) }),
+      roster: () => /* @__PURE__ */ jsx34(OverrideBoundary, { area: "roster", children: /* @__PURE__ */ jsx34(RosterPane, {}) }),
+      workspace: () => /* @__PURE__ */ jsx34(OverrideBoundary, { area: "chat", children: /* @__PURE__ */ jsx34(ChatWorkspace, {}) }),
       tab: (slot) => {
         trackChatSlot(slot);
-        return /* @__PURE__ */ jsx33(OverrideBoundary, { area: "chat", children: /* @__PURE__ */ jsx33(ChatWorkspace, { slot }) });
+        return /* @__PURE__ */ jsx34(OverrideBoundary, { area: "chat", children: /* @__PURE__ */ jsx34(ChatWorkspace, { slot }) });
       },
-      room: (slot) => /* @__PURE__ */ jsx33(OverrideBoundary, { area: "room", children: /* @__PURE__ */ jsx33(RoomWorkspace, { slot }) })
+      room: (slot) => /* @__PURE__ */ jsx34(OverrideBoundary, { area: "room", children: /* @__PURE__ */ jsx34(RoomWorkspace, { slot }) })
     });
     ctx.registerMany([
       {
@@ -65066,7 +65128,7 @@ var index_default = {
         id: "usage-meter",
         area: sdk.STATUSBAR_AREAS?.right ?? "statusBar.right",
         order: 90,
-        render: () => /* @__PURE__ */ jsx33(OverrideBoundary, { area: "usage", compact: true, children: /* @__PURE__ */ jsx33(UsageStatusChip, {}) })
+        render: () => /* @__PURE__ */ jsx34(OverrideBoundary, { area: "usage", compact: true, children: /* @__PURE__ */ jsx34(UsageStatusChip, {}) })
       },
       {
         id: "palette-self-check",

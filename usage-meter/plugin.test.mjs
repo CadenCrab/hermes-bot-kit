@@ -7,7 +7,7 @@ import vm from 'node:vm'
 // and pull the named helpers out. Same approach as computer-viewer's tests.
 const source = fs.readFileSync(new URL('./plugin.js', import.meta.url), 'utf8')
 
-function load({ request, notify = () => {} } = {}) {
+function load({ request, notify = () => {}, window } = {}) {
   const body = source
     .replace(/^import[\s\S]*?from\s+'[^']+'\s*$/gm, '')
     .replace(/^export default /m, 'const __default = ')
@@ -24,7 +24,7 @@ function load({ request, notify = () => {} } = {}) {
     const jsx = (type, props, key) => ({ type, props, key })
     const jsxs = jsx
   `
-  const ctx = { __host: { request, notify } }
+  const ctx = { __host: { request, notify }, ...(window ? { window, CustomEvent } : {}) }
   vm.createContext(ctx)
   vm.runInContext(`${prelude}\n${body}\nglobalThis.__out = { __default, ${names.join(', ')} }`, ctx)
   return ctx.__out
@@ -155,4 +155,31 @@ test('a failed read shows an error instead of throwing', async () => {
   await m.refresh()
   // No throw is the contract; the status item falls back to "Usage".
   assert.equal(m.statusLabel([]), '')
+})
+
+test('window events: broadcasts its chip state, answers request, opens on open', async () => {
+  const win = new EventTarget()
+  const seen = []
+  win.addEventListener('hermes-bot-kit:usage-meter:update', e => seen.push(e.detail))
+  const m = load({ request: async () => OPTIONS, window: win })
+  const listeners = []
+  m.__default.register({
+    registerMany: () => {},
+    setTimeout: () => () => {},
+    setInterval: () => () => {},
+    onEvent: () => () => {},
+    onDispose: () => {},
+    addEventListener: (target, type, fn) => { target.addEventListener(type, fn); listeners.push(type); return () => {} },
+    storage: { get: (k, f) => f, set: () => {} }
+  })
+  await m.refresh()
+  assert.deepEqual([...listeners], [m.EVENT_REQUEST, m.EVENT_OPEN])
+  const last = seen.at(-1)
+  assert.equal(last.label, 'ChatGPT 15% · Claude 90% · OpenRouter 70%')
+  assert.equal(last.tone, 'warn')
+  const before = seen.length
+  win.dispatchEvent(new CustomEvent(m.EVENT_REQUEST))
+  assert.equal(seen.length, before + 1)
+  win.dispatchEvent(new CustomEvent(m.EVENT_OPEN))
+  assert.equal(seen.at(-1).label, last.label)
 })
