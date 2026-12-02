@@ -1,6 +1,6 @@
 // Right panel: big avatar and name, scheduled jobs (create / edit / run /
 // remove / detail, on/off switches), the bot's computer, its model (one row
-// that opens the model picker), its approval mode and its profile. Slack (SlackSetup.tsx), under the
+// that opens the model picker), its subscription usage (UsageCard.tsx), its approval mode and its profile. Slack (SlackSetup.tsx), under the
 // jobs: a Suggested "Add to Slack" card while the profile has no Slack, or a
 // "Slack · <status>" card once it has; never both. Markup uses the reference
 // layout's details-panel class names (details__top, details__identity,
@@ -26,6 +26,7 @@ import { openBotScreen, useScreenThumb } from './Screen'
 import { SlackStatusCard, SuggestedSlack } from './SlackSetup'
 import { useStore } from './store'
 import { OverlayScroll } from './OverlayScroll'
+import { UsageCard } from './UsageCard'
 
 function jobWhen(job: any): string {
   const schedule = String(job?.schedule || '').trim()
@@ -303,6 +304,7 @@ export function ProfilePanel({ bot, onClose }: { bot: any; onClose?: () => void 
       </section>
 
       <ModelCard bot={bot} />
+      <UsageCard bot={bot} />
       <ApprovalCard bot={bot} />
 
       <section className="gbo-panel-section">

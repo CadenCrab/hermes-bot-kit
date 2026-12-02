@@ -41,15 +41,6 @@ const REQUEST_TIMEOUT_MS = 20000
 export const LOW_PERCENT = 20
 export const ALERT_PERCENT = 10
 const ALERTS_KEY = 'alerted'
-// Other plugins (Grokbot Override hides the status bar and draws this chip
-// in its roster instead) talk to the meter through window events, so neither
-// plugin depends on the other being installed:
-//   update  -> detail { label, tone, loading, error }  (sent on every change)
-//   request <- "send me the current state"
-//   open    <- "open the details dialog"
-export const EVENT_UPDATE = 'hermes-bot-kit:usage-meter:update'
-export const EVENT_REQUEST = 'hermes-bot-kit:usage-meter:request'
-export const EVENT_OPEN = 'hermes-bot-kit:usage-meter:open'
 const ALERTS_KEEP = 50
 
 const SHORT_NAMES = {
@@ -226,25 +217,6 @@ let inFlight = null
 
 function patch(next) {
   $state.set({ ...$state.get(), ...next })
-  broadcast()
-}
-
-/** What another plugin needs to draw the chip. */
-export function chipState(s) {
-  const label = statusLabel(s.rows)
-  return {
-    label,
-    tone: s.error && !s.rows.length ? 'muted' : worstTone(s.rows),
-    loading: Boolean(s.loading),
-    error: s.error || ''
-  }
-}
-
-function broadcast() {
-  try {
-    if (typeof window === 'undefined' || typeof CustomEvent !== 'function') return
-    window.dispatchEvent(new CustomEvent(EVENT_UPDATE, { detail: chipState($state.get()) }))
-  } catch {}
 }
 
 function scheduled(fn, ms) {
@@ -441,7 +413,8 @@ function DetailsDialog() {
 
 function StatusItem() {
   const s = useValue($state)
-  const { label, tone } = chipState(s)
+  const label = statusLabel(s.rows)
+  const tone = s.error && !s.rows.length ? 'muted' : worstTone(s.rows)
   const button = el(
     'button',
     {
@@ -490,10 +463,6 @@ export default {
       })
     }
     if (typeof ctx.setInterval === 'function') ctx.setInterval(() => refresh(), POLL_MS)
-    if (typeof ctx.addEventListener === 'function' && typeof window !== 'undefined') {
-      ctx.addEventListener(window, EVENT_REQUEST, () => broadcast())
-      ctx.addEventListener(window, EVENT_OPEN, () => openDetails())
-    }
     if (typeof ctx.onDispose === 'function') ctx.onDispose(() => { pluginCtx = null })
     refresh({ followUp: true })
   }

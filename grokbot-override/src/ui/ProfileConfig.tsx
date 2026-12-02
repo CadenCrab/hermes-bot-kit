@@ -35,6 +35,12 @@ export function primeModelOptions(bot: any, value: any) {
   modelCatalogue.prime(modelKey(bot), value)
 }
 
+/** Read model.options again for this bot's connection (the Usage card's
+ *  Refresh): every hook on that connection gets the new copy. */
+export function refreshModelOptions(bot: any) {
+  return modelCatalogue.refresh(modelKey(bot), () => boundedFetch(request(bot, 'model.options', modelOptionsParams(), { spawnPriority: 'foreground' })))
+}
+
 /** model.options on the bot's own route through the shared catalogue. The
  *  sheet passes `foreground` (a user gesture). Never blocks a render: the
  *  state says `loading` until the first copy for this connection arrives. */

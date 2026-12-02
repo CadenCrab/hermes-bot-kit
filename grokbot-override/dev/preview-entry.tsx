@@ -22,6 +22,7 @@ import { slack } from '../src/ui/slackActions'
 import { SlackConnect } from '../src/ui/SlackConnect'
 import { BotScreen, screenStore, screenThumbKey, screenThumbs } from '../src/ui/Screen'
 import { ProfilePanel } from '../src/ui/Profile'
+import { UsageCard } from '../src/ui/UsageCard'
 import { deflateSync } from 'node:zlib'
 const avatarShapeForKey = (key: string) => avatarShapeFor(key).name
 
@@ -190,7 +191,7 @@ export function render({
   roster2.dialog.set(dialog ? { ...dialog, bot } : null)
   // The panel's Model row and its picker: an invented demo model.
   primeBotModel(bot, { provider: 'example', model: 'demo-large' })
-  primeModelOptions(bot, { providers: [{ slug: 'example', name: 'Example', models: ['demo-large', 'demo-small'], authenticated: true }] })
+  primeModelOptions(bot, demoModelOptions())
   roster2.newLine.set({ markers: newLine ? { [rowKey(bot)]: newLine } : {}, seen: {} })
   app.selectedKey.set(selected ? rowKey(bot) : '')
   app.panelOpen.set(panelOpen)
@@ -436,6 +437,62 @@ export function sampleDeskStill(): string {
   ihdr.set([8, 2, 0, 0, 0], 8)
   const parts = [new Uint8Array([137, 80, 78, 71, 13, 10, 26, 10]), chunk('IHDR', ihdr), chunk('IDAT', new Uint8Array(deflateSync(Uint8Array.from(rows), { level: 9 }))), chunk('IEND', new Uint8Array())]
   return `data:image/png;base64,${Buffer.concat(parts).toString('base64')}`
+}
+
+/** The model catalogue the previews use: the demo provider plus two signed-in
+ *  subscriptions with usage windows (the Usage card), and one not connected. */
+export function demoModelOptions(now = Date.now()) {
+  const at = (h: number) => new Date(now + h * 3600e3).toISOString()
+  return {
+    providers: [
+      { slug: 'example', name: 'Example', models: ['demo-large', 'demo-small'], authenticated: true },
+      { slug: 'openai-codex', name: 'OpenAI Codex', models: ['gpt-6'], authenticated: true, usage: { windows: [
+        { label: '5-hour', used_percent: 38, resets_at: at(3.2), scope: 'account' },
+        { label: 'Weekly', used_percent: 82, resets_at: at(52), scope: 'account' }
+      ] } },
+      { slug: 'anthropic', name: 'Anthropic', models: ['claude-opus-5-5'], authenticated: true, usage: { windows: [
+        { label: 'Session (5h)', used_percent: 12, resets_at: at(4.5), scope: 'account' },
+        { label: 'Weekly', used_percent: 41, resets_at: at(100), scope: 'account' },
+        { label: 'Opus weekly', used_percent: 64, resets_at: at(100), scope: 'model' }
+      ] } },
+      { slug: 'gemini', name: 'Google Gemini', models: [], authenticated: false }
+    ]
+  }
+}
+
+/** The Usage card on its own, collapsed and open, light and dark. */
+export function renderUsageCard({ hostCss = '' }: { hostCss?: string } = {}) {
+  const bot = ROSTER[0]
+  primeBotModel(bot, { provider: 'openai-codex', model: 'gpt-6' })
+  primeModelOptions(bot, demoModelOptions())
+  const column = (theme: 'light' | 'dark', open: boolean) => (
+    <div className={theme === 'dark' ? 'dark preview-card-col' : 'preview-card-col'}>
+      <div data-gbo-root="" className="gbo-ws">
+        <div className="details gbo-panel-dock" style={{ width: 342, padding: '16px 12px' }}>
+          <UsageCard bot={bot} defaultOpen={open} />
+        </div>
+      </div>
+    </div>
+  )
+  const body = renderToStaticMarkup(
+    <div className="preview-card-pair">
+      {column('light', false)}
+      {column('light', true)}
+      {column('dark', false)}
+      {column('dark', true)}
+    </div>
+  )
+  const page = `
+html, body { margin: 0; }
+body { background: #808080; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+.preview-card-pair { display: flex; gap: 0; width: max-content; }
+.preview-card-col { width: 342px; height: 520px; display: flex; }
+.preview-card-col > .gbo-ws { flex: 1; }
+.preview-card-col *, .preview-card-col *::before { animation: none !important; transition: none !important; }
+`
+  const host = hostCss ? `<link rel="stylesheet" href="${hostCss}">` : ''
+  return `<!doctype html><html><head><meta charset="utf-8">${host}<style>${CSS}
+${page}</style></head><body>${body}</body></html>`
 }
 
 /** The profile panel's Computer card in one state, light and dark side by

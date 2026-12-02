@@ -8,9 +8,10 @@ bar, how much is left, and when it resets.
 <p align="center"><img src="screenshots/details.png" alt="The Usage meter details: ChatGPT and Claude limit windows with bars and reset times, NEAR AI listed as not reported, and the status bar reading ChatGPT 18% · Claude 59%" width="520"></p>
 <p align="center"><em>Demo data, rendered outside Hermes Desktop; colours follow your Hermes theme.</em></p>
 
-**With Grokbot Override on**, Hermes's status bar is hidden, so the same
-chip shows in the Bots roster's footer, next to the settings button. It works
-the same way: click it for the details.
+**With Grokbot Override on**, Hermes's status bar is hidden. The override
+shows the same numbers in each bot's profile panel instead, in a **Usage**
+card under Model. That card reads the bot's own machine, and you can click it
+for reset times.
 
 ## Where the numbers come from
 

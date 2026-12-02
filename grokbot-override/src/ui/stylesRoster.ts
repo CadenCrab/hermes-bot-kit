@@ -244,16 +244,6 @@ export const ROSTER_CSS = /* css */ `
 .gbo-meter-bar.is-high > span { background: var(--gbo-warning); }
 .gbo-status-meter { display: inline-flex; align-items: center; gap: 6px; font: 11px/16px var(--gbo-font); }
 .gbo-status-meter .gbo-meter-bar { width: 44px; height: 4px; }
-/* roster footer: with the usage chip, the avatar keeps its size and the name gives way */
-.gbo-roster-foot:has(.gbo-kit-usage) .account { flex: 0 0 auto; }
-.gbo-roster-foot:has(.gbo-kit-usage) .account__name { display: none; }
-.gbo-kit-usage { display: inline-flex; align-items: center; gap: 6px; min-width: 0; flex: 1 1 auto; justify-content: flex-start; height: 28px; padding: 0 8px; border: 0; border-radius: var(--radius-full, 999px); background: none; color: var(--color-text-secondary, inherit); font: 11px/16px var(--gbo-font); cursor: pointer; }
-.gbo-kit-usage:hover { background: var(--color-bg-hover, rgba(127,127,127,.12)); }
-.gbo-kit-usage-label { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font-variant-numeric: tabular-nums; }
-.gbo-kit-usage-dot { flex: none; width: 7px; height: 7px; border-radius: 50%; background: #8b8b8b; opacity: .6; }
-.gbo-kit-usage-dot.is-good { background: #8b5cf6; opacity: 1; }
-.gbo-kit-usage-dot.is-warn { background: #f59e0b; opacity: 1; }
-.gbo-kit-usage-dot.is-bad { background: #ef4444; opacity: 1; }
 
 /* bot screen: a near-black surround in both themes, the desk image centred
    and scaled to fit, and one white control pill centred just under it (Grok

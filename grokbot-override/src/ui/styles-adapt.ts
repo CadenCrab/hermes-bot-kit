@@ -780,6 +780,47 @@ pre.gbo-file-preview.is-mono { font-family: var(--font-mono-stack); font-size: 1
 .gbo-approvals-row > .panel-row__title { flex: none; }
 .gbo-approvals-row > .gbo-select { width: auto; min-width: 0; max-width: 60%; height: 26px; padding-top: 2px; padding-bottom: 2px; font-size: 13px; }
 .gbo-approvals-hint { padding: 0 8px 8px; font-size: 12px; line-height: 16px; color: var(--color-text-secondary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+/* The Usage card: one row per plan (tightest limit, a short bar); a click
+   opens every window with its bar and reset time. Good is the bot's colour. */
+.gbo-usage-card { padding: 4px; }
+.gbo-usage-row { min-height: 48px; gap: 10px; padding: 6px 8px; cursor: pointer; }
+.gbo-usage-row:hover { background: var(--color-bg-hover); }
+.gbo-usage-row > .panel-row__text { flex: 1 1 0; min-width: 0; }
+.gbo-usage-row .panel-row__title { display: flex; align-items: center; gap: 6px; }
+.gbo-usage-badge { flex: none; padding: 0 6px; border-radius: 999px; background: var(--color-bg-hover); color: var(--color-text-secondary); font-size: 11px; line-height: 16px; }
+.gbo-usage-dot { flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--color-text-secondary); opacity: .45; }
+.gbo-usage-dot.is-good { background: var(--gbo-action, var(--color-primary)); opacity: 1; }
+.gbo-usage-dot.is-warn { background: #F59E0B; opacity: 1; }
+.gbo-usage-dot.is-bad { background: var(--color-danger-text); opacity: 1; }
+.gbo-usage-summary { flex: none; display: flex; flex-direction: column; align-items: flex-end; gap: 4px; }
+.gbo-usage-pct { font-size: 13px; line-height: 18px; font-variant-numeric: tabular-nums; color: var(--color-ink); }
+.gbo-usage-pct.is-warn { color: var(--color-warn-text, #B45309); }
+.gbo-usage-pct.is-bad { color: var(--color-danger-text); }
+.gbo-usage-pct.is-muted { color: var(--color-text-secondary); }
+.gbo-usage-summary .gbo-usage-bar { width: 56px; }
+.gbo-usage-chevron { flex: none; display: inline-flex; color: var(--color-text-secondary); transition: transform .2s ease; }
+.gbo-usage-chevron > svg { width: 12px; height: 12px; opacity: .66; }
+.gbo-usage-card.is-open .gbo-usage-chevron { transform: rotate(180deg); }
+.gbo-usage-bar { position: relative; display: block; width: 100%; height: 4px; border-radius: 999px; overflow: hidden; background: var(--color-bg-tertiary, var(--color-bg-hover)); }
+.gbo-usage-bar > span { display: block; height: 100%; border-radius: inherit; background: var(--gbo-action, var(--color-primary)); transition: width .4s ease; }
+.gbo-usage-bar.is-warn > span { background: #F59E0B; }
+.gbo-usage-bar.is-bad > span { background: var(--color-danger-text); }
+.gbo-usage-bar.is-muted > span { background: var(--color-text-secondary); opacity: .4; }
+.gbo-usage-more { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .22s ease; }
+.gbo-usage-card.is-open .gbo-usage-more { grid-template-rows: 1fr; }
+.gbo-usage-more-inner { min-height: 0; overflow: hidden; }
+.gbo-usage-card.is-open .gbo-usage-more-inner { padding: 0 8px 8px 26px; }
+.gbo-usage-window { display: flex; flex-direction: column; gap: 4px; padding: 6px 0; }
+.gbo-usage-window + .gbo-usage-window { border-top: 0.5px solid var(--color-border-tertiary); }
+.gbo-usage-window-top { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; font-size: 12px; line-height: 16px; color: var(--color-ink); }
+.gbo-usage-window-label { min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.gbo-usage-window-left { flex: none; font-variant-numeric: tabular-nums; }
+.gbo-usage-reset, .gbo-usage-note { font-size: 11px; line-height: 15px; color: var(--color-text-secondary); }
+.gbo-usage-account { padding: 4px 0; }
+.gbo-usage-account-top { display: flex; justify-content: space-between; gap: 8px; font-size: 12px; line-height: 16px; font-weight: 500; }
+.gbo-usage-foot { padding: 4px 8px 6px; font-size: 11px; line-height: 15px; color: var(--color-text-secondary); }
+.gbo-usage-section .icon-btn.is-spinning > svg { animation: gbo-usage-spin .8s linear infinite; }
+@keyframes gbo-usage-spin { to { transform: rotate(360deg); } }
 .gbo-meter-bar { background: var(--color-bg-tertiary); }
 .gbo-meter-bar > span { background: var(--gbo-action, var(--color-primary)); }
 .gbo-drawer { background: var(--color-bg-chrome); }

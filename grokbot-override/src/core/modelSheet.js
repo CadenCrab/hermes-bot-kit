@@ -273,6 +273,10 @@ export function createCatalogue({ now = () => Date.now(), staleMs = CATALOGUE_ST
       }
       return fetchInto(key, fetch)
     },
+    /** Read again now (a Refresh button); shares a read already in flight. */
+    refresh(key, fetch) {
+      return fetchInto(key, fetch)
+    },
     inflight(key) {
       return inflight.has(key)
     },
