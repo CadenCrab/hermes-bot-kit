@@ -53,6 +53,7 @@ Variants (same command, with a variable in front of `bash "$f"`, for example
 |---|---|
 | Grokbot Override only | `KIT_SKIP_COMPUTER=1` |
 | Computer viewer only | `KIT_SKIP_GROKBOT=1` |
+| Leave out the Usage meter (this fork; clone installs only) | `KIT_SKIP_USAGE=1` |
 | A specific release | `KIT_REF=v2026.11.29` |
 | Another Hermes home (a second install) | `HERMES_HOME=/path/to/.hermes` |
 | Move retired kit plugins (Bubble Mode, Task Dock, Bot Sections) out of the way | `KIT_REMOVE_RETIRED=1` |
@@ -186,7 +187,7 @@ Without the download (fallback, same steps by hand, auto-update off first):
 
 <!-- runbook:uninstall-manual -->
 ```bash
-( set -e; H="${HERMES_HOME:-$HOME/.hermes}"; S="$H/hermes-bot-kit"; D="$H/desktop-plugins"; T=$(date +%Y%m%d%H%M%S); if [ -f "$S/update.sh" ]; then bash "$S/update.sh" --auto-update off; fi; for p in computer-viewer grokbot-override; do if [ -e "$D/$p" ]; then mv "$D/$p" "$H/desktop-plugins-removed-$T-$p"; fi; done; rm -f "$D/.hermes-bot-kit-install"; if [ -d "$S" ]; then mv "$S" "$H/hermes-bot-kit-removed-$T"; fi; mkdir -p "$H/hermes-bot-kit-removed-$T"; echo "removed=$T" > "$H/hermes-bot-kit-removed-$T/UNINSTALLED"; echo "moved out of $D" )
+( set -e; H="${HERMES_HOME:-$HOME/.hermes}"; S="$H/hermes-bot-kit"; D="$H/desktop-plugins"; T=$(date +%Y%m%d%H%M%S); if [ -f "$S/update.sh" ]; then bash "$S/update.sh" --auto-update off; fi; for p in computer-viewer grokbot-override usage-meter; do if [ -e "$D/$p" ]; then mv "$D/$p" "$H/desktop-plugins-removed-$T-$p"; fi; done; rm -f "$D/.hermes-bot-kit-install"; if [ -d "$S" ]; then mv "$S" "$H/hermes-bot-kit-removed-$T"; fi; mkdir -p "$H/hermes-bot-kit-removed-$T"; echo "removed=$T" > "$H/hermes-bot-kit-removed-$T/UNINSTALLED"; echo "moved out of $D" )
 ```
 
 ## Troubleshooting

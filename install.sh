@@ -20,6 +20,7 @@
 #   KIT_SKIP_VERIFY=1      skip digest checks (developer use only)
 #   KIT_SKIP_COMPUTER=1    skip the Computer viewer
 #   KIT_SKIP_GROKBOT=1     skip Grokbot Override
+#   KIT_SKIP_USAGE=1       skip the Usage meter (installed only when the release lists it)
 #   KIT_REMOVE_RETIRED=1   move this kit's retired plugin folders (Bubble Mode,
 #                          Task Dock, Bot Sections) out of desktop-plugins/
 #   KIT_CARDS_SKILL=1      also install the agent-cards skill (off by default)
@@ -49,6 +50,7 @@ KIT_REF_FROM_USER="${KIT_REF:-}"
 KIT_REF="${KIT_REF:-${KIT_FALLBACK_REF}}"
 PLUGIN_ROOT="${HERMES_HOME:-$HOME/.hermes}/desktop-plugins"
 GROKBOT_REL="grokbot-override/plugin.js"
+USAGE_REL="usage-meter/plugin.js"
 HERMES_ROOT="${HERMES_HOME:-$HOME/.hermes}"
 CARDS_REL="grokbot-override/skills/agent-cards/SKILL.md"
 # The kit's copy says so in its front matter; any other agent-cards skill is
@@ -80,6 +82,8 @@ Env knobs:
   KIT_SKIP_VERIFY=1      skip digest checks (developer use only)
   KIT_SKIP_COMPUTER=1    skip the Computer viewer
   KIT_SKIP_GROKBOT=1     skip Grokbot Override (installed switched on)
+  KIT_SKIP_USAGE=1       skip the Usage meter (subscription limits in the
+                         status bar; only in releases that list it)
   KIT_REMOVE_RETIRED=1   move this kit's retired plugin folders (bubble-mode,
                          task-dock, bot-sections; only copies carrying this
                          kit's marker) to desktop-plugins-retired-<YYYYMMDD>/
@@ -1128,7 +1132,7 @@ fi
 # move to <home>/hermes-bot-kit-removed-<ts>/. Nothing is deleted. Agent
 # plugins (per profile, maybe enabled in config.yaml) and config.yaml are never
 # touched: they are listed with how to remove each. Never restarts anything.
-KIT_DESKTOP_PLUGINS="computer-viewer grokbot-override"
+KIT_DESKTOP_PLUGINS="computer-viewer grokbot-override usage-meter"
 KIT_DOCS="https://github.com/${KIT_REPO}/blob/${KIT_FALLBACK_REF}"
 
 # Something of this home's auto-update is still there (settings, the updater
@@ -1539,6 +1543,7 @@ js_marker() {
   case "$1" in
     computer-viewer/plugin.js) printf '%s\n' "computer-viewer" ;;
     "${GROKBOT_REL}") printf '%s\n' "grokbot-override-style" ;;
+    "${USAGE_REL}") printf '%s\n' "hermes-bot-kit-usage-meter" ;;
   esac
 }
 
@@ -1546,6 +1551,7 @@ js_label() {
   case "$1" in
     computer-viewer/plugin.js) printf '%s\n' "Computer viewer" ;;
     "${GROKBOT_REL}") printf '%s\n' "Grokbot Override" ;;
+    "${USAGE_REL}") printf '%s\n' "Usage meter" ;;
     *) printf '%s\n' "$1" ;;
   esac
 }
@@ -1644,6 +1650,7 @@ rollback_this_run() {
     done < "${CREATED_FILE}"
   fi
   rmdir "${PLUGIN_ROOT}/grokbot-override" 2>/dev/null || true
+  rmdir "${PLUGIN_ROOT}/usage-meter" 2>/dev/null || true
   rmdir "${PLUGIN_ROOT}/computer-viewer/vendor" 2>/dev/null || true
   rmdir "${PLUGIN_ROOT}/computer-viewer" 2>/dev/null || true
   rmdir "${PLUGIN_ROOT}" 2>/dev/null || true
@@ -1681,6 +1688,9 @@ if [ "${KIT_SKIP_COMPUTER:-0}" != "1" ]; then
 fi
 if [ "${KIT_SKIP_GROKBOT:-0}" != "1" ]; then
   need "${GROKBOT_REL}"
+fi
+if [ "${KIT_SKIP_USAGE:-0}" != "1" ]; then
+  need "${USAGE_REL}"
 fi
 if [ "${KIT_CARDS_SKILL:-0}" = "1" ]; then
   need "${CARDS_REL}"
@@ -1727,6 +1737,19 @@ else
     else
       echo "install.sh: ${KIT_REF} predates Grokbot Override; skipping it." >&2
       grep -vxF "${GROKBOT_REL}" "${NEEDED_FILE}" > "${NEEDED_FILE}.next" || true
+      mv "${NEEDED_FILE}.next" "${NEEDED_FILE}"
+    fi
+  fi
+
+  # The Usage meter is optional: a release whose manifest does not list it
+  # (every upstream release so far) simply installs without it.
+  USAGE_INSTALLED=0
+  if grep -qxF "${USAGE_REL}" "${NEEDED_FILE}"; then
+    if manifest_has "${USAGE_REL}"; then
+      USAGE_INSTALLED=1
+    else
+      echo "install.sh: ${KIT_REF} has no Usage meter; skipping it." >&2
+      grep -vxF "${USAGE_REL}" "${NEEDED_FILE}" > "${NEEDED_FILE}.next" || true
       mv "${NEEDED_FILE}.next" "${NEEDED_FILE}"
     fi
   fi
@@ -1838,7 +1861,7 @@ else
     # The release's manifest sits next to the plugins (desktop-plugins/
     # MANIFEST.sha256): the hiperf helper scripts fall back to it offline,
     # and AGENTS.md's verify step checks the installed plugins against it.
-    if [ "${KIT_SKIP_COMPUTER:-0}" != "1" ] || [ "${GROKBOT_INSTALLED}" = "1" ]; then
+    if [ "${KIT_SKIP_COMPUTER:-0}" != "1" ] || [ "${GROKBOT_INSTALLED}" = "1" ] || [ "${USAGE_INSTALLED}" = "1" ]; then
       install_file "${MANIFEST}" "${PLUGIN_ROOT}/MANIFEST.sha256"
     fi
     if [ "${KIT_SKIP_COMPUTER:-0}" != "1" ]; then
@@ -1856,6 +1879,7 @@ else
     local plugins="" release="${KIT_REF}" tmp
     [ "${KIT_SKIP_COMPUTER:-0}" != "1" ] && plugins="computer-viewer"
     [ "${GROKBOT_INSTALLED}" = "1" ] && plugins="${plugins:+${plugins} }grokbot-override"
+    [ "${USAGE_INSTALLED}" = "1" ] && plugins="${plugins:+${plugins} }usage-meter"
     [ -n "${plugins}" ] || return 0
     [ -n "${SOURCE_DIR}" ] && release="local"
     tmp=$(mktemp "${PLUGIN_ROOT}/.hermes-bot-kit-install.XXXXXX")
@@ -1878,6 +1902,9 @@ else
   fi
   if [ "${GROKBOT_INSTALLED}" = "1" ]; then
     echo "Grokbot Override -> ${PLUGIN_ROOT}/grokbot-override/plugin.js (switched on unless you turned it off before)"
+  fi
+  if [ "${USAGE_INSTALLED}" = "1" ]; then
+    echo "Usage meter      -> ${PLUGIN_ROOT}/usage-meter/plugin.js (subscription limits in the status bar)"
   fi
   if [ "${CARDS_INSTALLED}" = "1" ]; then
     cat "${TMP_DIR}/.cards-report"

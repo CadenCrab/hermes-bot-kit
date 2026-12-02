@@ -83,9 +83,10 @@ check_variant() {
   printf '%s\n' "${out}" | grep -q "Bot Kit installed OK (.*): $3\$" || fail "$1: verify said: ${out}"
   echo "OK  $1: install + verify ($3)"
 }
-check_variant default "" "computer-viewer grokbot-override"
-check_variant grokbot-only "KIT_SKIP_COMPUTER=1" "grokbot-override"
-check_variant viewer-only "KIT_SKIP_GROKBOT=1" "computer-viewer"
+check_variant default "" "computer-viewer grokbot-override usage-meter"
+check_variant grokbot-only "KIT_SKIP_COMPUTER=1" "grokbot-override usage-meter"
+check_variant viewer-only "KIT_SKIP_GROKBOT=1" "computer-viewer usage-meter"
+check_variant no-usage "KIT_SKIP_USAGE=1" "computer-viewer grokbot-override"
 
 expect_verify_fail() {
   # expect_verify_fail <home> <label>

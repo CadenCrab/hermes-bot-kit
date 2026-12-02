@@ -551,7 +551,8 @@ out=$(job) || fail "run (newer) failed: ${out}; $(cat "${HH}/logs/hermes-bot-kit
 [ "$(cat "${STATE}/installed-release")" = "${NEW_TAG}" ] || fail "run: installed-release not ${NEW_TAG}"
 [ "$(sort -u "${LOGS}/curl")" = "${NEW_TAG}" ] || fail "run fetched refs: $(sort -u "${LOGS}/curl" | tr '\n' ' ')"
 grep -qx "release=${NEW_TAG}" "${HH}/desktop-plugins/.hermes-bot-kit-install" || fail "run: install record not ${NEW_TAG}"
-grep -qx 'plugins=computer-viewer' "${HH}/desktop-plugins/.hermes-bot-kit-install" || fail "run: KIT_SKIP_GROKBOT not applied"
+# The Usage meter is not a remembered knob, so a release that lists it installs it.
+grep -qx 'plugins=computer-viewer usage-meter' "${HH}/desktop-plugins/.hermes-bot-kit-install" || fail "run: KIT_SKIP_GROKBOT not applied"
 cmp -s "${old_cv}" "${REL}/computer-viewer/plugin.js" || fail "run: plugin not replaced"
 ls "${old_cv}".bak.* >/dev/null 2>&1 || fail "run: the edited copy was not backed up"
 grep -qxF "KIT_FALLBACK_REF=\"${NEW_TAG}\"" "${STATE}/update.sh" || fail "run: update.sh not replaced with the new release's"

@@ -39,3 +39,4 @@ scripts/doctor.sh
 install.sh
 scripts/check-hermes-compat.py
 scripts/hermes-surfaces.json
+usage-meter/plugin.js

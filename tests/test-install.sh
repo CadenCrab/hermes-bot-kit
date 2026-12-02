@@ -407,8 +407,26 @@ echo "OK  KIT_REF overrides the newest release"
 # The install record names the release and the desktop plugins installed.
 rec="${rhome}/desktop-plugins/.hermes-bot-kit-install"
 grep -qx 'release=v2001.02.03' "${rec}" || fail "install record has the wrong release"
-grep -qx 'plugins=computer-viewer grokbot-override' "${rec}" || fail "install record has the wrong plugins"
+grep -qx 'plugins=computer-viewer grokbot-override usage-meter' "${rec}" || fail "install record has the wrong plugins"
 echo "OK  install record (release + plugins)"
+
+# The Usage meter is optional: KIT_SKIP_USAGE=1 leaves it out, and a release
+# whose manifest does not list it (every upstream release so far) installs
+# without it instead of failing.
+uhome=$(new_home)
+HERMES_HOME="${uhome}" KIT_SOURCE_DIR="${ROOT}" KIT_SKIP_USAGE=1 bash "${INSTALLER}" >/dev/null || fail "KIT_SKIP_USAGE=1 install failed"
+[ ! -e "${uhome}/desktop-plugins/usage-meter" ] || fail "KIT_SKIP_USAGE=1 still installed the Usage meter"
+grep -qx 'plugins=computer-viewer grokbot-override' "${uhome}/desktop-plugins/.hermes-bot-kit-install" || fail "KIT_SKIP_USAGE=1: wrong plugins in the record"
+nousage=$(mktemp -d)
+CLEANUP+=("${nousage}")
+cp -R "${ROOT}/." "${nousage}/"
+grep -v ' usage-meter/plugin.js$' "${ROOT}/MANIFEST.sha256" > "${nousage}/MANIFEST.sha256"
+uhome=$(new_home)
+out=$(HERMES_HOME="${uhome}" KIT_SOURCE_DIR="${nousage}" bash "${INSTALLER}" 2>&1) || fail "install of a release without the Usage meter failed: ${out}"
+printf '%s\n' "${out}" | grep -q "has no Usage meter; skipping it" || fail "a release without the Usage meter did not say it skipped it"
+[ ! -e "${uhome}/desktop-plugins/usage-meter" ] || fail "a release without the Usage meter installed it anyway"
+assert_plugin "${uhome}" "grokbot-override/plugin.js"
+echo "OK  Usage meter: installed by default, KIT_SKIP_USAGE=1 skips it, a release without it installs without it"
 
 # The record is written atomically as the last step of the rollback-protected
 # install: a normal run leaves only the record (no temp file); a failure just
@@ -417,7 +435,7 @@ ahome=$(new_home)
 HERMES_HOME="${ahome}" KIT_SOURCE_DIR="${ROOT}" bash "${INSTALLER}" >/dev/null || fail "atomic-record: first install failed"
 arec="${ahome}/desktop-plugins/.hermes-bot-kit-install"
 grep -qx 'release=local' "${arec}" || fail "atomic-record: record has no release=local"
-grep -qx 'plugins=computer-viewer grokbot-override' "${arec}" || fail "atomic-record: record has the wrong plugins"
+grep -qx 'plugins=computer-viewer grokbot-override usage-meter' "${arec}" || fail "atomic-record: record has the wrong plugins"
 leftover() { find "${ahome}/desktop-plugins" -maxdepth 1 -name '.hermes-bot-kit-install.*' | grep -q .; }
 leftover && fail "atomic-record: a temp record was left after a normal install"
 printf 'release=v2000.01.01\nplugins=computer-viewer\n' > "${arec}"
@@ -468,7 +486,7 @@ lhome=$(new_home)
 FAKE_ROOT="${legacy}" remote_install ok "${log}" "${lhome}" v2026.11.09 >/dev/null 2>&1 || fail "a release that predates Grokbot Override failed"
 [ -f "${lhome}/desktop-plugins/computer-viewer/plugin.js" ] || fail "legacy release: computer-viewer missing"
 [ ! -e "${lhome}/desktop-plugins/grokbot-override" ] || fail "legacy release: grokbot-override installed"
-grep -qx 'plugins=computer-viewer' "${lhome}/desktop-plugins/.hermes-bot-kit-install" || fail "legacy record lists grokbot-override"
+grep -qx 'plugins=computer-viewer usage-meter' "${lhome}/desktop-plugins/.hermes-bot-kit-install" || fail "legacy record lists grokbot-override"
 lhome2=$(new_home)
 if FAKE_ROOT="${legacy}" remote_install ok "${log}" "${lhome2}" v2026.11.16 >/dev/null 2>&1; then
   fail "a modern release whose manifest lacks Grokbot Override installed"

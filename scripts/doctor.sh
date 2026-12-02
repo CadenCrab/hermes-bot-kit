@@ -61,7 +61,9 @@ set -uo pipefail
 # groups.continue and v0.21.x several more APIs).
 MIN_DESKTOP="0.23.0"
 KIT_REPO="thomasbek3/hermes-bot-kit"
-KIT_PLUGINS="computer-viewer grokbot-override"
+KIT_PLUGINS="computer-viewer grokbot-override usage-meter"
+# Expected when there is no install record (the Usage meter is optional).
+KIT_DEFAULT_PLUGINS="computer-viewer grokbot-override"
 # Keep in step with RETIRED_PLUGINS in install.sh (tests/test-doctor.sh checks).
 RETIRED_PLUGINS="bubble-mode:hermes-bubble-mode-style task-dock:hermes-task-dock-style bot-sections:hermes-bot-sections-style"
 
@@ -149,6 +151,8 @@ plugin_of() {
     echo grokbot-override
   elif grep -Eq "PLUGIN_ID = ['\"]computer-viewer['\"]" "${f}" 2>/dev/null; then
     echo computer-viewer
+  elif grep -Eq "PLUGIN_ID = ['\"]usage-meter['\"]" "${f}" 2>/dev/null; then
+    echo usage-meter
   fi
 }
 
@@ -536,7 +540,7 @@ fi
 RECORD="${D}/.hermes-bot-kit-install"
 MANIFEST="${D}/MANIFEST.sha256"
 RELEASE="none"
-EXPECTED="${KIT_PLUGINS}"
+EXPECTED="${KIT_DEFAULT_PLUGINS}"
 # Removed on purpose (install.sh --uninstall leaves <home>/hermes-bot-kit-removed-<ts>/UNINSTALLED):
 # no install record and no kit plugin folder means "not installed", not a FIX per plugin.
 UNINSTALLED=0
@@ -643,6 +647,10 @@ for p in ${KIT_PLUGINS}; do
   # manifest (its skills/ go to the profiles, not here).
   if [ ! -f "${MANIFEST}" ]; then
     fix "${p}-files" "${p}: no MANIFEST.sha256 next to the plugins, so this copy can't be checked" "reinstall: $(installer_cmd)"
+    continue
+  fi
+  if ! awk -v r="${p}/plugin.js" '$2 == r { found = 1 } END { exit !found }' "${MANIFEST}" && ! expected "${p}"; then
+    info "${p}-files" "${p}: present but the installed release does not include it (it came from another install, e.g. a fork); left alone"
     continue
   fi
   if ! awk -v r="${p}/plugin.js" '$2 == r { found = 1 } END { exit !found }' "${MANIFEST}"; then
