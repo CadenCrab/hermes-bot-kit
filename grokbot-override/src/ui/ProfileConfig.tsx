@@ -5,7 +5,7 @@
 import * as React from 'react'
 
 import { catalogueKey, createCatalogue, effortChoices, modelCaps, speedChoices, UNSUPPORTED_HINT } from '../core/modelSheet.js'
-import { boundedFetch, mcpNeedsSetup, modelOptionsParams, providerMatches, providerModels, toggleEntry, usableProviders } from '../core/profileConfig.js'
+import { boundedFetch, mcpNeedsSetup, modelOptionsParams, providerLabel, providerMatches, providerModels, toggleEntry, usableProviders } from '../core/profileConfig.js'
 import { resolveBotConnectionRoute } from '../core/routing.js'
 import { Check, Field, Select } from './kit'
 import { installSkill, loadProfileConfig, request, searchSkills } from './rosterActions'
@@ -88,7 +88,7 @@ export function ModelPicker({
 }) {
   const { loading, error, data } = useModelOptions(bot, { foreground })
   const [manual, setManual] = React.useState<boolean | null>(null)
-  const providers = usableProviders(data)
+  const providers = usableProviders(data, value.provider)
   const known = !value.provider || providers.some((p: any) => providerMatches(p, value.provider))
   const freeText = loading ? false : (manual ?? !known)
   const grid = children ? 'gbo-row2 gbo-model-grid' : 'gbo-row2'
@@ -110,6 +110,8 @@ export function ModelPicker({
           </button>
         ) : error ? (
           <span className="gbo-field-hint">The model list did not load ({error}); type them instead.</span>
+        ) : data ? (
+          <span className="gbo-field-hint">No provider is connected on this bot’s machine yet. Connect one in Hermes (an API key or a subscription login), or type one here.</span>
         ) : null}
       </div>
     )
@@ -118,7 +120,7 @@ export function ModelPicker({
   const models = active ? providerModels(active) : []
   const providerOptions: Array<[string, string]> = loading
     ? [[NONE, 'Default (the profile’s own)'], ...(value.provider ? [[value.provider, value.provider] as [string, string]] : [])]
-    : [[NONE, 'Default (the profile’s own)'], ...providers.map((p: any) => [p.slug, p.name || p.slug] as [string, string]), [CUSTOM, 'Custom…']]
+    : [[NONE, 'Default (the profile’s own)'], ...providers.map((p: any) => [p.slug, providerLabel(p)] as [string, string]), [CUSTOM, 'Custom…']]
   const modelOptions: Array<[string, string]> = (models.includes(value.model) || !value.model ? models : [value.model, ...models]).map((m: string) => [m, m] as [string, string])
   return (
     <div className={grid} aria-busy={loading || undefined}>
@@ -170,7 +172,7 @@ export function ModelExtraFields({
   // Mounted inside ModelPicker's grid, so its effect runs first: it starts
   // the (shared) catalogue read, foreground like the sheet's other reads.
   const { loading, data } = useModelOptions(bot, { foreground: true })
-  const providers = usableProviders(data)
+  const providers = usableProviders(data, provider)
   const row = providers.find((p: any) => providerMatches(p, provider)) || null
   // Unknown until the catalogue arrives; afterwards a model it does not
   // describe (Default, custom) gets the unrestricted Hermes defaults.

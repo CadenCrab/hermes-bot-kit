@@ -165,8 +165,25 @@ export function providerModels(provider) {
   return (provider?.models || []).map(m => (typeof m === 'string' ? m : m?.id || m?.name || '')).filter(Boolean)
 }
 
-export function usableProviders(options) {
-  return (options?.providers || []).filter(p => p && p.slug)
+/** A provider this machine is signed in to, by API key or subscription login.
+ *  Hermes marks the rest `authenticated: false` (hermes_cli/inventory.py
+ *  _apply_picker_hints: "paste KEY to activate" skeleton rows, and a saved
+ *  provider whose credentials stopped working). */
+export function isConnected(provider) {
+  return Boolean(provider && provider.slug) && provider.authenticated !== false
+}
+
+/** The providers the Provider select offers: connected ones only. `keep` (the
+ *  bot's current provider) stays listed even when it is not connected, so the
+ *  select never silently shows something other than what the profile has. */
+export function usableProviders(options, keep = '') {
+  return (options?.providers || []).filter(p => p && p.slug && (p.authenticated !== false || providerMatches(p, keep)))
+}
+
+/** The select's label for a provider row. */
+export function providerLabel(provider) {
+  const name = provider?.name || provider?.slug || ''
+  return isConnected(provider) ? name : `${name} (not connected)`
 }
 
 /** Skills hub (skills-hub.tsx:146): search is the shared hub, asked on the

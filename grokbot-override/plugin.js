@@ -48678,8 +48678,15 @@ function providerMatches(provider, value) {
 function providerModels(provider) {
   return (provider?.models || []).map((m) => typeof m === "string" ? m : m?.id || m?.name || "").filter(Boolean);
 }
-function usableProviders(options) {
-  return (options?.providers || []).filter((p) => p && p.slug);
+function isConnected(provider) {
+  return Boolean(provider && provider.slug) && provider.authenticated !== false;
+}
+function usableProviders(options, keep = "") {
+  return (options?.providers || []).filter((p) => p && p.slug && (p.authenticated !== false || providerMatches(p, keep)));
+}
+function providerLabel(provider) {
+  const name = provider?.name || provider?.slug || "";
+  return isConnected(provider) ? name : `${name} (not connected)`;
 }
 function skillQualifiedId(row) {
   const id = row && typeof row.identifier === "string" ? row.identifier.trim() : "";
@@ -59735,7 +59742,7 @@ function ModelPicker({
 }) {
   const { loading, error, data } = useModelOptions(bot, { foreground });
   const [manual, setManual] = React16.useState(null);
-  const providers = usableProviders(data);
+  const providers = usableProviders(data, value.provider);
   const known = !value.provider || providers.some((p) => providerMatches(p, value.provider));
   const freeText = loading ? false : manual ?? !known;
   const grid = children ? "gbo-row2 gbo-model-grid" : "gbo-row2";
@@ -59750,12 +59757,12 @@ function ModelPicker({
         "The model list did not load (",
         error,
         "); type them instead."
-      ] }) : null
+      ] }) : data ? /* @__PURE__ */ jsx17("span", { className: "gbo-field-hint", children: "No provider is connected on this bot’s machine yet. Connect one in Hermes (an API key or a subscription login), or type one here." }) : null
     ] });
   }
   const active = providers.find((p) => providerMatches(p, value.provider)) || null;
   const models = active ? providerModels(active) : [];
-  const providerOptions = loading ? [[NONE, "Default (the profile’s own)"], ...value.provider ? [[value.provider, value.provider]] : []] : [[NONE, "Default (the profile’s own)"], ...providers.map((p) => [p.slug, p.name || p.slug]), [CUSTOM, "Custom…"]];
+  const providerOptions = loading ? [[NONE, "Default (the profile’s own)"], ...value.provider ? [[value.provider, value.provider]] : []] : [[NONE, "Default (the profile’s own)"], ...providers.map((p) => [p.slug, providerLabel(p)]), [CUSTOM, "Custom…"]];
   const modelOptions = (models.includes(value.model) || !value.model ? models : [value.model, ...models]).map((m) => [m, m]);
   return /* @__PURE__ */ jsxs16("div", { className: grid, "aria-busy": loading || void 0, children: [
     /* @__PURE__ */ jsx17(Field, { label: "Provider", children: /* @__PURE__ */ jsx17(
@@ -59789,7 +59796,7 @@ function ModelExtraFields({
   onChange
 }) {
   const { loading, data } = useModelOptions(bot, { foreground: true });
-  const providers = usableProviders(data);
+  const providers = usableProviders(data, provider);
   const row = providers.find((p) => providerMatches(p, provider)) || null;
   const caps = loading ? void 0 : model ? modelCaps(row, model) : null;
   const e2 = effortChoices({ provider: row?.slug || provider, model, caps, current: effort });
