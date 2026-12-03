@@ -148,7 +148,6 @@ Desktop plugins plus an optional agent plugin, one install:
 | 📊 **[Usage meter](usage-meter/)** *(this fork; installed from a clone)* | How much of each **AI subscription is left**, always in the status bar (`ChatGPT 62% · Claude 88%`), with every limit window, a bar and its reset time one click away. Reads Hermes's own usage numbers (Codex, Claude Pro/Max, OpenRouter) and shows one in-app notice when a window drops to 10% or less. Providers with no usage API show as *Not reported*; it never guesses. `KIT_SKIP_USAGE=1` leaves it out. |
 | 📱 **[texting-style](texting-style/)** | An **agent plugin** that makes bots *talk* like texting, not just look like it — and **only in Bot Mode chats**: short replies, mirrors your length, no walls of text, "on it" then the result. Regular Sessions stay stock. Per-profile install, one editable doctrine string. |
 | ✉️ **[email-drafts](email-drafts/)** | An **agent plugin**: bots write email as **drafts** that appear as Grok-Bot-style cards in the override's chat (editable To, Cc and body, your signature, attachments). Nothing leaves until you click **Send** (through Composio by default, using the `composio` CLI logged in on the bot's machine; or Gmail through Hermes's own OAuth sign-in, or SMTP), unless you allowed every recipient. Per-bot rules: allow recipient, needs approval, drafts off. Per-profile install. |
-| 📋 **[today](today/)** *(this fork)* | An **agent plugin**: the bot keeps a short **Today** list (deadlines, events, emails worth reading, packages, tasks) that shows as the **Today** card at the top of the override's profile panel. Tick done (with Undo), dismiss, open the link. Reads nothing by itself: the bot fills it from what it already checks. Per-profile install. |
 | 🛰️ **[remote-cua](remote-cua/)** | An **agent plugin**: Hermes's own `computer_use` tool drives a **remote Mac** over SSH (cua-driver's private daemon started through the exact pinned app, one SSH session per run), with a take-over lease the Computer pane uses for **Take over / Hand back**. Windows is accepted in config and refused for now. Linux VMs use Hermes's native path instead ([docs/LINUX-VM.md](docs/LINUX-VM.md)). Per-profile install. |
 | 💼 **[Slack](slack-connect/)** | Optional add-ons for the override's Slack card: **one-click Add to Slack** ([slack-connect](slack-connect/README.md), with [slack-relay](slack-relay/README.md) and [slack-http](slack-http/README.md)) and **Test connection** ([slack-check](slack-check/README.md)). |
 
@@ -277,7 +276,7 @@ changing nothing, if that fails. Then it moves `grokbot-override` and
 deleted and nothing is restarted: **⌘K → Reload desktop plugins**, or restart
 Hermes Desktop. Running it again says nothing is installed.
 
-Agent plugins (texting-style, email-drafts, today, remote-cua, the Slack plugins) are
+Agent plugins (texting-style, email-drafts, remote-cua, the Slack plugins) are
 per profile and may be enabled in `config.yaml`, so `--uninstall` leaves them
 and every `config.yaml` alone. It lists where it found each one, with the
 removal steps from that plugin's README (for example
@@ -353,7 +352,6 @@ slack-check/        optional backend plugin: the Slack card's Test connection
 slack-connect/      optional Add to Slack add-on (with slack-relay/, slack-http/)
 texting-style/      agent plugin: SMS-register reply style, per profile
 email-drafts/       agent plugin: email drafts the user sends from a chat card, per profile
-today/              agent plugin: the bot's Today list, shown as the override's Today card
 usage-meter/        desktop plugin: subscription usage in the status bar (this fork)
 remote-cua/         agent plugin: native computer_use on a remote Mac over SSH, take-over lease
 computer-viewer/    Computer: plugin, host connect scripts, HD agent, docs

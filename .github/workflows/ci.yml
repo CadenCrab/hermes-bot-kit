@@ -57,9 +57,6 @@ jobs:
       - name: Email-drafts tests
         run: python3 -m unittest discover -s email-drafts/tests -p 'test_*.py'
 
-      - name: Today tests
-        run: python3 -m unittest discover -s today/tests -p 'test_*.py'
-
       # A fake ssh and a fake driver: nothing leaves the runner. The tests that need a Hermes
       # checkout (the private-import contract, the backend on Hermes's real session) skip here;
       # run them locally with Hermes's venv (remote-cua/README.md). PyYAML: the route fixtures and the

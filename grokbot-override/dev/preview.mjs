@@ -90,7 +90,7 @@ function slackPages() {
 
 mkdirSync(outDir, { recursive: true })
 const file = await bundlePreview()
-const { render, renderAvatarSheet, renderComputerCard, renderTodayCard, renderUsageCard, renderScreenState, CARDS_DEMO_FILES, CARDS_DEMO_ITEMS, DIRECTIVE_FILES, DIRECTIVE_ITEMS, LIVE_APPROVAL_FILES, LIVE_APPROVAL_ITEMS, LIVE_APPROVAL_SETTLED_FILES, LIVE_APPROVAL_SETTLED_ITEMS, LIVE_EMAIL_ITEMS, LIVE_TASK_FILES, LIVE_TASK_ITEMS, CARD_ITEMS, CARD_MULTI_WAITING, CARD_SETTLED_ITEMS, CARD_WAITING, MD_ITEMS, NEW_ITEMS, NEW_ITEMS_FIRST_UNREAD, SHORT_ITEMS, USER_ITEMS } = await import(pathToFileURL(file).href)
+const { render, renderAvatarSheet, renderComputerCard, renderUsageCard, renderScreenState, CARDS_DEMO_FILES, CARDS_DEMO_ITEMS, DIRECTIVE_FILES, DIRECTIVE_ITEMS, LIVE_APPROVAL_FILES, LIVE_APPROVAL_ITEMS, LIVE_APPROVAL_SETTLED_FILES, LIVE_APPROVAL_SETTLED_ITEMS, LIVE_EMAIL_ITEMS, LIVE_TASK_FILES, LIVE_TASK_ITEMS, CARD_ITEMS, CARD_MULTI_WAITING, CARD_SETTLED_ITEMS, CARD_WAITING, MD_ITEMS, NEW_ITEMS, NEW_ITEMS_FIRST_UNREAD, SHORT_ITEMS, USER_ITEMS } = await import(pathToFileURL(file).href)
 const host = live ? hostCss() : ''
 if (live && !host) console.warn('no Hermes stylesheet found: rendering without the host cascade')
 // ROSTER indexes: 0 travel, 1 scholar, 4 recipes (pink), 5 sunny (yellow).
@@ -171,7 +171,6 @@ if (live) {
   // The profile panel's Computer card per state (light | dark side by side).
   for (const state of ['awake', 'awake-no-still', 'asleep', 'unavailable']) writeFileSync(join(outDir, `card-${state}.html`), renderComputerCard(state, { hostCss: host }))
   writeFileSync(join(outDir, 'card-usage.html'), renderUsageCard({ hostCss: host }))
-  writeFileSync(join(outDir, 'card-today.html'), renderTodayCard({ hostCss: host }))
 }
 rmSync(dirname(file), { recursive: true, force: true })
 console.log(`wrote ${Object.keys(pages).length} pages to ${outDir}`)

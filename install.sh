@@ -1156,8 +1156,6 @@ un_agent_report() {
       [ -d "${home}" ] || continue
       case "${dir}" in
         platforms/slack) [ -f "${home}/plugins/platforms/slack/http_adapter.py" ] || continue ;;
-        # A generic name: only the kit's own copy (its manifest names the kit).
-        today) grep -qs "hermes-bot-kit" "${home}/plugins/today/plugin.yaml" || continue ;;
         *) [ -e "${home}/plugins/${dir}" ] || [ -L "${home}/plugins/${dir}" ] || continue ;;
       esac
       where="${where:+${where}, }${home}"
@@ -1174,7 +1172,6 @@ un_agent_report() {
   done <<EOF
 texting-style|texting-style|move plugins/texting-style out of that Hermes home and take texting-style out of plugins.enabled in its config.yaml (${KIT_DOCS}/texting-style/README.md)
 email-drafts|email-drafts|move plugins/email-drafts out of that Hermes home and take email-drafts out of plugins.enabled in its config.yaml (${KIT_DOCS}/email-drafts/README.md)
-today|today|move plugins/today out of that Hermes home and take today out of plugins.enabled in its config.yaml (${KIT_DOCS}/today/README.md)
 remote-cua|remote-cua|move plugins/remote-cua out, take remote-cua out of plugins.enabled and remove the computer_use.backend / remote_cua lines in its config.yaml (${KIT_DOCS}/remote-cua/README.md#uninstall)
 slack-check|slack-check|move plugins/slack-check out and take slack-check out of plugins.enabled in its config.yaml (${KIT_DOCS}/slack-check/README.md)
 slack-connect|slack-connect|from a clone: bash slack-connect/install.sh --uninstall --dry-run, then without --dry-run (${KIT_DOCS}/slack-connect/README.md#uninstall)

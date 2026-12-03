@@ -112,9 +112,6 @@ go back to the override's tab or roster.
   only if the bot is still on the one it switched to. The switch back runs while Hermes Desktop is open
   (checked every few minutes) or the next time it opens; **Switch back now** and **Keep** are on the card.
   The model list in the sheet shows only providers this machine is signed in to.
-- With the kit's [today](../today/README.md) agent plugin on the bot, a **Today** card at the top of the
-  panel shows the bot's Today list (deadlines, events, emails, packages, tasks): tick done (Undo for a day),
-  dismiss, or open its link. Hidden for a bot without the plugin.
 - Replies are **formatted live while they stream**: bold, lists, headings, links, inline code and code blocks
   (with Copy) appear as the bot types, through the same renderer and the same bubble markup as a finished
   reply, so settled formatting does not jump when the reply completes. A half-typed `**`, link, table row,

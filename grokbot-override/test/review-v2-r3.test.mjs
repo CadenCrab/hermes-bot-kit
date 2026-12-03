@@ -402,7 +402,6 @@ const CALL_SITES = [
   ['core/botMeta.js', 'looksUnsupported', 1, 'read-only verdict: keep the save local (no server write)'],
   ['ui/app.ts', 'looksUnsupported', 1, 'read-only: room list shows none'],
   ['ui/Screen.tsx', 'looksUnsupported', 1, 'read-only: screen tab shows unavailable'],
-  ['ui/TodayCard.tsx', 'looksUnsupported', 1, 'read-only: the Today card hides when the today plugin is not served'],
   ['core/approvalMode.js', 'isUnknownConfigKey', 1, 'read-only: the approval-mode row hides'],
   ['core/approvalMode.js', 'looksUnsupported', 1, 'read-only: the approval-mode row hides']
 ]
