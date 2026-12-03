@@ -48,7 +48,7 @@ export function request(bot: any, method: string, params: Record<string, unknown
   return requester(bot, method, params, options)
 }
 
-function notify(kind: string, message: string, extra: Record<string, unknown> = {}) {
+export function notify(kind: string, message: string, extra: Record<string, unknown> = {}) {
   try {
     host?.notify?.({ kind, message, ...extra })
   } catch {

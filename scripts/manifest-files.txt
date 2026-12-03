@@ -19,6 +19,10 @@ email-drafts/schemas.py
 email-drafts/senders.py
 email-drafts/store.py
 email-drafts/skills/email-drafts/SKILL.md
+today/plugin.yaml
+today/__init__.py
+today/board.py
+today/skills/today/SKILL.md
 grokbot-override/skills/agent-cards/SKILL.md
 remote-cua/plugin.yaml
 remote-cua/__init__.py

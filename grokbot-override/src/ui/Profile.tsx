@@ -26,6 +26,7 @@ import { openBotScreen, useScreenThumb } from './Screen'
 import { SlackStatusCard, SuggestedSlack } from './SlackSetup'
 import { useStore } from './store'
 import { OverlayScroll } from './OverlayScroll'
+import { TodayCard } from './TodayCard'
 import { UsageCard } from './UsageCard'
 
 function jobWhen(job: any): string {
@@ -218,6 +219,8 @@ export function ProfilePanel({ bot, onClose }: { bot: any; onClose?: () => void 
         {description ? <div className="gbo-panel-sub">{description}</div> : null}
       </div>
       <div className="details__sections">
+
+      <TodayCard bot={bot} />
 
       <section className="gbo-panel-section">
         <div className="section-label section-label--row gbo-panel-label">

@@ -22,6 +22,8 @@ import { slack } from '../src/ui/slackActions'
 import { SlackConnect } from '../src/ui/SlackConnect'
 import { BotScreen, screenStore, screenThumbKey, screenThumbs } from '../src/ui/Screen'
 import { ProfilePanel } from '../src/ui/Profile'
+import { TodayCard } from '../src/ui/TodayCard'
+import { primeSwitch } from '../src/ui/modelSwitch'
 import { UsageCard } from '../src/ui/UsageCard'
 import { deflateSync } from 'node:zlib'
 const avatarShapeForKey = (key: string) => avatarShapeFor(key).name
@@ -470,6 +472,50 @@ export function renderUsageCard({ hostCss = '' }: { hostCss?: string } = {}) {
       <div data-gbo-root="" className="gbo-ws">
         <div className="details gbo-panel-dock" style={{ width: 342, padding: '16px 12px' }}>
           <UsageCard bot={bot} defaultOpen={open} />
+        </div>
+      </div>
+    </div>
+  )
+  const body = renderToStaticMarkup(
+    <div className="preview-card-pair">
+      {column('light', false)}
+      {column('light', true)}
+      {column('dark', false)}
+      {column('dark', true)}
+    </div>
+  )
+  const page = `
+html, body { margin: 0; }
+body { background: #808080; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+.preview-card-pair { display: flex; gap: 0; width: max-content; }
+.preview-card-col { width: 342px; height: 520px; display: flex; }
+.preview-card-col > .gbo-ws { flex: 1; }
+.preview-card-col *, .preview-card-col *::before { animation: none !important; transition: none !important; }
+`
+  const host = hostCss ? `<link rel="stylesheet" href="${hostCss}">` : ''
+  return `<!doctype html><html><head><meta charset="utf-8">${host}<style>${CSS}
+${page}</style></head><body>${body}</body></html>`
+}
+
+export function renderTodayCard({ hostCss = '' }: { hostCss?: string } = {}) {
+  const bot = ROSTER[0]
+  primeBotModel(bot, { provider: 'openai-codex', model: 'gpt-6' })
+  primeModelOptions(bot, demoModelOptions())
+  const now = Date.now()
+  const day = (d: number) => { const t = new Date(now + d * 86400e3); return `${t.getFullYear()}-${String(t.getMonth() + 1).padStart(2, '0')}-${String(t.getDate()).padStart(2, '0')}` }
+  const today = { ok: true, open: 4, items: [
+    { id: 'td_000000000001', status: 'open', kind: 'deadline', title: 'Lab report due', due: new Date(now + 5 * 3600e3).toISOString(), source: 'Canvas', important: true, link: 'https://example.com/a' },
+    { id: 'td_000000000002', status: 'open', kind: 'email', title: 'Reply to the landlord about the lease', detail: 'Asked for a renewal answer by Friday.', source: 'Gmail', due: day(2) },
+    { id: 'td_000000000003', status: 'open', kind: 'package', title: 'Headphones arriving', due: day(1), source: 'UPS' },
+    { id: 'td_000000000004', status: 'open', kind: 'task', title: 'Renew the parking permit' },
+    { id: 'td_000000000005', status: 'done', kind: 'event', title: 'Dentist 9:30am' }
+  ] }
+  primeSwitch(bot, { from: { provider: 'openai-codex', model: 'gpt-6' }, to: { provider: 'anthropic', model: 'claude-opus-5-5' }, fromSlug: 'openai-codex', untilMs: now + 52 * 3600e3, startedAt: now })
+  const column = (theme: 'light' | 'dark', open: boolean) => (
+    <div className={theme === 'dark' ? 'dark preview-card-col' : 'preview-card-col'}>
+      <div data-gbo-root="" className="gbo-ws">
+        <div className="details gbo-panel-dock" style={{ width: 342, padding: '16px 12px' }}>
+          {open ? <UsageCard bot={bot} /> : <TodayCard bot={bot} initial={today} />}
         </div>
       </div>
     </div>

@@ -10,6 +10,8 @@ import { rowKey } from '../core/roster.js'
 import { accountStateText, resetsIn, rowDetail, rowSummary, subscriptionRows, usageTone } from '../core/subscriptionUsage.js'
 import { IconChevronDown } from './icons'
 import { IconRefresh } from './iconsRoster'
+import { currentUsageRow, modelText, resetAt, shouldOfferSwitch, switchCandidates } from '../core/modelSwitch.js'
+import { keepCurrent, switchBack, switches, switchFor, switchUntilReset } from './modelSwitch'
 import { refreshModelOptions, useModelOptions } from './ProfileConfig'
 import { roster2 } from './rosterStores'
 import { useStore } from './store'
@@ -70,6 +72,109 @@ function Details({ row, now }: { row: any; now: number }) {
     )
   }
   return null
+}
+
+/** "Switch until reset": the offer when the bot's own plan is low or used
+ *  up, and the note while a switch is on (core/modelSwitch.js). */
+export function SwitchOffer({ bot, data, model, now }: { bot: any; data: any; model: any; now: number }) {
+  useStore(switches)
+  const record = switchFor(bot)
+  const [pick, setPick] = React.useState('')
+  const [confirming, setConfirming] = React.useState(false)
+  const [busy, setBusy] = React.useState(false)
+  const [error, setError] = React.useState('')
+  const current = model?.provider || ''
+  const row = currentUsageRow(data, current)
+  const run = (fn: () => Promise<any>) => {
+    setBusy(true)
+    setError('')
+    Promise.resolve()
+      .then(fn)
+      .catch((e: any) => setError(String(e?.message || e)))
+      .finally(() => setBusy(false))
+  }
+
+  if (record) {
+    const when = record.untilMs ? resetsIn(record.untilMs, now) : null
+    return (
+      <div className="gbo-usage-switch is-on">
+        <div className="gbo-usage-switch-text">
+          {record.error ? (
+            <>Could not switch back to {modelText(record.from)}: {record.error}</>
+          ) : (
+            <>
+              On {modelText(record.to)} until the plan resets{when && when !== 'now' ? ` (in ${when})` : ''}, then back to {modelText(record.from)}. The switch back happens while Hermes Desktop is open, or the next time it opens.
+            </>
+          )}
+        </div>
+        {error ? <div className="gbo-usage-switch-error">{error}</div> : null}
+        <div className="gbo-usage-switch-actions">
+          <button type="button" className="gbo-btn is-primary" disabled={busy} onClick={() => run(() => switchBack(bot))}>
+            {record.error ? 'Try again' : 'Switch back now'}
+          </button>
+          <button type="button" className="gbo-btn" disabled={busy} onClick={() => keepCurrent(bot)}>
+            Keep {record.to.model || 'this model'}
+          </button>
+        </div>
+      </div>
+    )
+  }
+
+  if (!model?.loaded || !shouldOfferSwitch(row)) return null
+  const options = switchCandidates(data, current)
+  if (!options.length) return null
+  const choices = options.flatMap((c: any) => c.models.map((m: string) => ({ id: `${c.provider}\u0000${m}`, provider: c.provider, model: m, label: `${c.name} · ${m}`, note: c.note })))
+  const chosen = choices.find((c: any) => c.id === pick) || choices[0]
+  const until = resetAt(row)
+  const when = until ? resetsIn(until, now) : null
+  const lead = row!.limited ? `${row!.short} is used up for this bot` : `${row!.short} is running low (${row!.tightest.remaining}% left)`
+  return (
+    <div className="gbo-usage-switch">
+      <div className="gbo-usage-switch-text">
+        {lead}. Use another model until it resets{when && when !== 'now' ? ` in ${when}` : ''}?
+      </div>
+      <label className="gbo-usage-switch-pick">
+        <select aria-label="Model to use meanwhile" value={chosen.id} disabled={busy} onChange={e => { setPick(e.target.value); setConfirming(false) }}>
+          {choices.map((c: any) => (
+            <option key={c.id} value={c.id}>{c.label}</option>
+          ))}
+        </select>
+        <span className="gbo-usage-switch-note">{chosen.note}</span>
+      </label>
+      {confirming ? (
+        <div className="gbo-usage-switch-text">
+          Switch {bot?.name || 'this bot'} from {modelText({ provider: current, model: model.model })} to {chosen.model}? It switches back once {row!.short} resets.
+        </div>
+      ) : null}
+      {error ? <div className="gbo-usage-switch-error">{error}</div> : null}
+      <div className="gbo-usage-switch-actions">
+        {confirming ? (
+          <>
+            <button
+              type="button"
+              className="gbo-btn is-primary"
+              disabled={busy}
+              onClick={() =>
+                run(async () => {
+                  await switchUntilReset(bot, { from: { provider: current, model: model.model }, to: { provider: chosen.provider, model: chosen.model }, row })
+                  setConfirming(false)
+                })
+              }
+            >
+              {busy ? 'Switching…' : 'Switch'}
+            </button>
+            <button type="button" className="gbo-btn" disabled={busy} onClick={() => setConfirming(false)}>
+              Cancel
+            </button>
+          </>
+        ) : (
+          <button type="button" className="gbo-btn is-primary" disabled={busy} onClick={() => setConfirming(true)}>
+            Switch until reset
+          </button>
+        )}
+      </div>
+    </div>
+  )
 }
 
 /** `defaultOpen`: start expanded (the preview harness). */
@@ -172,6 +277,7 @@ export function UsageCard({ bot, defaultOpen = false }: { bot: any; defaultOpen?
             </div>
           )
         })}
+        {data ? <SwitchOffer bot={bot} data={data} model={model} now={now} /> : null}
         {open && reported.length && silent.length ? (
           <div className="gbo-usage-foot">Not reported (no usage API): {silent.map((r: any) => r.short).join(', ')}</div>
         ) : null}

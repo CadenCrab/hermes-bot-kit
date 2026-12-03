@@ -142,6 +142,10 @@ Offer these; install only what the person wants.
   [remote-cua/README.md](remote-cua/README.md). remote-cua needs a one-time
   setup at the Mac's own screen, which an agent cannot do over SSH. Never run
   `cua-driver permissions grant` remotely.
+- **today** (the bot keeps a short Today list that shows as the Today card in
+  the override's profile panel) is a per-profile agent plugin installed from a
+  clone: see [today/README.md](today/README.md). It reads no mail or calendar
+  itself; the bot fills it with its `today` tool.
 
 - **Daily auto-update** (installs each new release by itself; macOS and
   Linux): the install command from step 2 with `--auto-update on` after

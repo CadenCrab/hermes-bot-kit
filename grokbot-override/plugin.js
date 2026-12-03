@@ -296,9 +296,9 @@ var __getOwnPropNames = Object.getOwnPropertyNames;
 var __esm = (fn, res) => function __init() {
   return fn && (res = (0, fn[__getOwnPropNames(fn)[0]])(fn = 0)), res;
 };
-var __export = (target, all) => {
-  for (var name in all)
-    __defProp(target, name, { get: all[name], enumerable: true });
+var __export = (target, all2) => {
+  for (var name in all2)
+    __defProp(target, name, { get: all2[name], enumerable: true });
 };
 
 // src/core/sheetGrid.js
@@ -15906,7 +15906,7 @@ var init_xlsx = __esm({
         for (var i2 = 0; i2 < o.length; ++i2) out[i2] = String.fromCharCode(o[i2]);
         return out.join("");
       }
-      function write(cfb, options) {
+      function write2(cfb, options) {
         var o = _write(cfb, options);
         switch (options && options.type || "buffer") {
           case "file":
@@ -16795,7 +16795,7 @@ var init_xlsx = __esm({
       exports.find = find;
       exports.read = read;
       exports.parse = parse;
-      exports.write = write;
+      exports.write = write2;
       exports.writeFile = write_file;
       exports.utils = {
         cfb_new,
@@ -28159,7 +28159,7 @@ function inflate(strm, flush) {
   var state;
   var input, output;
   var next;
-  var put;
+  var put2;
   var have, left;
   var hold;
   var bits;
@@ -28186,7 +28186,7 @@ function inflate(strm, flush) {
   if (state.mode === TYPE22) {
     state.mode = TYPEDO;
   }
-  put = strm.next_out;
+  put2 = strm.next_out;
   output = strm.output;
   left = strm.avail_out;
   next = strm.next_in;
@@ -28486,7 +28486,7 @@ function inflate(strm, flush) {
         /* falls through */
         case DICT:
           if (state.havedict === 0) {
-            strm.next_out = put;
+            strm.next_out = put2;
             strm.avail_out = left;
             strm.next_in = next;
             strm.avail_in = have;
@@ -28582,11 +28582,11 @@ function inflate(strm, flush) {
             if (copy === 0) {
               break inf_leave;
             }
-            arraySet(output, input, next, copy, put);
+            arraySet(output, input, next, copy, put2);
             have -= copy;
             next += copy;
             left -= copy;
-            put += copy;
+            put2 += copy;
             state.length -= copy;
             break;
           }
@@ -28771,14 +28771,14 @@ function inflate(strm, flush) {
         /* falls through */
         case LEN:
           if (have >= 6 && left >= 258) {
-            strm.next_out = put;
+            strm.next_out = put2;
             strm.avail_out = left;
             strm.next_in = next;
             strm.avail_in = have;
             state.hold = hold;
             state.bits = bits;
             inflate_fast(strm, _out);
-            put = strm.next_out;
+            put2 = strm.next_out;
             output = strm.output;
             left = strm.avail_out;
             next = strm.next_in;
@@ -28970,7 +28970,7 @@ function inflate(strm, flush) {
             from_source = state.window;
           } else {
             from_source = output;
-            from = put - state.offset;
+            from = put2 - state.offset;
             copy = state.length;
           }
           if (copy > left) {
@@ -28979,7 +28979,7 @@ function inflate(strm, flush) {
           left -= copy;
           state.length -= copy;
           do {
-            output[put++] = from_source[from++];
+            output[put2++] = from_source[from++];
           } while (--copy);
           if (state.length === 0) {
             state.mode = LEN;
@@ -28989,7 +28989,7 @@ function inflate(strm, flush) {
           if (left === 0) {
             break inf_leave;
           }
-          output[put++] = state.length;
+          output[put2++] = state.length;
           left--;
           state.mode = LEN;
           break;
@@ -29008,7 +29008,7 @@ function inflate(strm, flush) {
             state.total += _out;
             if (_out) {
               strm.adler = state.check = /*UPDATE(state.check, put - _out, _out);*/
-              state.flags ? makeTable(state.check, output, _out, put - _out) : adler32(state.check, output, _out, put - _out);
+              state.flags ? makeTable(state.check, output, _out, put2 - _out) : adler32(state.check, output, _out, put2 - _out);
             }
             _out = left;
             if ((state.flags ? hold : zswap32(hold)) !== state.check) {
@@ -29055,7 +29055,7 @@ function inflate(strm, flush) {
           return Z_STREAM_ERROR;
       }
     }
-  strm.next_out = put;
+  strm.next_out = put2;
   strm.avail_out = left;
   strm.next_in = next;
   strm.avail_in = have;
@@ -41903,17 +41903,17 @@ function confirmedSends(sends, rows) {
   }
   return done;
 }
-function mergeTailRows(loaded, tail) {
+function mergeTailRows(loaded2, tail) {
   const page = Array.isArray(tail) ? tail : [];
-  const rows = Array.isArray(loaded) ? loaded : [];
+  const rows = Array.isArray(loaded2) ? loaded2 : [];
   if (!page.length) return page;
   const first = rowIdentity(page[0], 0);
   const at = rows.findIndex((row, index) => rowIdentity(row, index) === first);
   if (at < 0) return page;
   return [...rows.slice(0, at), ...page];
 }
-function mergeOlderRows(older, loaded) {
-  const rows = Array.isArray(loaded) ? loaded : [];
+function mergeOlderRows(older, loaded2) {
+  const rows = Array.isArray(loaded2) ? loaded2 : [];
   const known = new Set(rows.map(rowIdentity));
   const fresh = (Array.isArray(older) ? older : []).filter((row, index) => !known.has(rowIdentity(row, index)));
   return [...fresh, ...rows];
@@ -42228,9 +42228,9 @@ function effectiveMeta(bot, localMeta, writes = {}, now = Date.now(), gateway = 
     }
   }
   delete merged.chat;
-  const write = writes?.[botMetaKey(bot)];
-  if (write && (write.sticky || now - Number(write.at || 0) < BOT_META_WRITE_FENCE_MS)) {
-    merged = { ...merged, ...write.patch };
+  const write2 = writes?.[botMetaKey(bot)];
+  if (write2 && (write2.sticky || now - Number(write2.at || 0) < BOT_META_WRITE_FENCE_MS)) {
+    merged = { ...merged, ...write2.patch };
   }
   return merged;
 }
@@ -44760,7 +44760,7 @@ function createChatController(bot, deps, options = {}) {
   async function load(canonical2, mine, { quiet = false } = {}) {
     const storedId = openedSessionId(canonical2);
     set(quiet ? { canonical: canonical2, storedId } : { phase: "loading", canonical: canonical2, storedId });
-    let loaded = false;
+    let loaded2 = false;
     try {
       const page = await readPageMeta(0);
       if (mine !== generation2 || disposed) return state;
@@ -44779,7 +44779,7 @@ function createChatController(bot, deps, options = {}) {
           chat: { ...initialChatState([...rowsToItems(rows), ...openSendsMissingFrom(state.chat?.items, rows)]) }
         });
       }
-      loaded = true;
+      loaded2 = true;
     } catch (error) {
       if (!attachOnOpen) {
         set({ phase: "error", error: `Could not read the Bot Chat history (${String(error?.message || error)})` });
@@ -44788,9 +44788,9 @@ function createChatController(bot, deps, options = {}) {
     }
     if (attachOnOpen) {
       try {
-        await attach({ withHistory: !loaded });
+        await attach({ withHistory: !loaded2 });
       } catch (error) {
-        if (!loaded) set({ phase: "error", error: String(error?.message || error) });
+        if (!loaded2) set({ phase: "error", error: String(error?.message || error) });
         else {
           set({ attachError: String(error?.message || error) });
           scheduleReattach();
@@ -47039,10 +47039,10 @@ function normalizeEntry(raw) {
     ...latestSource ? { latestSource } : {}
   };
 }
-function loadUnreadStore(saved) {
+function loadUnreadStore(saved2) {
   const out = {};
-  if (!saved || typeof saved !== "object" || Array.isArray(saved)) return out;
-  for (const [key, raw] of Object.entries(saved)) {
+  if (!saved2 || typeof saved2 !== "object" || Array.isArray(saved2)) return out;
+  for (const [key, raw] of Object.entries(saved2)) {
     if (typeof key !== "string" || !key.includes("::")) continue;
     const entry = normalizeEntry(raw);
     if (entry) out[key] = entry;
@@ -47707,8 +47707,8 @@ ${type}`;
     const own2 = current(owners.get(id));
     if (own2) return own2;
     if (owners.has(id)) owners.delete(id);
-    const all = current(globalJob);
-    return all && !all.except.has(id) ? all : null;
+    const all2 = current(globalJob);
+    return all2 && !all2.except.has(id) ? all2 : null;
   }
   function globalBlocked(except) {
     if (current(globalJob)) return true;
@@ -47831,153 +47831,356 @@ function createIdleRotation() {
   return { pass, reset };
 }
 
-// src/ui/sdk.ts
-import * as sdk from "@hermes/plugin-sdk";
-import * as React from "react";
-var host2 = sdk.host;
-var PALETTE_AREA2 = sdk.PALETTE_AREA ?? "palette";
-var CANONICAL_HYDRATION_TIMEOUT_MS = Number.isFinite(sdk.BOT_CHAT_SESSION_HYDRATION_TIMEOUT_MS) ? sdk.BOT_CHAT_SESSION_HYDRATION_TIMEOUT_MS : 6e4;
-function queryClient2() {
-  return sdk.queryClient ?? null;
+// src/core/profileConfig.js
+var MODEL_OPTIONS_SETTLE_MS = 2e4;
+function emptyAdvancedState() {
+  return {
+    loaded: false,
+    provider: "",
+    model: "",
+    soul: "",
+    skills: [],
+    toolsets: [],
+    mcp: [],
+    dirtyModel: false,
+    dirtySoul: false,
+    dirtySkills: false,
+    dirtyToolsets: false,
+    dirtyMcp: false
+  };
 }
-function profileColor2(name) {
-  try {
-    const fn = sdk.profileColor;
-    return typeof fn === "function" ? String(fn(name) || "") : "";
-  } catch {
-    return "";
-  }
+async function loadAdvanced(request2, bot) {
+  const opened = { spawnPriority: "foreground" };
+  const [res, cat] = await Promise.all([
+    request2(bot, "profiles.describe", { name: bot.name }, opened),
+    request2(bot, "mcp.catalog", { profile: bot.name }, opened).catch(() => null)
+  ]);
+  const configured = res?.mcp_servers || [];
+  const have = new Set(configured.map((m) => m.name));
+  const catalog = (cat && cat.servers || []).filter((s) => !have.has(s.name));
+  return {
+    ...emptyAdvancedState(),
+    provider: res?.model?.provider || "",
+    model: res?.model?.default || "",
+    soul: res?.soul || "",
+    skills: res?.skills || [],
+    toolsets: res?.toolsets || [],
+    mcp: [
+      ...configured.map((m) => ({ ...m, enabled: m.enabled !== false })),
+      ...catalog.map((s) => ({
+        name: s.name,
+        enabled: false,
+        fromCatalog: true,
+        installed: s.installed,
+        auth: s.auth,
+        requires: s.requires || [],
+        description: s.description || ""
+      }))
+    ],
+    loaded: true
+  };
 }
-function blobatarMarkup(seed, size, trait) {
-  const fn = sdk.blobatarSvg;
-  if (typeof fn !== "function") return null;
-  try {
-    return String(fn(seed, trait === void 0 ? { size } : { size, traits: { shape: trait } }));
-  } catch {
-    return null;
-  }
+function mcpNeedsSetup(m) {
+  return Boolean(m?.fromCatalog && !m.installed && ((m.requires || []).length > 0 || String(m.auth || "").toLowerCase() === "oauth"));
 }
-var MARKDOWN_SAFE_PROPS = Object.freeze({ media: false, previewOnly: true });
-function Markdown({ text: text3, decorateText }) {
-  const Component2 = sdk.MessageTextContent;
-  if (typeof Component2 === "function" || Component2 && typeof Component2 === "object") {
-    return React.createElement(Component2, decorateText ? { text: text3, decorateText, ...MARKDOWN_SAFE_PROPS } : { text: text3, ...MARKDOWN_SAFE_PROPS });
-  }
-  return React.createElement("div", { className: "gbo-plain" }, text3);
+function toggleEntry(state, kind, name, enabled) {
+  const dirtyKey = { skills: "dirtySkills", toolsets: "dirtyToolsets", mcp: "dirtyMcp" }[kind];
+  return { ...state, [dirtyKey]: true, [kind]: (state[kind] || []).map((x) => x.name === name ? { ...x, enabled } : x) };
 }
-function readPluginStorage(pluginId, key, fallback) {
-  try {
-    const raw = globalThis.localStorage?.getItem(`hermes.plugin.${pluginId}.${key}`);
-    if (raw === null || raw === void 0) return fallback;
-    return JSON.parse(raw);
-  } catch {
-    return fallback;
+function advancedPayload(bot, state, ensureSoul = (text3) => text3) {
+  const payload = { name: bot.name };
+  let clearModel = false;
+  let modelInvalid = false;
+  if (state.dirtySoul) payload.soul = ensureSoul(state.soul);
+  if (state.dirtyModel) {
+    const model = String(state.model || "").trim();
+    const provider = String(state.provider || "").trim();
+    if (model && provider) {
+      payload.model = model;
+      payload.provider = provider;
+    } else if (!model && !provider) clearModel = true;
+    else modelInvalid = true;
   }
+  if (state.dirtySkills) payload.disabled_skills = state.skills.filter((s) => !s.enabled).map((s) => s.name);
+  if (state.dirtyToolsets) {
+    const all2 = state.toolsets.length;
+    const enabled = state.toolsets.filter((t) => t.enabled);
+    payload.enabled_toolsets = enabled.length === all2 || enabled.length === 0 ? [] : enabled.map((t) => t.name);
+  }
+  if (state.dirtyMcp) payload.enabled_mcp_servers = (state.mcp || []).filter((m) => m.enabled).map((m) => m.name);
+  return { payload, clearModel, modelInvalid };
 }
-function desktopBridge() {
-  try {
-    return globalThis.window?.hermesDesktop ?? null;
-  } catch {
-    return null;
+async function applyAdvancedConfig(request2, bot, state, { ensureSoul, confirm } = {}) {
+  const { payload, clearModel, modelInvalid } = advancedPayload(bot, state, ensureSoul);
+  const applied = {};
+  if (modelInvalid) applied.model = false;
+  if (clearModel) {
+    try {
+      const result2 = await request2(bot, "cli.exec", { argv: ["--profile", bot.name, "config", "unset", "model"] });
+      applied.model = result2?.blocked !== true && result2?.code === 0;
+    } catch {
+      applied.model = false;
+    }
   }
+  if (Object.keys(payload).length === 1) return { ok: Object.values(applied).every(Boolean), applied };
+  const result = await request2(bot, "profiles.configure", payload);
+  const merged = { ...applied, ...result?.applied || {} };
+  let confirmation = null;
+  if (result?.confirm_required && payload.model && payload.provider) {
+    delete merged.model;
+    confirmation = { message: result.confirm_message || "This model needs your confirmation." };
+    if (typeof confirm === "function") {
+      const yes = await confirm(confirmation.message);
+      if (yes) {
+        const again = await request2(bot, "profiles.configure", { name: bot.name, model: payload.model, provider: payload.provider, confirm_expensive_model: true });
+        merged.model = again?.applied?.model !== false;
+        confirmation.accepted = true;
+      } else {
+        confirmation.accepted = false;
+      }
+    }
+  }
+  return { ...result, ok: Object.values(merged).every(Boolean), applied: merged, confirmation };
+}
+function boundedFetch(promise, settleMs = MODEL_OPTIONS_SETTLE_MS, timers2 = globalThis) {
+  if (typeof timers2?.setTimeout !== "function") return promise;
+  let id = null;
+  const deadline = new Promise((_, reject) => {
+    id = timers2.setTimeout(() => reject(new Error(`model.options did not answer within ${Math.round(settleMs / 1e3)}s`)), settleMs);
+  });
+  return Promise.race([promise, deadline]).finally(() => timers2.clearTimeout(id));
+}
+function modelOptionsParams() {
+  return { include_unconfigured: true, explicit_only: false };
+}
+function providerMatches(provider, value) {
+  if (!value || !provider) return false;
+  return provider.slug === value || provider.name === value || (provider.aliases || []).includes(value);
+}
+function providerModels(provider) {
+  return (provider?.models || []).map((m) => typeof m === "string" ? m : m?.id || m?.name || "").filter(Boolean);
+}
+function isConnected(provider) {
+  return Boolean(provider && provider.slug) && provider.authenticated !== false;
+}
+function usableProviders(options, keep = "") {
+  return (options?.providers || []).filter((p) => p && p.slug && (p.authenticated !== false || providerMatches(p, keep)));
+}
+function providerLabel(provider) {
+  const name = provider?.name || provider?.slug || "";
+  return isConnected(provider) ? name : `${name} (not connected)`;
+}
+function skillQualifiedId(row) {
+  const id = row && typeof row.identifier === "string" ? row.identifier.trim() : "";
+  return id.includes("/") ? id : "";
+}
+function skillSource(row) {
+  const parts = [row?.source, row?.trust || row?.trust_level].map((v) => typeof v === "string" ? v.trim() : "").filter(Boolean);
+  return parts.join(", ");
+}
+function shellQuote(value) {
+  const text3 = String(value ?? "").trim();
+  if (!text3 || text3.startsWith("-") || /['\u0000-\u001f\u007f]/.test(text3)) return "";
+  return `'${text3}'`;
+}
+var SKILL_BARE_NOTE = "The hub gave only a name, so Hermes picks the entry itself. Check which one first with hermes skills search <name>, which lists each entry's source and full identifier.";
+function skillRowAction(row, profile) {
+  const identifier = skillQualifiedId(row);
+  if (identifier) return { kind: "install", identifier };
+  const p = shellQuote(profile);
+  const n = shellQuote(row?.name);
+  if (!p || !n) return { kind: "none", note: "This name can't be shown as a safe command; install it from Hermes's own Skills page." };
+  return { kind: "command", command: `hermes -p ${p} skills install ${n}`, note: SKILL_BARE_NOTE };
 }
 
-// src/core/gatewayMeta.js
-var GATEWAY_META_STORAGE_KEY = "botMetaCache";
-var GATEWAY_META_MAX = 200;
-var GATEWAY_META_ENTRY_MAX_CHARS = 16e3;
-var GATEWAY_META_FRESH_MS = 5 * 6e4;
-var LISTING_FIELDS = ["ui_meta", "display_name", "title", "ui_meta_revisions"];
-var DROPPED = /* @__PURE__ */ new Set(["chat", "image", "pet"]);
-function plainObject(value) {
-  return value && typeof value === "object" && !Array.isArray(value);
+// src/core/subscriptionUsage.js
+var LOW_PERCENT = 20;
+var ALERT_PERCENT = 10;
+var SHORT_NAMES = {
+  "openai-codex": "ChatGPT",
+  anthropic: "Claude",
+  openrouter: "OpenRouter",
+  nous: "Nous"
+};
+function clampPercent(v) {
+  if (v === null || v === void 0 || v === "") return null;
+  const n = Number(v);
+  if (!Number.isFinite(n)) return null;
+  return Math.max(0, Math.min(100, n));
 }
-function hasListingMeta(bot) {
-  return Boolean(bot) && LISTING_FIELDS.some((field) => Object.prototype.hasOwnProperty.call(bot, field) && bot[field] !== void 0 && bot[field] !== null);
+function parseMs(iso) {
+  if (!iso) return null;
+  const ms = Date.parse(iso);
+  return Number.isFinite(ms) ? ms : null;
 }
-function gatewayMetaKey(bot) {
-  if (!bot || hasListingMeta(bot)) return "";
-  const route = resolveBotConnectionRoute(bot).route;
-  return route && route.mode === "remote" ? botRouteKey(route) : "";
+function shortProviderName(provider) {
+  const slug = String(provider?.slug || "");
+  return SHORT_NAMES[slug] || provider?.name || slug || "Provider";
 }
-function gatewayMetaEntry(row, now = Date.now()) {
-  if (!plainObject(row)) return null;
-  const raw = row.ui_meta?.["hermes-bots"];
-  const meta = {};
-  if (plainObject(raw)) {
-    for (const [key, value] of Object.entries(raw)) if (!DROPPED.has(key) && value !== void 0) meta[key] = value;
+function usageWindows(windows) {
+  const out = [];
+  for (const w of Array.isArray(windows) ? windows : []) {
+    const used = clampPercent(w?.used_percent);
+    if (used === null) continue;
+    out.push({
+      label: String(w?.label || "Limit"),
+      remaining: Math.round(100 - used),
+      resetMs: parseMs(w?.resets_at),
+      scope: w?.scope === "model" ? "model" : "account"
+    });
   }
-  const entry = {
-    meta,
-    display_name: typeof row.display_name === "string" ? row.display_name.trim() : "",
-    description: typeof row.description === "string" ? row.description : "",
-    at: Number(now) || 0
-  };
-  try {
-    if (JSON.stringify(entry).length > GATEWAY_META_ENTRY_MAX_CHARS) return null;
-  } catch {
-    return null;
+  return out.sort((a2, b2) => (a2.scope === "model") - (b2.scope === "model") || a2.remaining - b2.remaining);
+}
+var ACCOUNT_STATES = /* @__PURE__ */ new Set(["ready", "limited", "unknown", "unavailable"]);
+function subscriptionRows(options, current = "") {
+  const rows = [];
+  const want = String(current || "").trim();
+  for (const p of Array.isArray(options?.providers) ? options.providers : []) {
+    if (!p || !p.slug || p.authenticated === false) continue;
+    const isCurrent = Boolean(want) && (p.slug === want || p.name === want || (p.aliases || []).includes(want));
+    const base4 = { slug: p.slug, name: p.name || p.slug, short: shortProviderName(p), current: isCurrent };
+    const usage = p.usage || null;
+    if (usage && Array.isArray(usage.accounts) && usage.accounts.length) {
+      const accounts = usage.accounts.map((a2, i) => ({
+        id: String(a2?.id || i),
+        label: String(a2?.label || "") || `Account ${i + 1}`,
+        state: ACCOUNT_STATES.has(a2?.state) ? a2.state : "unknown",
+        resetMs: parseMs(a2?.resets_at),
+        windows: usageWindows(a2?.windows)
+      }));
+      const best = accounts.filter((a2) => a2.state === "ready" && a2.windows.length).map((a2) => a2.windows[0]).sort((x, y) => y.remaining - x.remaining)[0] || null;
+      const limited = accounts.every((a2) => a2.state === "limited" || a2.state === "unavailable");
+      rows.push({ ...base4, kind: "accounts", accounts, windows: [], tightest: best, limited });
+      continue;
+    }
+    const windows = usageWindows(usage?.windows);
+    if (windows.length) {
+      const accountWide = windows.filter((w) => w.scope === "account");
+      const tightest = (accountWide.length ? accountWide : windows)[0];
+      rows.push({ ...base4, kind: "windows", accounts: [], windows, tightest, limited: accountWide.some((w) => w.remaining <= 0) });
+      continue;
+    }
+    rows.push({ ...base4, kind: "none", accounts: [], windows: [], tightest: null, limited: false });
   }
-  return entry;
+  const rank2 = (r) => r.kind === "none" ? 1 : 0;
+  return rows.sort((a2, b2) => rank2(a2) - rank2(b2) || Number(b2.current) - Number(a2.current) || a2.short.localeCompare(b2.short));
 }
-function entriesFromProfiles(rows, connectionId, profiles, now = Date.now()) {
-  const byName = /* @__PURE__ */ new Map();
-  for (const row of Array.isArray(profiles) ? profiles : []) {
-    const name = String(row?.name || "").trim();
-    if (name && !byName.has(name)) byName.set(name, row);
+function usageTone(remaining, limited = false) {
+  if (limited) return "bad";
+  if (remaining === null || remaining === void 0) return "muted";
+  if (remaining <= ALERT_PERCENT) return "bad";
+  if (remaining <= LOW_PERCENT) return "warn";
+  return "good";
+}
+function resetsIn(ms, now = Date.now()) {
+  if (ms === null || ms === void 0) return null;
+  const total = Math.round((ms - now) / 6e4);
+  if (total <= 0) return "now";
+  const days2 = Math.floor(total / 1440);
+  const hours = Math.floor(total % 1440 / 60);
+  const mins = total % 60;
+  if (days2) return hours ? `${days2}d ${hours}h` : `${days2}d`;
+  if (hours) return mins ? `${hours}h ${mins}m` : `${hours}h`;
+  return `${mins}m`;
+}
+function rowSummary(row) {
+  if (row.limited) return "Used up";
+  if (!row.tightest) return row.kind === "none" ? "Not reported" : "Not known yet";
+  return `${row.tightest.remaining}% left`;
+}
+function rowDetail(row, now = Date.now()) {
+  if (row.kind === "none") return "No usage limits reported";
+  if (row.limited) {
+    const back = row.kind === "accounts" ? Math.min(...row.accounts.map((a2) => a2.resetMs).filter((ms) => ms !== null)) : Math.max(...row.windows.filter((w) => w.scope === "account" && w.remaining <= 0).map((w) => w.resetMs ?? -Infinity));
+    const when2 = Number.isFinite(back) ? resetsIn(back, now) : null;
+    return when2 ? `Back in ${when2}` : "Waiting for a reset";
   }
-  const out = {};
-  for (const bot of Array.isArray(rows) ? rows : []) {
-    const route = resolveBotConnectionRoute(bot).route;
-    if (!route || route.mode !== "remote" || route.connectionId !== connectionId) continue;
-    const listed = byName.get(route.targetProfile || route.profile);
-    const entry = listed ? gatewayMetaEntry(listed, now) : null;
-    if (entry) out[botRouteKey(route)] = entry;
+  const t = row.tightest;
+  if (!t) return "Hermes has not read it yet";
+  const when = resetsIn(t.resetMs, now);
+  return when ? `${t.label} · resets in ${when}` : t.label;
+}
+function accountStateText(account, now = Date.now()) {
+  if (account.state === "limited") {
+    const when = resetsIn(account.resetMs, now);
+    return when ? `Limited · back in ${when}` : "Limited";
   }
-  return out;
+  if (account.state === "unknown") return "Not known yet";
+  if (account.state === "unavailable") return "Signed out";
+  return "";
 }
-function gatewayMetaFor(bot, fresh, cache) {
-  const key = gatewayMetaKey(bot);
-  if (!key) return null;
-  const entry = plainObject(fresh) && fresh[key] || plainObject(cache) && cache[key] || null;
-  return plainObject(entry) && plainObject(entry.meta) ? entry : null;
+
+// src/core/modelSwitch.js
+var MAX_SWITCH_MS = 7 * 24 * 36e5;
+function currentUsageRow(options, current) {
+  return subscriptionRows(options, current).find((r) => r.current) || null;
 }
-function sameEntry2(a2, b2) {
-  if (!a2 || !b2) return a2 === b2;
-  const { at: _a, ...left } = a2;
-  const { at: _b, ...right } = b2;
-  return JSON.stringify(left) === JSON.stringify(right);
+function shouldOfferSwitch(row) {
+  if (!row || row.kind === "none") return false;
+  if (row.limited) return true;
+  return Boolean(row.tightest) && row.tightest.remaining <= LOW_PERCENT;
 }
-function mergeEntries(map, entries, { touch = false } = {}) {
-  const base4 = plainObject(map) ? map : {};
-  let next = null;
-  for (const [key, entry] of Object.entries(entries || {})) {
-    if (!key || !plainObject(entry)) continue;
-    const old = base4[key];
-    if (old && sameEntry2(old, entry) && !touch) continue;
-    next ??= { ...base4 };
-    next[key] = entry;
+function resetAt(row) {
+  if (!row) return null;
+  if (row.limited) {
+    const times = row.kind === "accounts" ? row.accounts.map((a2) => a2.resetMs).filter((ms) => ms !== null) : row.windows.filter((w) => w.scope === "account" && w.remaining <= 0).map((w) => w.resetMs).filter((ms) => ms !== null);
+    if (!times.length) return null;
+    return row.kind === "accounts" ? Math.min(...times) : Math.max(...times);
   }
-  return next || base4;
+  return row.tightest?.resetMs ?? null;
 }
-function pruneCache(saved) {
-  if (!plainObject(saved)) return {};
-  const valid = Object.entries(saved).filter(([key, entry]) => key.includes("::") && plainObject(entry) && plainObject(entry.meta));
-  if (valid.length <= GATEWAY_META_MAX && valid.length === Object.keys(saved).length) return saved;
-  valid.sort((a2, b2) => Number(b2[1].at || 0) - Number(a2[1].at || 0));
-  return Object.fromEntries(valid.slice(0, GATEWAY_META_MAX));
-}
-function entryAfterSave(previous, written, now = Date.now()) {
-  const meta = {};
-  for (const [key, value] of Object.entries(plainObject(written) ? written : {})) {
-    if (!DROPPED.has(key) && value !== void 0) meta[key] = value;
+function switchCandidates(options, current) {
+  const rows = subscriptionRows(options, current);
+  const out = [];
+  for (const p of Array.isArray(options?.providers) ? options.providers : []) {
+    if (!isConnected(p) || providerMatches(p, current)) continue;
+    const models = providerModels(p);
+    if (!models.length) continue;
+    const row = rows.find((r) => r.slug === p.slug) || null;
+    if (row?.limited) continue;
+    const left = row?.tightest ? row.tightest.remaining : null;
+    if (left !== null && left <= ALERT_PERCENT) continue;
+    out.push({
+      provider: p.slug,
+      name: p.name || p.slug,
+      models,
+      model: models[0],
+      left,
+      note: left === null ? "No plan limit reported; may bill per use" : `${left}% left`
+    });
   }
+  const rank2 = (c2) => c2.left === null ? -1 : c2.left;
+  return out.sort((a2, b2) => rank2(b2) - rank2(a2) || a2.name.localeCompare(b2.name));
+}
+function makeSwitchRecord({ from, to, row, now = Date.now() }) {
   return {
-    meta,
-    display_name: String(previous?.display_name || ""),
-    description: String(previous?.description || ""),
-    at: Number(now) || 0
+    from: { provider: String(from?.provider || ""), model: String(from?.model || "") },
+    to: { provider: String(to?.provider || ""), model: String(to?.model || "") },
+    fromSlug: String(row?.slug || from?.provider || ""),
+    untilMs: resetAt(row),
+    startedAt: now
   };
+}
+function sameModel(a2, b2) {
+  return String(a2?.provider || "") === String(b2?.provider || "") && String(a2?.model || "") === String(b2?.model || "");
+}
+function decideSwitchBack(record, model, options, now = Date.now()) {
+  if (!record || !record.to) return "drop";
+  if (record.error) return "wait";
+  if (!model) return "wait";
+  if (!sameModel(model, record.to)) return "drop";
+  if (record.untilMs !== null && record.untilMs !== void 0 && now >= record.untilMs) return "restore";
+  if (now - Number(record.startedAt || 0) >= MAX_SWITCH_MS) return "restore";
+  if (options) {
+    const row = subscriptionRows(options, record.fromSlug).find((r) => r.current) || null;
+    if (row && row.kind !== "none" && !shouldOfferSwitch(row) && row.tightest) return "restore";
+  }
+  return "wait";
+}
+function modelText(value) {
+  if (value?.model) return String(value.model);
+  if (value?.provider) return String(value.provider);
+  return "the profile default";
 }
 
 // src/core/attention.js
@@ -48140,7 +48343,7 @@ function scheduleStateFrom(schedule) {
 function normalizedProfileName(profile) {
   return typeof profile === "string" ? profile.trim().toLowerCase() : "";
 }
-function shellQuote(value) {
+function shellQuote2(value) {
   return `'${String(value).replaceAll("'", `'"'"'`)}'`;
 }
 function routineInputError(title, instruction) {
@@ -48152,7 +48355,7 @@ function routinePrompt(bot, title, instruction, activeProfile2) {
   if (normalizedProfileName(bot) && normalizedProfileName(bot) === normalizedProfileName(activeProfile2)) return instruction;
   return `${SAFE_ROUTINE_MARKER}You are running the scheduled routine "${title}" for agent '${bot}'. Execute it AS that agent so the run lands in its own history: run this in the terminal and relay the output:
 
-hermes -p ${shellQuote(bot)} chat -c ${shellQuote(`Routine: ${title}`)} -q ${shellQuote(`[Scheduled routine] ${instruction}`)}
+hermes -p ${shellQuote2(bot)} chat -c ${shellQuote2(`Routine: ${title}`)} -q ${shellQuote2(`[Scheduled routine] ${instruction}`)}
 
 If the command fails, report the error instead.`;
 }
@@ -48305,7 +48508,7 @@ function createApprovalModes({ onChange = () => void 0 } = {}) {
     revisions.set(key, next);
     return next;
   };
-  const put = (key, patch) => {
+  const put2 = (key, patch) => {
     states.set(key, { status: "loading", mode: null, error: null, ...states.get(key), ...patch });
     onChange(key);
   };
@@ -48315,36 +48518,36 @@ function createApprovalModes({ onChange = () => void 0 } = {}) {
     },
     async read(key, request2, profile) {
       const revision = bump(key);
-      if (!states.has(key)) put(key, { status: "loading" });
+      if (!states.has(key)) put2(key, { status: "loading" });
       try {
         const result = await request2("config.get", approvalParams(profile));
         if (revisions.get(key) !== revision) return states.get(key);
         if (result && typeof result === "object" && result.error) throw result.error;
         const mode = normalizeApprovalMode(result?.value);
         confirmed.set(key, mode);
-        put(key, { status: "ready", mode, error: null });
+        put2(key, { status: "ready", mode, error: null });
       } catch (error) {
         if (revisions.get(key) !== revision) return states.get(key);
-        if (approvalUnsupported(error)) put(key, { status: "unsupported", mode: null, error: null });
-        else put(key, { status: confirmed.has(key) ? "ready" : "error", mode: confirmed.get(key) ?? null, error: String(error?.message || error) });
+        if (approvalUnsupported(error)) put2(key, { status: "unsupported", mode: null, error: null });
+        else put2(key, { status: confirmed.has(key) ? "ready" : "error", mode: confirmed.get(key) ?? null, error: String(error?.message || error) });
       }
       return states.get(key);
     },
     async write(key, request2, profile, mode) {
       const next = normalizeApprovalMode(mode);
       const revision = bump(key);
-      put(key, { status: "ready", mode: next, error: null });
+      put2(key, { status: "ready", mode: next, error: null });
       try {
         const result = await request2("config.set", approvalParams(profile, { value: next }));
         if (result && typeof result === "object" && result.error) throw result.error;
         const authoritative = normalizeApprovalMode(result?.value ?? next);
         if (revisions.get(key) === revision) {
           confirmed.set(key, authoritative);
-          put(key, { status: "ready", mode: authoritative });
+          put2(key, { status: "ready", mode: authoritative });
         }
         return authoritative;
       } catch (error) {
-        if (revisions.get(key) === revision) put(key, { status: "ready", mode: confirmed.get(key) ?? null });
+        if (revisions.get(key) === revision) put2(key, { status: "ready", mode: confirmed.get(key) ?? null });
         throw error;
       }
     },
@@ -48492,7 +48695,7 @@ function createCatalogue({ now = () => Date.now(), staleMs = CATALOGUE_STALE_MS 
   const inflight = /* @__PURE__ */ new Map();
   const listeners = /* @__PURE__ */ new Set();
   const emit = (key) => listeners.forEach((fn) => fn(key));
-  const put = (key, value) => {
+  const put2 = (key, value) => {
     const bySlug = /* @__PURE__ */ new Map();
     for (const row of value?.providers || []) if (row && row.slug) bySlug.set(row.slug, row);
     entries.set(key, { at: now(), value, bySlug });
@@ -48507,7 +48710,7 @@ function createCatalogue({ now = () => Date.now(), staleMs = CATALOGUE_STALE_MS 
       started = Promise.reject(error);
     }
     const run = started.then((value) => {
-      put(key, value);
+      put2(key, value);
       return value;
     }).finally(() => inflight.delete(key));
     inflight.set(key, run);
@@ -48525,7 +48728,7 @@ function createCatalogue({ now = () => Date.now(), staleMs = CATALOGUE_STALE_MS 
       return entries.get(key)?.bySlug.get(slug) ?? null;
     },
     prime(key, value) {
-      put(key, value);
+      put2(key, value);
     },
     load(key, fetch) {
       const hit = entries.get(key);
@@ -48551,168 +48754,6 @@ function createCatalogue({ now = () => Date.now(), staleMs = CATALOGUE_STALE_MS 
       inflight.clear();
     }
   };
-}
-
-// src/core/profileConfig.js
-var MODEL_OPTIONS_SETTLE_MS = 2e4;
-function emptyAdvancedState() {
-  return {
-    loaded: false,
-    provider: "",
-    model: "",
-    soul: "",
-    skills: [],
-    toolsets: [],
-    mcp: [],
-    dirtyModel: false,
-    dirtySoul: false,
-    dirtySkills: false,
-    dirtyToolsets: false,
-    dirtyMcp: false
-  };
-}
-async function loadAdvanced(request2, bot) {
-  const opened = { spawnPriority: "foreground" };
-  const [res, cat] = await Promise.all([
-    request2(bot, "profiles.describe", { name: bot.name }, opened),
-    request2(bot, "mcp.catalog", { profile: bot.name }, opened).catch(() => null)
-  ]);
-  const configured = res?.mcp_servers || [];
-  const have = new Set(configured.map((m) => m.name));
-  const catalog = (cat && cat.servers || []).filter((s) => !have.has(s.name));
-  return {
-    ...emptyAdvancedState(),
-    provider: res?.model?.provider || "",
-    model: res?.model?.default || "",
-    soul: res?.soul || "",
-    skills: res?.skills || [],
-    toolsets: res?.toolsets || [],
-    mcp: [
-      ...configured.map((m) => ({ ...m, enabled: m.enabled !== false })),
-      ...catalog.map((s) => ({
-        name: s.name,
-        enabled: false,
-        fromCatalog: true,
-        installed: s.installed,
-        auth: s.auth,
-        requires: s.requires || [],
-        description: s.description || ""
-      }))
-    ],
-    loaded: true
-  };
-}
-function mcpNeedsSetup(m) {
-  return Boolean(m?.fromCatalog && !m.installed && ((m.requires || []).length > 0 || String(m.auth || "").toLowerCase() === "oauth"));
-}
-function toggleEntry(state, kind, name, enabled) {
-  const dirtyKey = { skills: "dirtySkills", toolsets: "dirtyToolsets", mcp: "dirtyMcp" }[kind];
-  return { ...state, [dirtyKey]: true, [kind]: (state[kind] || []).map((x) => x.name === name ? { ...x, enabled } : x) };
-}
-function advancedPayload(bot, state, ensureSoul = (text3) => text3) {
-  const payload = { name: bot.name };
-  let clearModel = false;
-  let modelInvalid = false;
-  if (state.dirtySoul) payload.soul = ensureSoul(state.soul);
-  if (state.dirtyModel) {
-    const model = String(state.model || "").trim();
-    const provider = String(state.provider || "").trim();
-    if (model && provider) {
-      payload.model = model;
-      payload.provider = provider;
-    } else if (!model && !provider) clearModel = true;
-    else modelInvalid = true;
-  }
-  if (state.dirtySkills) payload.disabled_skills = state.skills.filter((s) => !s.enabled).map((s) => s.name);
-  if (state.dirtyToolsets) {
-    const all = state.toolsets.length;
-    const enabled = state.toolsets.filter((t) => t.enabled);
-    payload.enabled_toolsets = enabled.length === all || enabled.length === 0 ? [] : enabled.map((t) => t.name);
-  }
-  if (state.dirtyMcp) payload.enabled_mcp_servers = (state.mcp || []).filter((m) => m.enabled).map((m) => m.name);
-  return { payload, clearModel, modelInvalid };
-}
-async function applyAdvancedConfig(request2, bot, state, { ensureSoul, confirm } = {}) {
-  const { payload, clearModel, modelInvalid } = advancedPayload(bot, state, ensureSoul);
-  const applied = {};
-  if (modelInvalid) applied.model = false;
-  if (clearModel) {
-    try {
-      const result2 = await request2(bot, "cli.exec", { argv: ["--profile", bot.name, "config", "unset", "model"] });
-      applied.model = result2?.blocked !== true && result2?.code === 0;
-    } catch {
-      applied.model = false;
-    }
-  }
-  if (Object.keys(payload).length === 1) return { ok: Object.values(applied).every(Boolean), applied };
-  const result = await request2(bot, "profiles.configure", payload);
-  const merged = { ...applied, ...result?.applied || {} };
-  let confirmation = null;
-  if (result?.confirm_required && payload.model && payload.provider) {
-    delete merged.model;
-    confirmation = { message: result.confirm_message || "This model needs your confirmation." };
-    if (typeof confirm === "function") {
-      const yes = await confirm(confirmation.message);
-      if (yes) {
-        const again = await request2(bot, "profiles.configure", { name: bot.name, model: payload.model, provider: payload.provider, confirm_expensive_model: true });
-        merged.model = again?.applied?.model !== false;
-        confirmation.accepted = true;
-      } else {
-        confirmation.accepted = false;
-      }
-    }
-  }
-  return { ...result, ok: Object.values(merged).every(Boolean), applied: merged, confirmation };
-}
-function boundedFetch(promise, settleMs = MODEL_OPTIONS_SETTLE_MS, timers2 = globalThis) {
-  if (typeof timers2?.setTimeout !== "function") return promise;
-  let id = null;
-  const deadline = new Promise((_, reject) => {
-    id = timers2.setTimeout(() => reject(new Error(`model.options did not answer within ${Math.round(settleMs / 1e3)}s`)), settleMs);
-  });
-  return Promise.race([promise, deadline]).finally(() => timers2.clearTimeout(id));
-}
-function modelOptionsParams() {
-  return { include_unconfigured: true, explicit_only: false };
-}
-function providerMatches(provider, value) {
-  if (!value || !provider) return false;
-  return provider.slug === value || provider.name === value || (provider.aliases || []).includes(value);
-}
-function providerModels(provider) {
-  return (provider?.models || []).map((m) => typeof m === "string" ? m : m?.id || m?.name || "").filter(Boolean);
-}
-function isConnected(provider) {
-  return Boolean(provider && provider.slug) && provider.authenticated !== false;
-}
-function usableProviders(options, keep = "") {
-  return (options?.providers || []).filter((p) => p && p.slug && (p.authenticated !== false || providerMatches(p, keep)));
-}
-function providerLabel(provider) {
-  const name = provider?.name || provider?.slug || "";
-  return isConnected(provider) ? name : `${name} (not connected)`;
-}
-function skillQualifiedId(row) {
-  const id = row && typeof row.identifier === "string" ? row.identifier.trim() : "";
-  return id.includes("/") ? id : "";
-}
-function skillSource(row) {
-  const parts = [row?.source, row?.trust || row?.trust_level].map((v) => typeof v === "string" ? v.trim() : "").filter(Boolean);
-  return parts.join(", ");
-}
-function shellQuote2(value) {
-  const text3 = String(value ?? "").trim();
-  if (!text3 || text3.startsWith("-") || /['\u0000-\u001f\u007f]/.test(text3)) return "";
-  return `'${text3}'`;
-}
-var SKILL_BARE_NOTE = "The hub gave only a name, so Hermes picks the entry itself. Check which one first with hermes skills search <name>, which lists each entry's source and full identifier.";
-function skillRowAction(row, profile) {
-  const identifier = skillQualifiedId(row);
-  if (identifier) return { kind: "install", identifier };
-  const p = shellQuote2(profile);
-  const n = shellQuote2(row?.name);
-  if (!p || !n) return { kind: "none", note: "This name can't be shown as a safe command; install it from Hermes's own Skills page." };
-  return { kind: "command", command: `hermes -p ${p} skills install ${n}`, note: SKILL_BARE_NOTE };
 }
 
 // src/core/profileOps.js
@@ -48916,6 +48957,104 @@ function newBotChat(host3, bot, ownerKey) {
   if (!route) return false;
   host3.newChat(route, { workspaceMode: "bots", workspaceOwnerKey: ownerKey });
   return true;
+}
+
+// src/core/gatewayMeta.js
+var GATEWAY_META_STORAGE_KEY = "botMetaCache";
+var GATEWAY_META_MAX = 200;
+var GATEWAY_META_ENTRY_MAX_CHARS = 16e3;
+var GATEWAY_META_FRESH_MS = 5 * 6e4;
+var LISTING_FIELDS = ["ui_meta", "display_name", "title", "ui_meta_revisions"];
+var DROPPED = /* @__PURE__ */ new Set(["chat", "image", "pet"]);
+function plainObject(value) {
+  return value && typeof value === "object" && !Array.isArray(value);
+}
+function hasListingMeta(bot) {
+  return Boolean(bot) && LISTING_FIELDS.some((field) => Object.prototype.hasOwnProperty.call(bot, field) && bot[field] !== void 0 && bot[field] !== null);
+}
+function gatewayMetaKey(bot) {
+  if (!bot || hasListingMeta(bot)) return "";
+  const route = resolveBotConnectionRoute(bot).route;
+  return route && route.mode === "remote" ? botRouteKey(route) : "";
+}
+function gatewayMetaEntry(row, now = Date.now()) {
+  if (!plainObject(row)) return null;
+  const raw = row.ui_meta?.["hermes-bots"];
+  const meta = {};
+  if (plainObject(raw)) {
+    for (const [key, value] of Object.entries(raw)) if (!DROPPED.has(key) && value !== void 0) meta[key] = value;
+  }
+  const entry = {
+    meta,
+    display_name: typeof row.display_name === "string" ? row.display_name.trim() : "",
+    description: typeof row.description === "string" ? row.description : "",
+    at: Number(now) || 0
+  };
+  try {
+    if (JSON.stringify(entry).length > GATEWAY_META_ENTRY_MAX_CHARS) return null;
+  } catch {
+    return null;
+  }
+  return entry;
+}
+function entriesFromProfiles(rows, connectionId, profiles, now = Date.now()) {
+  const byName = /* @__PURE__ */ new Map();
+  for (const row of Array.isArray(profiles) ? profiles : []) {
+    const name = String(row?.name || "").trim();
+    if (name && !byName.has(name)) byName.set(name, row);
+  }
+  const out = {};
+  for (const bot of Array.isArray(rows) ? rows : []) {
+    const route = resolveBotConnectionRoute(bot).route;
+    if (!route || route.mode !== "remote" || route.connectionId !== connectionId) continue;
+    const listed = byName.get(route.targetProfile || route.profile);
+    const entry = listed ? gatewayMetaEntry(listed, now) : null;
+    if (entry) out[botRouteKey(route)] = entry;
+  }
+  return out;
+}
+function gatewayMetaFor(bot, fresh, cache) {
+  const key = gatewayMetaKey(bot);
+  if (!key) return null;
+  const entry = plainObject(fresh) && fresh[key] || plainObject(cache) && cache[key] || null;
+  return plainObject(entry) && plainObject(entry.meta) ? entry : null;
+}
+function sameEntry2(a2, b2) {
+  if (!a2 || !b2) return a2 === b2;
+  const { at: _a, ...left } = a2;
+  const { at: _b, ...right } = b2;
+  return JSON.stringify(left) === JSON.stringify(right);
+}
+function mergeEntries(map, entries, { touch = false } = {}) {
+  const base4 = plainObject(map) ? map : {};
+  let next = null;
+  for (const [key, entry] of Object.entries(entries || {})) {
+    if (!key || !plainObject(entry)) continue;
+    const old = base4[key];
+    if (old && sameEntry2(old, entry) && !touch) continue;
+    next ??= { ...base4 };
+    next[key] = entry;
+  }
+  return next || base4;
+}
+function pruneCache(saved2) {
+  if (!plainObject(saved2)) return {};
+  const valid = Object.entries(saved2).filter(([key, entry]) => key.includes("::") && plainObject(entry) && plainObject(entry.meta));
+  if (valid.length <= GATEWAY_META_MAX && valid.length === Object.keys(saved2).length) return saved2;
+  valid.sort((a2, b2) => Number(b2[1].at || 0) - Number(a2[1].at || 0));
+  return Object.fromEntries(valid.slice(0, GATEWAY_META_MAX));
+}
+function entryAfterSave(previous, written, now = Date.now()) {
+  const meta = {};
+  for (const [key, value] of Object.entries(plainObject(written) ? written : {})) {
+    if (!DROPPED.has(key) && value !== void 0) meta[key] = value;
+  }
+  return {
+    meta,
+    display_name: String(previous?.display_name || ""),
+    description: String(previous?.description || ""),
+    at: Number(now) || 0
+  };
 }
 
 // src/core/nativeNotify.js
@@ -49174,18 +49313,18 @@ function matchesQuery(bot, meta, q) {
 function deriveRosterView(rows, { metaFor: metaFor2, filters = DEFAULT_FILTERS, query = "", workingKey = "", keyOf: keyOf2, sources = [], hiddenExpanded = false, groupCount = 0, now = Date.now() } = {}) {
   const f2 = { ...DEFAULT_FILTERS, ...filters || {} };
   const q = String(query || "").trim().toLowerCase();
-  const all = (rows || []).filter((bot) => !bot?.ghost);
-  const gatewayOptions = rosterGatewayOptions(sources, all);
+  const all2 = (rows || []).filter((bot) => !bot?.ghost);
+  const gatewayOptions = rosterGatewayOptions(sources, all2);
   const gateway = f2.gateway === "all" || gatewayOptions.some((o) => o.connectionId === f2.gateway) ? f2.gateway : "all";
   const activityRow = (bot) => ({ activity: activityOf(bot, metaFor2(bot)), active: botActiveNow(bot, { working: Boolean(keyOf2 && keyOf2(bot) === workingKey && workingKey), now }) });
   const keep = (bot) => matchesQuery(bot, metaFor2(bot), q) && rosterActivityMatches(activityRow(bot), f2.activity, now);
-  const hiddenAll = all.filter((bot) => metaFor2(bot)?.hidden);
-  const visibleAll = all.filter((bot) => !metaFor2(bot)?.hidden);
+  const hiddenAll = all2.filter((bot) => metaFor2(bot)?.hidden);
+  const visibleAll = all2.filter((bot) => !metaFor2(bot)?.hidden);
   const visible2 = f2.kind === "groups" ? [] : filterBotsByGateway(visibleAll, gateway).filter(keep);
   const hiddenMatching = f2.kind === "groups" ? [] : filterBotsByGateway(hiddenAll, gateway).filter(keep);
   const activeFilterCount = (f2.kind === "all" ? 0 : 1) + (f2.activity === "all" ? 0 : 1) + (gateway === "all" ? 0 : 1);
   const hasConstraint = Boolean(q) || activeFilterCount > 0;
-  const itemCount = all.length + groupCount;
+  const itemCount = all2.length + groupCount;
   return {
     rows: visible2,
     hidden: hiddenMatching,
@@ -49203,7 +49342,7 @@ function deriveRosterView(rows, { metaFor: metaFor2, filters = DEFAULT_FILTERS, 
 }
 
 // src/ui/store.ts
-import * as React2 from "react";
+import * as React from "react";
 function createStore(initial) {
   let value = initial;
   const listeners = /* @__PURE__ */ new Set();
@@ -49229,7 +49368,7 @@ function createStore(initial) {
   };
 }
 function useStore(store) {
-  return React2.useSyncExternalStore(store.subscribe, store.get, store.get);
+  return React.useSyncExternalStore(store.subscribe, store.get, store.get);
 }
 
 // src/ui/rosterStores.ts
@@ -49285,6 +49424,57 @@ function closeDialogIf(state) {
   if (roster2.dialog.get() === state) roster2.dialog.set(null);
 }
 
+// src/ui/sdk.ts
+import * as sdk from "@hermes/plugin-sdk";
+import * as React2 from "react";
+var host2 = sdk.host;
+var PALETTE_AREA2 = sdk.PALETTE_AREA ?? "palette";
+var CANONICAL_HYDRATION_TIMEOUT_MS = Number.isFinite(sdk.BOT_CHAT_SESSION_HYDRATION_TIMEOUT_MS) ? sdk.BOT_CHAT_SESSION_HYDRATION_TIMEOUT_MS : 6e4;
+function queryClient2() {
+  return sdk.queryClient ?? null;
+}
+function profileColor2(name) {
+  try {
+    const fn = sdk.profileColor;
+    return typeof fn === "function" ? String(fn(name) || "") : "";
+  } catch {
+    return "";
+  }
+}
+function blobatarMarkup(seed, size, trait) {
+  const fn = sdk.blobatarSvg;
+  if (typeof fn !== "function") return null;
+  try {
+    return String(fn(seed, trait === void 0 ? { size } : { size, traits: { shape: trait } }));
+  } catch {
+    return null;
+  }
+}
+var MARKDOWN_SAFE_PROPS = Object.freeze({ media: false, previewOnly: true });
+function Markdown({ text: text3, decorateText }) {
+  const Component2 = sdk.MessageTextContent;
+  if (typeof Component2 === "function" || Component2 && typeof Component2 === "object") {
+    return React2.createElement(Component2, decorateText ? { text: text3, decorateText, ...MARKDOWN_SAFE_PROPS } : { text: text3, ...MARKDOWN_SAFE_PROPS });
+  }
+  return React2.createElement("div", { className: "gbo-plain" }, text3);
+}
+function readPluginStorage(pluginId, key, fallback) {
+  try {
+    const raw = globalThis.localStorage?.getItem(`hermes.plugin.${pluginId}.${key}`);
+    if (raw === null || raw === void 0) return fallback;
+    return JSON.parse(raw);
+  } catch {
+    return fallback;
+  }
+}
+function desktopBridge() {
+  try {
+    return globalThis.window?.hermesDesktop ?? null;
+  } catch {
+    return null;
+  }
+}
+
 // src/ui/rosterActions.ts
 var requester = null;
 function request(bot, method, params = {}, options = {}) {
@@ -49319,20 +49509,20 @@ function storageSet(key, value) {
 }
 function loadMetaWrites() {
   try {
-    const saved = app.ctx?.storage?.get?.("metaWrites", {});
-    roster2.metaWrites.set(pruneOverlay(saved && typeof saved === "object" ? saved : {}));
+    const saved2 = app.ctx?.storage?.get?.("metaWrites", {});
+    roster2.metaWrites.set(pruneOverlay(saved2 && typeof saved2 === "object" ? saved2 : {}));
   } catch {
     roster2.metaWrites.set({});
   }
 }
 function loadGatewayMeta() {
-  let saved = {};
+  let saved2 = {};
   try {
-    saved = app.ctx?.storage?.get?.(GATEWAY_META_STORAGE_KEY, {});
+    saved2 = app.ctx?.storage?.get?.(GATEWAY_META_STORAGE_KEY, {});
   } catch {
-    saved = {};
+    saved2 = {};
   }
-  roster2.gatewayMeta.set({ fresh: {}, cache: pruneCache(saved && typeof saved === "object" ? saved : {}) });
+  roster2.gatewayMeta.set({ fresh: {}, cache: pruneCache(saved2 && typeof saved2 === "object" ? saved2 : {}) });
 }
 function noteGatewayMeta(entries) {
   if (!entries || !Object.keys(entries).length) return;
@@ -49586,18 +49776,18 @@ async function saveAdvanced(bot, state) {
 }
 function setBotModel(bot, patch) {
   const key = rowKey(bot);
-  roster2.models.set((all) => ({ ...all, [key]: { provider: "", model: "", error: null, ...all[key], ...patch, loading: false, loaded: true } }));
+  roster2.models.set((all2) => ({ ...all2, [key]: { provider: "", model: "", error: null, ...all2[key], ...patch, loading: false, loaded: true } }));
 }
 async function loadBotModel(bot, { force = false, foreground = false } = {}) {
   const key = rowKey(bot);
   const have = roster2.models.get()[key];
   if (have && !force && (have.loading || have.loaded)) return;
-  roster2.models.set((all) => ({ ...all, [key]: { provider: "", model: "", error: null, loaded: false, ...all[key], loading: true } }));
+  roster2.models.set((all2) => ({ ...all2, [key]: { provider: "", model: "", error: null, loaded: false, ...all2[key], loading: true } }));
   try {
     const res = await request(bot, "profiles.describe", { name: bot.name }, foreground ? FOREGROUND : {});
     setBotModel(bot, { provider: String(res?.model?.provider || ""), model: String(res?.model?.default || ""), error: null });
   } catch (error) {
-    roster2.models.set((all) => ({ ...all, [key]: { provider: "", model: "", ...all[key], loading: false, loaded: false, error: String(error?.message || error) } }));
+    roster2.models.set((all2) => ({ ...all2, [key]: { provider: "", model: "", ...all2[key], loading: false, loaded: false, error: String(error?.message || error) } }));
   }
 }
 function saveBotModel(bot, value) {
@@ -49606,22 +49796,22 @@ function saveBotModel(bot, value) {
 var FOREGROUND = { spawnPriority: "foreground" };
 function setBotModelSettings(bot, patch) {
   const key = rowKey(bot);
-  roster2.modelSettings.set((all) => ({ ...all, [key]: { effort: "", speed: "", error: null, ...all[key], ...patch, loading: false, loaded: true } }));
+  roster2.modelSettings.set((all2) => ({ ...all2, [key]: { effort: "", speed: "", error: null, ...all2[key], ...patch, loading: false, loaded: true } }));
 }
 async function loadBotModelSettings(bot, { force = false, foreground = false } = {}) {
   const key = rowKey(bot);
   const have = roster2.modelSettings.get()[key];
   if (have && !force && (have.loading || have.loaded)) return;
-  roster2.modelSettings.set((all) => ({ ...all, [key]: { effort: "", speed: "", error: null, loaded: false, ...all[key], loading: true } }));
+  roster2.modelSettings.set((all2) => ({ ...all2, [key]: { effort: "", speed: "", error: null, loaded: false, ...all2[key], loading: true } }));
   try {
     const res = await request(bot, "config.get", { key: "full", profile: bot.name }, foreground ? FOREGROUND : {});
     setBotModelSettings(bot, { ...settingsFromConfig(res), error: null });
   } catch (error) {
-    roster2.modelSettings.set((all) => ({ ...all, [key]: { effort: "", speed: "", ...all[key], loading: false, loaded: false, error: String(error?.message || error) } }));
+    roster2.modelSettings.set((all2) => ({ ...all2, [key]: { effort: "", speed: "", ...all2[key], loading: false, loaded: false, error: String(error?.message || error) } }));
   }
 }
 var approvalModes = createApprovalModes({
-  onChange: (key) => roster2.approvals.set((all) => ({ ...all, [key]: approvalModes.get(key) }))
+  onChange: (key) => roster2.approvals.set((all2) => ({ ...all2, [key]: approvalModes.get(key) }))
 });
 var approvalRequest = (bot) => (method, params) => request(bot, method, params, method === "config.set" ? FOREGROUND : {});
 function loadBotApprovalMode(bot) {
@@ -49986,6 +50176,93 @@ function stopRosterParity() {
 function attentionFor(bot) {
   const map = roster2.attention.get();
   return map[rowKey(bot)] || map[botMetaKey(bot)] || null;
+}
+
+// src/ui/modelSwitch.ts
+var SWITCH_STORE_KEY = "modelSwitches";
+var SWITCH_BACK_MS = 3 * 60 * 1e3;
+var switches = createStore({});
+var loaded = false;
+function all() {
+  if (!loaded) {
+    loaded = true;
+    const kept = storageGet(SWITCH_STORE_KEY, {});
+    switches.set(kept && typeof kept === "object" ? { ...kept } : {});
+  }
+  return switches.get();
+}
+function write(next) {
+  switches.set(next);
+  storageSet2(SWITCH_STORE_KEY, next);
+}
+function switchFor(bot) {
+  return bot ? all()[rowKey(bot)] || null : null;
+}
+function put(key, record) {
+  const next = { ...all() };
+  if (record) next[key] = record;
+  else delete next[key];
+  write(next);
+}
+function saved(res) {
+  return Boolean(res?.ok) && res?.applied?.model === true;
+}
+async function switchUntilReset(bot, { from, to, row }) {
+  const res = await saveBotModel(bot, to);
+  if (!saved(res)) {
+    const why = res?.confirmation?.accepted === false ? "the model was not confirmed" : "the bot’s Hermes did not take the change";
+    throw new Error(`Not switched: ${why}`);
+  }
+  put(rowKey(bot), makeSwitchRecord({ from, to, row }));
+  return res;
+}
+async function switchBack(bot, { quiet = false } = {}) {
+  const key = rowKey(bot);
+  const record = all()[key];
+  if (!record) return false;
+  try {
+    const res = await saveBotModel(bot, record.from);
+    if (!saved(res)) throw new Error(res?.confirmation ? "the model needs your confirmation" : "the bot’s Hermes did not take the change");
+    put(key, null);
+    notify("info", `${displayName(bot)} is back on ${modelText(record.from)}.`);
+    return true;
+  } catch (error) {
+    put(key, { ...record, error: String(error?.message || error) });
+    if (!quiet) throw error;
+    notify("error", `${displayName(bot)}: could not switch back to ${modelText(record.from)} (${String(error?.message || error)}).`);
+    return false;
+  }
+}
+function keepCurrent2(bot) {
+  put(rowKey(bot), null);
+}
+function pendingSwitchKeys() {
+  return Object.keys(all());
+}
+async function checkSwitchBack(key, live = () => true) {
+  const record = all()[key];
+  if (!record || record.error) return true;
+  const bot = findBot(key);
+  if (!bot) return true;
+  try {
+    await loadBotModel(bot, { force: true });
+    if (!live()) return true;
+    const model = roster2.models.get()[key];
+    if (!model?.loaded) return false;
+    let options = null;
+    try {
+      options = await request(bot, "model.options", modelOptionsParams());
+    } catch {
+      options = null;
+    }
+    if (!live()) return true;
+    const verdict = decideSwitchBack(record, { provider: model.provider, model: model.model }, options);
+    if (verdict === "drop") put(key, null);
+    else if (verdict === "restore") await switchBack(bot, { quiet: true });
+    return true;
+  } catch {
+    return false;
+  }
 }
 
 // src/ui/styles-ref.ts
@@ -51554,6 +51831,36 @@ pre.gbo-file-preview.is-mono { font-family: var(--font-mono-stack); font-size: 1
 .gbo-usage-account { padding: 4px 0; }
 .gbo-usage-account-top { display: flex; justify-content: space-between; gap: 8px; font-size: 12px; line-height: 16px; font-weight: 500; }
 .gbo-usage-foot { padding: 4px 8px 6px; font-size: 11px; line-height: 15px; color: var(--color-text-secondary); }
+.gbo-usage-switch { margin: 4px 6px 6px; padding: 8px 10px; border-radius: 10px; background: color-mix(in srgb, #F59E0B 10%, transparent); display: flex; flex-direction: column; gap: 8px; font-size: 12px; line-height: 16px; color: var(--color-text-primary); }
+.gbo-usage-switch.is-on { background: color-mix(in srgb, var(--gbo-action) 10%, transparent); }
+.gbo-usage-switch-pick select { width: 100%; min-width: 0; font: inherit; padding: 5px 8px; border-radius: 8px; border: 1px solid var(--color-border-primary, rgba(127,127,127,.3)); background: var(--color-background-primary, transparent); color: inherit; }
+.gbo-usage-switch-actions { display: flex; flex-wrap: wrap; gap: 6px; }
+.gbo-usage-switch .gbo-btn { min-height: 0; height: auto; padding: 5px 12px; font-size: 12px; line-height: 16px; }
+.gbo-usage-switch-pick { display: flex; flex-direction: column; gap: 3px; }
+.gbo-usage-switch-note { font-size: 11px; line-height: 15px; color: var(--color-text-secondary); }
+.gbo-usage-switch-error { color: var(--color-danger-text); }
+.gbo-today-card { padding: 2px 0; }
+.gbo-today-item { display: flex; align-items: flex-start; gap: 8px; padding: 7px 8px; border-radius: 8px; }
+.gbo-today-item + .gbo-today-item { border-top: 1px solid color-mix(in srgb, var(--color-text-secondary) 12%, transparent); }
+.gbo-today-item.is-important .gbo-today-title { font-weight: 600; }
+.gbo-today-check { flex: none; width: 18px; height: 18px; margin-top: 1px; border-radius: 50%; border: 1.5px solid color-mix(in srgb, var(--color-text-secondary) 55%, transparent); background: transparent; color: transparent; display: grid; place-items: center; padding: 0; cursor: pointer; }
+.gbo-today-check svg { width: 11px; height: 11px; }
+.gbo-today-check:hover:not(:disabled) { border-color: var(--gbo-action); color: var(--gbo-action); }
+.gbo-today-check.is-done { border-color: var(--gbo-action); background: var(--gbo-action); color: #fff; cursor: default; }
+.gbo-today-text { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.gbo-today-title { font-size: 13px; line-height: 18px; color: var(--color-text-primary); overflow-wrap: anywhere; text-align: left; }
+button.gbo-today-title { background: none; border: 0; padding: 0; font: inherit; cursor: pointer; }
+button.gbo-today-title:hover { text-decoration: underline; }
+.gbo-today-item.is-closed .gbo-today-title { color: var(--color-text-secondary); text-decoration: line-through; }
+.gbo-today-meta { display: flex; flex-wrap: wrap; gap: 4px 8px; font-size: 11px; line-height: 15px; color: var(--color-text-secondary); }
+.gbo-today-due.is-soon { color: #F59E0B; }
+.gbo-today-due.is-overdue { color: var(--color-danger-text); }
+.gbo-today-detail { font-size: 11px; line-height: 15px; color: var(--color-text-secondary); overflow-wrap: anywhere; }
+.gbo-today-dismiss { flex: none; opacity: 0; }
+.gbo-today-item:hover .gbo-today-dismiss, .gbo-today-dismiss:focus-visible { opacity: 1; }
+.gbo-today-undo, .gbo-today-more { background: none; border: 0; padding: 0 2px; font: inherit; font-size: 12px; color: var(--gbo-action); cursor: pointer; }
+.gbo-today-more { display: block; padding: 4px 8px 6px 34px; }
+.gbo-today-error { padding: 4px 8px 6px; font-size: 11px; color: var(--color-danger-text); }
 .gbo-usage-section .icon-btn.is-spinning > svg { animation: gbo-usage-spin .8s linear infinite; }
 @keyframes gbo-usage-spin { to { transform: rotate(360deg); } }
 .gbo-meter-bar { background: var(--color-bg-tertiary); }
@@ -52428,7 +52735,7 @@ function beginRead(kinds, foreground) {
     if (foreground) readGens[kind].fg += 1;
     return { kind, all: readGens[kind].all, fg: readGens[kind].fg };
   });
-  return () => snap.every(({ kind, all, fg }) => foreground ? fg === readGens[kind].fg : all === readGens[kind].all);
+  return () => snap.every(({ kind, all: all2, fg }) => foreground ? fg === readGens[kind].fg : all2 === readGens[kind].all);
 }
 function supersedeReads() {
   for (const gen of Object.values(readGens)) {
@@ -52731,6 +53038,10 @@ function pumpPolls() {
   }
   for (const [chatLane, chats] of idleChatsByLane()) {
     after(polls.run(chatLane, "idle", IDLE_REFRESH_MS, (live) => idleRotation.pass(chatLane, chats, live, isVisible)));
+  }
+  for (const key of pendingSwitchKeys()) {
+    const bot = findBot(key);
+    if (bot) after(polls.run(botLane(bot), `switch-back:${key}`, SWITCH_BACK_MS, (live) => checkSwitchBack(key, live)));
   }
 }
 function idleChatsByLane() {
@@ -53728,12 +54039,12 @@ function setEnabled(value) {
   else disable();
 }
 function startShowWork() {
-  const { value, write } = loadShowWork(
+  const { value, write: write2 } = loadShowWork(
     storageGet(SHOW_WORK_KEY, void 0),
     readPluginStorage(LEGACY_SHOW_WORK_PLUGIN, LEGACY_SHOW_WORK_KEY, false)
   );
   app.showWork.set(value);
-  if (write) storageSet2(SHOW_WORK_KEY, value);
+  if (write2) storageSet2(SHOW_WORK_KEY, value);
 }
 function setShowWork(value) {
   const next = Boolean(value);
@@ -53867,13 +54178,13 @@ function resetPanelWidth() {
   storageSet2(PANEL_WIDTH_KEY, PANEL_WIDTH.default);
 }
 function applySections(stored) {
-  const { state, write } = loadSections({
+  const { state, write: write2 } = loadSections({
     stored,
     readLegacy: (key, fallback) => readPluginStorage(LEGACY_SECTIONS_PLUGIN, key, fallback),
     collapsedHere: storageGet("collapsed", [])
   });
   app.sections.set(state);
-  if (write) storageSet2(SECTIONS_KEY, state);
+  if (write2) storageSet2(SECTIONS_KEY, state);
 }
 function startSections() {
   try {
@@ -54066,7 +54377,7 @@ var OverrideBoundary = class extends React3.Component {
 };
 
 // src/ui/Chat.tsx
-import * as React27 from "react";
+import * as React28 from "react";
 
 // src/core/colors.js
 function expandHex(hex) {
@@ -55132,11 +55443,11 @@ function inReplyText(reply) {
   return text3 ? `${text3} · Gmail thread ${thread}` : `Gmail thread ${thread}`;
 }
 var toMs = (seconds) => Number.isFinite(Number(seconds)) && Number(seconds) > 0 ? Math.round(Number(seconds) * 1e3) : 0;
-function draftState(draft, clock2 = (ms) => new Date(ms).toLocaleTimeString()) {
+function draftState(draft, clock3 = (ms) => new Date(ms).toLocaleTimeString()) {
   const status = String(draft?.status || "pending");
   if (status === "sent") {
     const at = toMs(draft.sent_at);
-    const when = at ? clock2(at) : "";
+    const when = at ? clock3(at) : "";
     if (draft.sent_by === "allow-rule") return { status, line: `Sent automatically${when ? ` · ${when}` : ""} · allowed recipient`, editable: false, actions: [] };
     return { status, line: `Sent${when ? ` · ${when}` : ""}`, editable: false, actions: [] };
   }
@@ -56466,10 +56777,10 @@ function useCardFile(scope, rel, poll) {
   const latest = useLatest(scope);
   const have = state.key === key ? state : null;
   const settled = Boolean(have?.payload?.ok && isFinalCard(have.payload.card));
-  const loaded = Boolean(have?.payload);
+  const loaded2 = Boolean(have?.payload);
   React7.useEffect(() => {
     if (!rel || known || settled) return void 0;
-    if (loaded && !poll) return void 0;
+    if (loaded2 && !poll) return void 0;
     let alive = true;
     let timer = 0;
     const started = Date.now();
@@ -56489,7 +56800,7 @@ function useCardFile(scope, rel, poll) {
       if (!poll || next.ok && isFinalCard(next.card) || Date.now() - started > POLL_MAX_MS) return;
       timer = timers().setTimeout(tick, POLL_MS);
     };
-    if (loaded) timer = timers().setTimeout(tick, POLL_MS);
+    if (loaded2) timer = timers().setTimeout(tick, POLL_MS);
     else void tick();
     return () => {
       alive = false;
@@ -56858,9 +57169,9 @@ function ReactButton({ onReact }) {
 }
 function copyText(text3) {
   try {
-    const write = globalThis.navigator?.clipboard?.writeText;
-    if (typeof write !== "function") return Promise.resolve(false);
-    return Promise.resolve(write.call(globalThis.navigator.clipboard, text3)).then(
+    const write2 = globalThis.navigator?.clipboard?.writeText;
+    if (typeof write2 !== "function") return Promise.resolve(false);
+    return Promise.resolve(write2.call(globalThis.navigator.clipboard, text3)).then(
       () => true,
       () => false
     );
@@ -58368,8 +58679,8 @@ async function checkSlackLive(bot) {
   const check = await runSlackCheck(botRest, botScope(bot));
   const at = Date.now();
   const key = check.kind === "missing" ? missingKey(bot) : okKey(bot);
-  slack.checks.set((all) => {
-    const next = { ...all };
+  slack.checks.set((all2) => {
+    const next = { ...all2 };
     if (check.kind === "missing") next[key] = { kind: "missing", at };
     else if (check.kind === "ok") next[key] = { kind: "ok", at, result: check.result };
     else delete next[key];
@@ -58437,10 +58748,10 @@ function openSlackCreateApp(bot) {
 }
 async function connectSlack(bot, tokens) {
   const scope = botScope(bot);
-  const saved = await saveSlackTokens(botRest, scope, tokens);
-  const test = saved.hotServed ? await testSlack(botRest, scope) : null;
+  const saved2 = await saveSlackTokens(botRest, scope, tokens);
+  const test = saved2.hotServed ? await testSlack(botRest, scope) : null;
   void loadSlackState(bot);
-  return { ...saved, test };
+  return { ...saved2, test };
 }
 async function restartBotGateway(bot) {
   const scope = botScope(bot);
@@ -59423,7 +59734,7 @@ function useStickToBottom(dep, mine, latest = "") {
 }
 
 // src/ui/Profile.tsx
-import * as React24 from "react";
+import * as React25 from "react";
 
 // src/core/screenThumb.js
 var THUMB_STORAGE_KEY = "screen-thumbs";
@@ -59482,13 +59793,13 @@ function createThumbCache({ storage = null, maxEntries = THUMB_MAX_ENTRIES, maxB
     },
     put(key, url) {
       if (!key || !acceptableFrame(url, maxBytes)) return false;
-      const all = load();
-      if (all[key]?.url === url) return true;
-      all[key] = { url, at: now() };
-      const keys2 = Object.keys(all);
+      const all2 = load();
+      if (all2[key]?.url === url) return true;
+      all2[key] = { url, at: now() };
+      const keys2 = Object.keys(all2);
       if (keys2.length > maxEntries) {
-        keys2.sort((a2, b2) => all[a2].at - all[b2].at);
-        for (const old of keys2.slice(0, keys2.length - maxEntries)) delete all[old];
+        keys2.sort((a2, b2) => all2[a2].at - all2[b2].at);
+        for (const old of keys2.slice(0, keys2.length - maxEntries)) delete all2[old];
       }
       persist();
       emit();
@@ -62826,170 +63137,312 @@ function OverlayScroll({ as = "div", wrapClassName, scrollRef, className, onScro
   ] });
 }
 
-// src/ui/UsageCard.tsx
+// src/ui/TodayCard.tsx
 import * as React23 from "react";
 
-// src/core/subscriptionUsage.js
-var LOW_PERCENT = 20;
-var ALERT_PERCENT = 10;
-var SHORT_NAMES = {
-  "openai-codex": "ChatGPT",
-  anthropic: "Claude",
-  openrouter: "OpenRouter",
-  nous: "Nous"
+// src/core/today.js
+var TODAY_PLUGIN = "today";
+var TODAY_RPC = `plugin.${TODAY_PLUGIN}.api`;
+var KIND_LABELS = {
+  deadline: "Deadline",
+  event: "Event",
+  email: "Email",
+  package: "Package",
+  task: "Task",
+  reminder: "Reminder",
+  note: "Note"
 };
-function clampPercent(v) {
-  if (v === null || v === void 0 || v === "") return null;
-  const n = Number(v);
-  if (!Number.isFinite(n)) return null;
-  return Math.max(0, Math.min(100, n));
+function kindLabel(kind) {
+  return KIND_LABELS[kind] || "Note";
 }
-function parseMs(iso) {
-  if (!iso) return null;
-  const ms = Date.parse(iso);
+var DATE_ONLY = /^\d{4}-\d{2}-\d{2}$/;
+function startOfDay2(ms) {
+  const d2 = new Date(ms);
+  d2.setHours(0, 0, 0, 0);
+  return d2.getTime();
+}
+function dueMs(due) {
+  if (!due) return null;
+  if (DATE_ONLY.test(due)) {
+    const [y, m, d2] = due.split("-").map(Number);
+    return new Date(y, m - 1, d2, 23, 59).getTime();
+  }
+  const ms = Date.parse(due);
   return Number.isFinite(ms) ? ms : null;
 }
-function shortProviderName(provider) {
-  const slug = String(provider?.slug || "");
-  return SHORT_NAMES[slug] || provider?.name || slug || "Provider";
+function clock2(ms) {
+  return new Date(ms).toLocaleTimeString([], { hour: "numeric", minute: "2-digit" });
 }
-function usageWindows(windows) {
-  const out = [];
-  for (const w of Array.isArray(windows) ? windows : []) {
-    const used = clampPercent(w?.used_percent);
-    if (used === null) continue;
-    out.push({
-      label: String(w?.label || "Limit"),
-      remaining: Math.round(100 - used),
-      resetMs: parseMs(w?.resets_at),
-      scope: w?.scope === "model" ? "model" : "account"
-    });
-  }
-  return out.sort((a2, b2) => (a2.scope === "model") - (b2.scope === "model") || a2.remaining - b2.remaining);
+function dueText(due, now = Date.now()) {
+  const ms = dueMs(due);
+  if (ms === null) return "";
+  const allDay = DATE_ONLY.test(due);
+  const days2 = Math.round((startOfDay2(ms) - startOfDay2(now)) / 864e5);
+  if (ms < now && (!allDay || days2 < 0)) return days2 === 0 ? `Was due ${clock2(ms)}` : "Overdue";
+  if (days2 === 0) return allDay ? "Today" : `Today ${clock2(ms)}`;
+  if (days2 === 1) return allDay ? "Tomorrow" : `Tomorrow ${clock2(ms)}`;
+  if (days2 < 7) return new Date(ms).toLocaleDateString([], { weekday: "short" }) + (allDay ? "" : ` ${clock2(ms)}`);
+  return new Date(ms).toLocaleDateString([], { month: "short", day: "numeric" });
 }
-var ACCOUNT_STATES = /* @__PURE__ */ new Set(["ready", "limited", "unknown", "unavailable"]);
-function subscriptionRows(options, current = "") {
-  const rows = [];
-  const want = String(current || "").trim();
-  for (const p of Array.isArray(options?.providers) ? options.providers : []) {
-    if (!p || !p.slug || p.authenticated === false) continue;
-    const isCurrent = Boolean(want) && (p.slug === want || p.name === want || (p.aliases || []).includes(want));
-    const base4 = { slug: p.slug, name: p.name || p.slug, short: shortProviderName(p), current: isCurrent };
-    const usage = p.usage || null;
-    if (usage && Array.isArray(usage.accounts) && usage.accounts.length) {
-      const accounts = usage.accounts.map((a2, i) => ({
-        id: String(a2?.id || i),
-        label: String(a2?.label || "") || `Account ${i + 1}`,
-        state: ACCOUNT_STATES.has(a2?.state) ? a2.state : "unknown",
-        resetMs: parseMs(a2?.resets_at),
-        windows: usageWindows(a2?.windows)
-      }));
-      const best = accounts.filter((a2) => a2.state === "ready" && a2.windows.length).map((a2) => a2.windows[0]).sort((x, y) => y.remaining - x.remaining)[0] || null;
-      const limited = accounts.every((a2) => a2.state === "limited" || a2.state === "unavailable");
-      rows.push({ ...base4, kind: "accounts", accounts, windows: [], tightest: best, limited });
-      continue;
-    }
-    const windows = usageWindows(usage?.windows);
-    if (windows.length) {
-      const accountWide = windows.filter((w) => w.scope === "account");
-      const tightest = (accountWide.length ? accountWide : windows)[0];
-      rows.push({ ...base4, kind: "windows", accounts: [], windows, tightest, limited: accountWide.some((w) => w.remaining <= 0) });
-      continue;
-    }
-    rows.push({ ...base4, kind: "none", accounts: [], windows: [], tightest: null, limited: false });
-  }
-  const rank2 = (r) => r.kind === "none" ? 1 : 0;
-  return rows.sort((a2, b2) => rank2(a2) - rank2(b2) || Number(b2.current) - Number(a2.current) || a2.short.localeCompare(b2.short));
-}
-function usageTone(remaining, limited = false) {
-  if (limited) return "bad";
-  if (remaining === null || remaining === void 0) return "muted";
-  if (remaining <= ALERT_PERCENT) return "bad";
-  if (remaining <= LOW_PERCENT) return "warn";
-  return "good";
-}
-function resetsIn(ms, now = Date.now()) {
-  if (ms === null || ms === void 0) return null;
-  const total = Math.round((ms - now) / 6e4);
-  if (total <= 0) return "now";
-  const days2 = Math.floor(total / 1440);
-  const hours = Math.floor(total % 1440 / 60);
-  const mins = total % 60;
-  if (days2) return hours ? `${days2}d ${hours}h` : `${days2}d`;
-  if (hours) return mins ? `${hours}h ${mins}m` : `${hours}h`;
-  return `${mins}m`;
-}
-function rowSummary(row) {
-  if (row.limited) return "Used up";
-  if (!row.tightest) return row.kind === "none" ? "Not reported" : "Not known yet";
-  return `${row.tightest.remaining}% left`;
-}
-function rowDetail(row, now = Date.now()) {
-  if (row.kind === "none") return "No usage limits reported";
-  if (row.limited) {
-    const back = row.kind === "accounts" ? Math.min(...row.accounts.map((a2) => a2.resetMs).filter((ms) => ms !== null)) : Math.max(...row.windows.filter((w) => w.scope === "account" && w.remaining <= 0).map((w) => w.resetMs ?? -Infinity));
-    const when2 = Number.isFinite(back) ? resetsIn(back, now) : null;
-    return when2 ? `Back in ${when2}` : "Waiting for a reset";
-  }
-  const t = row.tightest;
-  if (!t) return "Hermes has not read it yet";
-  const when = resetsIn(t.resetMs, now);
-  return when ? `${t.label} · resets in ${when}` : t.label;
-}
-function accountStateText(account, now = Date.now()) {
-  if (account.state === "limited") {
-    const when = resetsIn(account.resetMs, now);
-    return when ? `Limited · back in ${when}` : "Limited";
-  }
-  if (account.state === "unknown") return "Not known yet";
-  if (account.state === "unavailable") return "Signed out";
+function dueTone(due, now = Date.now()) {
+  const ms = dueMs(due);
+  if (ms === null) return "";
+  if (ms < now) return "overdue";
+  if (ms - now <= 24 * 36e5) return "soon";
   return "";
+}
+function todayView(answer) {
+  const items = Array.isArray(answer?.items) ? answer.items.filter((i) => i && i.id && i.title) : [];
+  return {
+    open: items.filter((i) => i.status === "open"),
+    closed: items.filter((i) => i.status !== "open")
+  };
+}
+function safeLink(link) {
+  return /^https?:\/\//i.test(String(link || "")) ? String(link) : "";
+}
+
+// src/ui/TodayCard.tsx
+import { jsx as jsx25, jsxs as jsxs23 } from "react/jsx-runtime";
+var POLL_MS2 = 2 * 60 * 1e3;
+var SHOW_FIRST = 6;
+function TodayCard({ bot, initial = null }) {
+  const key = rowKey(bot);
+  const [state, setState] = React23.useState(() => initial ? { status: "ready", answer: initial, error: "" } : { status: "loading", answer: null, error: "" });
+  const [busy, setBusy] = React23.useState({});
+  const [all2, setAll] = React23.useState(false);
+  const [now, setNow] = React23.useState(() => Date.now());
+  const live = React23.useRef(true);
+  const load = React23.useCallback(async () => {
+    if (initial) return;
+    try {
+      const answer = await request(bot, TODAY_RPC, { op: "list" });
+      if (!live.current) return;
+      if (answer?.ok === false) setState((s) => ({ ...s, status: s.answer ? "ready" : "error", error: String(answer.error || "error") }));
+      else setState({ status: "ready", answer, error: "" });
+    } catch (error) {
+      if (!live.current) return;
+      if (looksUnsupported(error)) setState({ status: "absent", answer: null, error: "" });
+      else setState((s) => ({ ...s, status: s.answer ? "ready" : "error", error: String(error?.message || error) }));
+    } finally {
+      if (live.current) setNow(Date.now());
+    }
+  }, [key]);
+  React23.useEffect(() => {
+    live.current = true;
+    if (!initial) setState({ status: "loading", answer: null, error: "" });
+    void load();
+    const id = window.setInterval(() => void load(), POLL_MS2);
+    const again = () => {
+      if (document.visibilityState !== "hidden") void load();
+    };
+    window.addEventListener("focus", again);
+    return () => {
+      live.current = false;
+      window.clearInterval(id);
+      window.removeEventListener("focus", again);
+    };
+  }, [key]);
+  const act = async (op, id) => {
+    setBusy((b2) => ({ ...b2, [id]: true }));
+    try {
+      const res = await request(bot, TODAY_RPC, { op, id });
+      if (res?.ok === false) setState((s) => ({ ...s, error: String(res.error || "error") }));
+      await load();
+    } catch (error) {
+      setState((s) => ({ ...s, error: String(error?.message || error) }));
+    } finally {
+      setBusy((b2) => {
+        const next = { ...b2 };
+        delete next[id];
+        return next;
+      });
+    }
+  };
+  if (state.status === "absent") return null;
+  const view = todayView(state.answer);
+  const shown = all2 ? view.open : view.open.slice(0, SHOW_FIRST);
+  return /* @__PURE__ */ jsxs23("section", { className: "gbo-panel-section gbo-today-section", children: [
+    /* @__PURE__ */ jsxs23("div", { className: "section-label section-label--row gbo-panel-label", children: [
+      /* @__PURE__ */ jsxs23("span", { children: [
+        "Today",
+        view.open.length ? ` · ${view.open.length}` : ""
+      ] }),
+      /* @__PURE__ */ jsx25("span", { className: "gbo-label-actions", children: /* @__PURE__ */ jsx25("button", { type: "button", className: "icon-btn icon-btn--plain", title: "Reload Today", "aria-label": "Reload Today", onClick: () => void load(), children: /* @__PURE__ */ jsx25(IconRefresh, {}) }) })
+    ] }),
+    /* @__PURE__ */ jsxs23("div", { className: "panel-card gbo-panel-box gbo-today-card", children: [
+      state.status === "loading" ? /* @__PURE__ */ jsx25("div", { className: "panel-empty gbo-panel-empty", children: "Loading…" }) : null,
+      state.status === "error" ? /* @__PURE__ */ jsxs23("div", { className: "panel-empty gbo-panel-empty", children: [
+        "Could not read Today: ",
+        state.error
+      ] }) : null,
+      state.status === "ready" && !view.open.length && !view.closed.length ? /* @__PURE__ */ jsx25("div", { className: "panel-empty gbo-panel-empty", children: "Nothing for today. The bot adds deadlines, emails and packages here as it finds them." }) : null,
+      shown.map((item) => {
+        const due = dueText(item.due, now);
+        const link = safeLink(item.link);
+        return /* @__PURE__ */ jsxs23("div", { className: `gbo-today-item${item.important ? " is-important" : ""}`, children: [
+          /* @__PURE__ */ jsx25("button", { type: "button", className: "gbo-today-check", title: "Mark done", "aria-label": `Mark done: ${item.title}`, disabled: busy[item.id], onClick: () => void act("done", item.id), children: /* @__PURE__ */ jsx25(IconCheck, {}) }),
+          /* @__PURE__ */ jsxs23("div", { className: "gbo-today-text", children: [
+            link ? /* @__PURE__ */ jsx25("button", { type: "button", className: "gbo-today-title is-link", title: link, onClick: () => openExternalLink(link), children: item.title }) : /* @__PURE__ */ jsx25("span", { className: "gbo-today-title", children: item.title }),
+            /* @__PURE__ */ jsxs23("span", { className: "gbo-today-meta", children: [
+              /* @__PURE__ */ jsx25("span", { className: "gbo-today-kind", children: kindLabel(item.kind) }),
+              due ? /* @__PURE__ */ jsx25("span", { className: `gbo-today-due is-${dueTone(item.due, now) || "plain"}`, children: due }) : null,
+              item.source ? /* @__PURE__ */ jsx25("span", { children: item.source }) : null
+            ] }),
+            item.detail ? /* @__PURE__ */ jsx25("span", { className: "gbo-today-detail", children: item.detail }) : null
+          ] }),
+          /* @__PURE__ */ jsx25("button", { type: "button", className: "icon-btn icon-btn--plain gbo-today-dismiss", title: "Dismiss", "aria-label": `Dismiss: ${item.title}`, disabled: busy[item.id], onClick: () => void act("dismiss", item.id), children: /* @__PURE__ */ jsx25(IconX, {}) })
+        ] }, item.id);
+      }),
+      view.open.length > SHOW_FIRST ? /* @__PURE__ */ jsx25("button", { type: "button", className: "gbo-today-more", onClick: () => setAll(!all2), children: all2 ? "Show fewer" : `Show ${view.open.length - SHOW_FIRST} more` }) : null,
+      view.closed.map((item) => /* @__PURE__ */ jsxs23("div", { className: "gbo-today-item is-closed", children: [
+        /* @__PURE__ */ jsx25("span", { className: "gbo-today-check is-done", "aria-hidden": "true", children: /* @__PURE__ */ jsx25(IconCheck, {}) }),
+        /* @__PURE__ */ jsx25("div", { className: "gbo-today-text", children: /* @__PURE__ */ jsx25("span", { className: "gbo-today-title", children: item.title }) }),
+        /* @__PURE__ */ jsx25("button", { type: "button", className: "gbo-today-undo", disabled: busy[item.id], onClick: () => void act("reopen", item.id), children: "Undo" })
+      ] }, item.id)),
+      state.status === "ready" && state.error ? /* @__PURE__ */ jsx25("div", { className: "gbo-today-error", children: state.error }) : null
+    ] })
+  ] });
 }
 
 // src/ui/UsageCard.tsx
-import { Fragment as Fragment14, jsx as jsx25, jsxs as jsxs23 } from "react/jsx-runtime";
-var POLL_MS2 = 3 * 60 * 1e3;
+import * as React24 from "react";
+import { Fragment as Fragment14, jsx as jsx26, jsxs as jsxs24 } from "react/jsx-runtime";
+var POLL_MS3 = 3 * 60 * 1e3;
 var FOLLOW_UP_MS = 5e3;
 function Bar({ remaining, tone }) {
-  return /* @__PURE__ */ jsx25("span", { className: `gbo-usage-bar is-${tone}`, role: "meter", "aria-valuemin": 0, "aria-valuemax": 100, "aria-valuenow": remaining, "aria-label": `${remaining}% left`, children: /* @__PURE__ */ jsx25("span", { style: { width: `${Math.max(0, Math.min(100, remaining))}%` } }) });
+  return /* @__PURE__ */ jsx26("span", { className: `gbo-usage-bar is-${tone}`, role: "meter", "aria-valuemin": 0, "aria-valuemax": 100, "aria-valuenow": remaining, "aria-label": `${remaining}% left`, children: /* @__PURE__ */ jsx26("span", { style: { width: `${Math.max(0, Math.min(100, remaining))}%` } }) });
 }
 function WindowLine({ w, dim, now }) {
   const when = resetsIn(w.resetMs, now);
-  return /* @__PURE__ */ jsxs23("div", { className: "gbo-usage-window", children: [
-    /* @__PURE__ */ jsxs23("div", { className: "gbo-usage-window-top", children: [
-      /* @__PURE__ */ jsxs23("span", { className: "gbo-usage-window-label", children: [
+  return /* @__PURE__ */ jsxs24("div", { className: "gbo-usage-window", children: [
+    /* @__PURE__ */ jsxs24("div", { className: "gbo-usage-window-top", children: [
+      /* @__PURE__ */ jsxs24("span", { className: "gbo-usage-window-label", children: [
         w.label,
-        w.scope === "model" ? /* @__PURE__ */ jsx25("span", { className: "gbo-usage-note", children: " · one model family" }) : null
+        w.scope === "model" ? /* @__PURE__ */ jsx26("span", { className: "gbo-usage-note", children: " · one model family" }) : null
       ] }),
-      /* @__PURE__ */ jsx25("span", { className: "gbo-usage-window-left", children: w.remaining <= 0 ? "Used up" : `${w.remaining}% left` })
+      /* @__PURE__ */ jsx26("span", { className: "gbo-usage-window-left", children: w.remaining <= 0 ? "Used up" : `${w.remaining}% left` })
     ] }),
-    /* @__PURE__ */ jsx25(Bar, { remaining: w.remaining, tone: dim ? "muted" : usageTone(w.remaining) }),
-    /* @__PURE__ */ jsx25("div", { className: "gbo-usage-reset", children: when ? when === "now" ? "Resets now" : `Resets in ${when}` : "Reset time not reported" })
+    /* @__PURE__ */ jsx26(Bar, { remaining: w.remaining, tone: dim ? "muted" : usageTone(w.remaining) }),
+    /* @__PURE__ */ jsx26("div", { className: "gbo-usage-reset", children: when ? when === "now" ? "Resets now" : `Resets in ${when}` : "Reset time not reported" })
   ] });
 }
 function Details({ row, now }) {
   if (row.kind === "windows") {
-    return /* @__PURE__ */ jsx25(Fragment14, { children: row.windows.map((w) => /* @__PURE__ */ jsx25(WindowLine, { w, now }, w.label)) });
+    return /* @__PURE__ */ jsx26(Fragment14, { children: row.windows.map((w) => /* @__PURE__ */ jsx26(WindowLine, { w, now }, w.label)) });
   }
   if (row.kind === "accounts") {
-    return /* @__PURE__ */ jsx25(Fragment14, { children: row.accounts.map((a2) => /* @__PURE__ */ jsxs23("div", { className: "gbo-usage-account", children: [
-      /* @__PURE__ */ jsxs23("div", { className: "gbo-usage-account-top", children: [
-        /* @__PURE__ */ jsx25("span", { children: a2.label }),
-        /* @__PURE__ */ jsx25("span", { className: "gbo-usage-note", children: accountStateText(a2, now) })
+    return /* @__PURE__ */ jsx26(Fragment14, { children: row.accounts.map((a2) => /* @__PURE__ */ jsxs24("div", { className: "gbo-usage-account", children: [
+      /* @__PURE__ */ jsxs24("div", { className: "gbo-usage-account-top", children: [
+        /* @__PURE__ */ jsx26("span", { children: a2.label }),
+        /* @__PURE__ */ jsx26("span", { className: "gbo-usage-note", children: accountStateText(a2, now) })
       ] }),
-      a2.windows.map((w) => /* @__PURE__ */ jsx25(WindowLine, { w, dim: a2.state !== "ready", now }, w.label))
+      a2.windows.map((w) => /* @__PURE__ */ jsx26(WindowLine, { w, dim: a2.state !== "ready", now }, w.label))
     ] }, a2.id)) });
   }
   return null;
+}
+function SwitchOffer({ bot, data, model, now }) {
+  useStore(switches);
+  const record = switchFor(bot);
+  const [pick, setPick] = React24.useState("");
+  const [confirming, setConfirming] = React24.useState(false);
+  const [busy, setBusy] = React24.useState(false);
+  const [error, setError] = React24.useState("");
+  const current = model?.provider || "";
+  const row = currentUsageRow(data, current);
+  const run = (fn) => {
+    setBusy(true);
+    setError("");
+    Promise.resolve().then(fn).catch((e2) => setError(String(e2?.message || e2))).finally(() => setBusy(false));
+  };
+  if (record) {
+    const when2 = record.untilMs ? resetsIn(record.untilMs, now) : null;
+    return /* @__PURE__ */ jsxs24("div", { className: "gbo-usage-switch is-on", children: [
+      /* @__PURE__ */ jsx26("div", { className: "gbo-usage-switch-text", children: record.error ? /* @__PURE__ */ jsxs24(Fragment14, { children: [
+        "Could not switch back to ",
+        modelText(record.from),
+        ": ",
+        record.error
+      ] }) : /* @__PURE__ */ jsxs24(Fragment14, { children: [
+        "On ",
+        modelText(record.to),
+        " until the plan resets",
+        when2 && when2 !== "now" ? ` (in ${when2})` : "",
+        ", then back to ",
+        modelText(record.from),
+        ". The switch back happens while Hermes Desktop is open, or the next time it opens."
+      ] }) }),
+      error ? /* @__PURE__ */ jsx26("div", { className: "gbo-usage-switch-error", children: error }) : null,
+      /* @__PURE__ */ jsxs24("div", { className: "gbo-usage-switch-actions", children: [
+        /* @__PURE__ */ jsx26("button", { type: "button", className: "gbo-btn is-primary", disabled: busy, onClick: () => run(() => switchBack(bot)), children: record.error ? "Try again" : "Switch back now" }),
+        /* @__PURE__ */ jsxs24("button", { type: "button", className: "gbo-btn", disabled: busy, onClick: () => keepCurrent2(bot), children: [
+          "Keep ",
+          record.to.model || "this model"
+        ] })
+      ] })
+    ] });
+  }
+  if (!model?.loaded || !shouldOfferSwitch(row)) return null;
+  const options = switchCandidates(data, current);
+  if (!options.length) return null;
+  const choices = options.flatMap((c2) => c2.models.map((m) => ({ id: `${c2.provider}\0${m}`, provider: c2.provider, model: m, label: `${c2.name} · ${m}`, note: c2.note })));
+  const chosen = choices.find((c2) => c2.id === pick) || choices[0];
+  const until = resetAt(row);
+  const when = until ? resetsIn(until, now) : null;
+  const lead = row.limited ? `${row.short} is used up for this bot` : `${row.short} is running low (${row.tightest.remaining}% left)`;
+  return /* @__PURE__ */ jsxs24("div", { className: "gbo-usage-switch", children: [
+    /* @__PURE__ */ jsxs24("div", { className: "gbo-usage-switch-text", children: [
+      lead,
+      ". Use another model until it resets",
+      when && when !== "now" ? ` in ${when}` : "",
+      "?"
+    ] }),
+    /* @__PURE__ */ jsxs24("label", { className: "gbo-usage-switch-pick", children: [
+      /* @__PURE__ */ jsx26("select", { "aria-label": "Model to use meanwhile", value: chosen.id, disabled: busy, onChange: (e2) => {
+        setPick(e2.target.value);
+        setConfirming(false);
+      }, children: choices.map((c2) => /* @__PURE__ */ jsx26("option", { value: c2.id, children: c2.label }, c2.id)) }),
+      /* @__PURE__ */ jsx26("span", { className: "gbo-usage-switch-note", children: chosen.note })
+    ] }),
+    confirming ? /* @__PURE__ */ jsxs24("div", { className: "gbo-usage-switch-text", children: [
+      "Switch ",
+      bot?.name || "this bot",
+      " from ",
+      modelText({ provider: current, model: model.model }),
+      " to ",
+      chosen.model,
+      "? It switches back once ",
+      row.short,
+      " resets."
+    ] }) : null,
+    error ? /* @__PURE__ */ jsx26("div", { className: "gbo-usage-switch-error", children: error }) : null,
+    /* @__PURE__ */ jsx26("div", { className: "gbo-usage-switch-actions", children: confirming ? /* @__PURE__ */ jsxs24(Fragment14, { children: [
+      /* @__PURE__ */ jsx26(
+        "button",
+        {
+          type: "button",
+          className: "gbo-btn is-primary",
+          disabled: busy,
+          onClick: () => run(async () => {
+            await switchUntilReset(bot, { from: { provider: current, model: model.model }, to: { provider: chosen.provider, model: chosen.model }, row });
+            setConfirming(false);
+          }),
+          children: busy ? "Switching…" : "Switch"
+        }
+      ),
+      /* @__PURE__ */ jsx26("button", { type: "button", className: "gbo-btn", disabled: busy, onClick: () => setConfirming(false), children: "Cancel" })
+    ] }) : /* @__PURE__ */ jsx26("button", { type: "button", className: "gbo-btn is-primary", disabled: busy, onClick: () => setConfirming(true), children: "Switch until reset" }) })
+  ] });
 }
 function UsageCard({ bot, defaultOpen = false }) {
   const key = rowKey(bot);
   const model = useStore(roster2.models)[key];
   const { loading, error, data } = useModelOptions(bot);
-  const [open, setOpen] = React23.useState(defaultOpen);
-  const [busy, setBusy] = React23.useState(false);
-  const [now, setNow] = React23.useState(() => Date.now());
-  const refresh = React23.useCallback(() => {
+  const [open, setOpen] = React24.useState(defaultOpen);
+  const [busy, setBusy] = React24.useState(false);
+  const [now, setNow] = React24.useState(() => Date.now());
+  const refresh = React24.useCallback(() => {
     setBusy(true);
     Promise.resolve(refreshModelOptions(bot)).catch(() => void 0).finally(() => {
       setBusy(false);
@@ -63000,14 +63453,14 @@ function UsageCard({ bot, defaultOpen = false }) {
     }, FOLLOW_UP_MS);
     return () => window.clearTimeout(id);
   }, [key]);
-  React23.useEffect(() => {
+  React24.useEffect(() => {
     const id = window.setInterval(() => {
       setNow(Date.now());
       void Promise.resolve(refreshModelOptions(bot)).catch(() => void 0);
-    }, POLL_MS2);
+    }, POLL_MS3);
     return () => window.clearInterval(id);
   }, [key]);
-  React23.useEffect(() => {
+  React24.useEffect(() => {
     if (open) return refresh();
     return void 0;
   }, [open, key]);
@@ -63015,20 +63468,20 @@ function UsageCard({ bot, defaultOpen = false }) {
   const reported = rows.filter((r) => r.kind !== "none");
   const silent = rows.filter((r) => r.kind === "none");
   if (!loading && !error && !rows.length) return null;
-  return /* @__PURE__ */ jsxs23("section", { className: "gbo-panel-section gbo-usage-section", children: [
-    /* @__PURE__ */ jsxs23("div", { className: "section-label section-label--row gbo-panel-label", children: [
-      /* @__PURE__ */ jsx25("span", { children: "Usage" }),
-      /* @__PURE__ */ jsx25("span", { className: "gbo-label-actions", children: /* @__PURE__ */ jsx25("button", { type: "button", className: `icon-btn icon-btn--plain${busy ? " is-spinning" : ""}`, title: "Check usage again", "aria-label": "Check usage again", disabled: busy, onClick: () => refresh(), children: /* @__PURE__ */ jsx25(IconRefresh, {}) }) })
+  return /* @__PURE__ */ jsxs24("section", { className: "gbo-panel-section gbo-usage-section", children: [
+    /* @__PURE__ */ jsxs24("div", { className: "section-label section-label--row gbo-panel-label", children: [
+      /* @__PURE__ */ jsx26("span", { children: "Usage" }),
+      /* @__PURE__ */ jsx26("span", { className: "gbo-label-actions", children: /* @__PURE__ */ jsx26("button", { type: "button", className: `icon-btn icon-btn--plain${busy ? " is-spinning" : ""}`, title: "Check usage again", "aria-label": "Check usage again", disabled: busy, onClick: () => refresh(), children: /* @__PURE__ */ jsx26(IconRefresh, {}) }) })
     ] }),
-    /* @__PURE__ */ jsxs23("div", { className: `panel-card gbo-panel-box gbo-usage-card${open ? " is-open" : ""}`, children: [
-      loading && !data ? /* @__PURE__ */ jsx25("div", { className: "panel-empty gbo-panel-empty", children: "Loading…" }) : null,
-      error && !data ? /* @__PURE__ */ jsxs23("div", { className: "panel-empty gbo-panel-empty", children: [
+    /* @__PURE__ */ jsxs24("div", { className: `panel-card gbo-panel-box gbo-usage-card${open ? " is-open" : ""}`, children: [
+      loading && !data ? /* @__PURE__ */ jsx26("div", { className: "panel-empty gbo-panel-empty", children: "Loading…" }) : null,
+      error && !data ? /* @__PURE__ */ jsxs24("div", { className: "panel-empty gbo-panel-empty", children: [
         "Could not read usage: ",
         error
       ] }) : null,
-      data && !reported.length ? /* @__PURE__ */ jsx25("button", { type: "button", className: "panel-row gbo-usage-row", "aria-expanded": open, onClick: () => setOpen(!open), children: /* @__PURE__ */ jsxs23("span", { className: "panel-row__text", children: [
-        /* @__PURE__ */ jsx25("span", { className: "panel-row__title", children: "No plan limits reported" }),
-        /* @__PURE__ */ jsxs23("span", { className: "panel-row__sub", children: [
+      data && !reported.length ? /* @__PURE__ */ jsx26("button", { type: "button", className: "panel-row gbo-usage-row", "aria-expanded": open, onClick: () => setOpen(!open), children: /* @__PURE__ */ jsxs24("span", { className: "panel-row__text", children: [
+        /* @__PURE__ */ jsx26("span", { className: "panel-row__title", children: "No plan limits reported" }),
+        /* @__PURE__ */ jsxs24("span", { className: "panel-row__sub", children: [
           silent.map((r) => r.short).join(", "),
           " ",
           silent.length === 1 ? "has" : "have",
@@ -63037,8 +63490,8 @@ function UsageCard({ bot, defaultOpen = false }) {
       ] }) }) : null,
       reported.map((row) => {
         const tone = usageTone(row.tightest ? row.tightest.remaining : null, row.limited);
-        return /* @__PURE__ */ jsxs23("div", { className: "gbo-usage-provider", children: [
-          /* @__PURE__ */ jsxs23(
+        return /* @__PURE__ */ jsxs24("div", { className: "gbo-usage-provider", children: [
+          /* @__PURE__ */ jsxs24(
             "button",
             {
               type: "button",
@@ -63047,36 +63500,37 @@ function UsageCard({ bot, defaultOpen = false }) {
               title: open ? "Hide the details" : "Show every limit and when it resets",
               onClick: () => setOpen(!open),
               children: [
-                /* @__PURE__ */ jsx25("span", { className: `gbo-usage-dot is-${tone}`, "aria-hidden": "true" }),
-                /* @__PURE__ */ jsxs23("span", { className: "panel-row__text", children: [
-                  /* @__PURE__ */ jsxs23("span", { className: "panel-row__title", children: [
+                /* @__PURE__ */ jsx26("span", { className: `gbo-usage-dot is-${tone}`, "aria-hidden": "true" }),
+                /* @__PURE__ */ jsxs24("span", { className: "panel-row__text", children: [
+                  /* @__PURE__ */ jsxs24("span", { className: "panel-row__title", children: [
                     row.name,
-                    row.current ? /* @__PURE__ */ jsx25("span", { className: "gbo-usage-badge", children: "This bot" }) : null
+                    row.current ? /* @__PURE__ */ jsx26("span", { className: "gbo-usage-badge", children: "This bot" }) : null
                   ] }),
-                  /* @__PURE__ */ jsx25("span", { className: "panel-row__sub", children: rowDetail(row, now) })
+                  /* @__PURE__ */ jsx26("span", { className: "panel-row__sub", children: rowDetail(row, now) })
                 ] }),
-                /* @__PURE__ */ jsxs23("span", { className: "gbo-usage-summary", children: [
-                  /* @__PURE__ */ jsx25("span", { className: `gbo-usage-pct is-${tone}`, children: rowSummary(row) }),
-                  row.tightest && !open ? /* @__PURE__ */ jsx25(Bar, { remaining: row.limited ? 0 : row.tightest.remaining, tone }) : null
+                /* @__PURE__ */ jsxs24("span", { className: "gbo-usage-summary", children: [
+                  /* @__PURE__ */ jsx26("span", { className: `gbo-usage-pct is-${tone}`, children: rowSummary(row) }),
+                  row.tightest && !open ? /* @__PURE__ */ jsx26(Bar, { remaining: row.limited ? 0 : row.tightest.remaining, tone }) : null
                 ] }),
-                /* @__PURE__ */ jsx25("span", { className: "gbo-usage-chevron", "aria-hidden": "true", children: /* @__PURE__ */ jsx25(IconChevronDown, {}) })
+                /* @__PURE__ */ jsx26("span", { className: "gbo-usage-chevron", "aria-hidden": "true", children: /* @__PURE__ */ jsx26(IconChevronDown, {}) })
               ]
             }
           ),
-          /* @__PURE__ */ jsx25("div", { className: "gbo-usage-more", "aria-hidden": !open, children: /* @__PURE__ */ jsx25("div", { className: "gbo-usage-more-inner", children: /* @__PURE__ */ jsx25(Details, { row, now }) }) })
+          /* @__PURE__ */ jsx26("div", { className: "gbo-usage-more", "aria-hidden": !open, children: /* @__PURE__ */ jsx26("div", { className: "gbo-usage-more-inner", children: /* @__PURE__ */ jsx26(Details, { row, now }) }) })
         ] }, row.slug);
       }),
-      open && reported.length && silent.length ? /* @__PURE__ */ jsxs23("div", { className: "gbo-usage-foot", children: [
+      data ? /* @__PURE__ */ jsx26(SwitchOffer, { bot, data, model, now }) : null,
+      open && reported.length && silent.length ? /* @__PURE__ */ jsxs24("div", { className: "gbo-usage-foot", children: [
         "Not reported (no usage API): ",
         silent.map((r) => r.short).join(", ")
       ] }) : null,
-      open ? /* @__PURE__ */ jsx25("div", { className: "gbo-usage-foot", children: "As Hermes last read it from each provider; checked every few minutes, not live." }) : null
+      open ? /* @__PURE__ */ jsx26("div", { className: "gbo-usage-foot", children: "As Hermes last read it from each provider; checked every few minutes, not live." }) : null
     ] })
   ] });
 }
 
 // src/ui/Profile.tsx
-import { jsx as jsx26, jsxs as jsxs24 } from "react/jsx-runtime";
+import { jsx as jsx27, jsxs as jsxs25 } from "react/jsx-runtime";
 function jobWhen(job) {
   const schedule = String(job?.schedule || "").trim();
   const paused = job?.enabled === false || job?.state === "paused";
@@ -63093,17 +63547,17 @@ function jobWhen(job) {
 function ModelCard({ bot }) {
   const key = rowKey(bot);
   const current = useStore(roster2.models)[key];
-  React24.useEffect(() => {
+  React25.useEffect(() => {
     void loadBotModel(bot);
     void loadBotModelSettings(bot);
   }, [key]);
   const value = current?.loaded ? current.model || "Default" : current?.error ? "Unavailable" : "…";
   const title = current?.loaded ? `Model: ${current.model ? [current.provider, current.model].filter(Boolean).join(" · ") : "the profile’s default"}` : current?.error ? `Model: could not read it (${current.error})` : "Model";
-  return /* @__PURE__ */ jsx26("section", { className: "gbo-panel-section gbo-model-section", children: /* @__PURE__ */ jsx26("div", { className: "panel-card gbo-panel-box", children: /* @__PURE__ */ jsxs24("button", { type: "button", className: "panel-row panel-row--setting gbo-model-row", title, "aria-label": `Model: ${value}. Change the model`, onClick: () => openDialog({ kind: "model", bot }), children: [
-    /* @__PURE__ */ jsx26("span", { className: "panel-row__title", children: "Model" }),
-    /* @__PURE__ */ jsxs24("span", { className: "gbo-model-value", children: [
-      /* @__PURE__ */ jsx26("span", { className: "gbo-model-name", children: value }),
-      /* @__PURE__ */ jsx26(IconChevronDown, {})
+  return /* @__PURE__ */ jsx27("section", { className: "gbo-panel-section gbo-model-section", children: /* @__PURE__ */ jsx27("div", { className: "panel-card gbo-panel-box", children: /* @__PURE__ */ jsxs25("button", { type: "button", className: "panel-row panel-row--setting gbo-model-row", title, "aria-label": `Model: ${value}. Change the model`, onClick: () => openDialog({ kind: "model", bot }), children: [
+    /* @__PURE__ */ jsx27("span", { className: "panel-row__title", children: "Model" }),
+    /* @__PURE__ */ jsxs25("span", { className: "gbo-model-value", children: [
+      /* @__PURE__ */ jsx27("span", { className: "gbo-model-name", children: value }),
+      /* @__PURE__ */ jsx27(IconChevronDown, {})
     ] })
   ] }) }) });
 }
@@ -63111,7 +63565,7 @@ var APPROVAL_OPTIONS = APPROVAL_MODES.map((m) => [m, APPROVAL_LABELS[m]]);
 function ApprovalCard({ bot }) {
   const key = rowKey(bot);
   const state = useStore(roster2.approvals)[key];
-  React24.useEffect(() => {
+  React25.useEffect(() => {
     void loadBotApprovalMode(bot);
     const win = typeof window === "undefined" ? null : window;
     const doc = typeof document === "undefined" ? null : document;
@@ -63129,10 +63583,10 @@ function ApprovalCard({ bot }) {
   if (!state || state.status === "unsupported") return null;
   const mode = state.mode || "";
   const hint = state.status === "error" && !mode ? `Could not read it (${state.error})` : mode ? APPROVAL_DESCRIPTIONS[mode] : "Loading…";
-  return /* @__PURE__ */ jsx26("section", { className: "gbo-panel-section gbo-approvals-section", children: /* @__PURE__ */ jsxs24("div", { className: "panel-card gbo-panel-box", children: [
-    /* @__PURE__ */ jsxs24("div", { className: "panel-row panel-row--setting gbo-approvals-row", children: [
-      /* @__PURE__ */ jsx26("span", { className: "panel-row__title", children: APPROVAL_TITLE }),
-      /* @__PURE__ */ jsx26(
+  return /* @__PURE__ */ jsx27("section", { className: "gbo-panel-section gbo-approvals-section", children: /* @__PURE__ */ jsxs25("div", { className: "panel-card gbo-panel-box", children: [
+    /* @__PURE__ */ jsxs25("div", { className: "panel-row panel-row--setting gbo-approvals-row", children: [
+      /* @__PURE__ */ jsx27("span", { className: "panel-row__title", children: APPROVAL_TITLE }),
+      /* @__PURE__ */ jsx27(
         Select,
         {
           label: APPROVAL_TITLE,
@@ -63143,29 +63597,29 @@ function ApprovalCard({ bot }) {
         }
       )
     ] }),
-    /* @__PURE__ */ jsx26("div", { className: "gbo-approvals-hint", children: hint })
+    /* @__PURE__ */ jsx27("div", { className: "gbo-approvals-hint", children: hint })
   ] }) });
 }
 function ComputerThumb({ card }) {
   if (card.thumb === "shot")
-    return /* @__PURE__ */ jsx26("span", { className: "computer-thumb has-shot gbo-computer-thumb", "data-thumb": "shot", children: /* @__PURE__ */ jsx26("img", { src: card.src, alt: "", draggable: false }) });
+    return /* @__PURE__ */ jsx27("span", { className: "computer-thumb has-shot gbo-computer-thumb", "data-thumb": "shot", children: /* @__PURE__ */ jsx27("img", { src: card.src, alt: "", draggable: false }) });
   if (card.thumb === "glyph")
-    return /* @__PURE__ */ jsx26("span", { className: "computer-thumb gbo-computer-thumb is-glyph", "data-thumb": "glyph", "aria-hidden": "true", children: /* @__PURE__ */ jsx26(IconScreen, {}) });
+    return /* @__PURE__ */ jsx27("span", { className: "computer-thumb gbo-computer-thumb is-glyph", "data-thumb": "glyph", "aria-hidden": "true", children: /* @__PURE__ */ jsx27(IconScreen, {}) });
   if (card.thumb === "sleep")
-    return /* @__PURE__ */ jsxs24("span", { className: "computer-thumb gbo-computer-thumb is-sleep", "data-thumb": "sleep", "aria-hidden": "true", children: [
-      /* @__PURE__ */ jsxs24("span", { className: "computer-thumb__face", children: [
-        /* @__PURE__ */ jsx26("i", {}),
-        /* @__PURE__ */ jsx26("i", {})
+    return /* @__PURE__ */ jsxs25("span", { className: "computer-thumb gbo-computer-thumb is-sleep", "data-thumb": "sleep", "aria-hidden": "true", children: [
+      /* @__PURE__ */ jsxs25("span", { className: "computer-thumb__face", children: [
+        /* @__PURE__ */ jsx27("i", {}),
+        /* @__PURE__ */ jsx27("i", {})
       ] }),
-      /* @__PURE__ */ jsx26("span", { className: "computer-thumb__z1", children: "z" }),
-      /* @__PURE__ */ jsx26("span", { className: "computer-thumb__z2", children: "z" })
+      /* @__PURE__ */ jsx27("span", { className: "computer-thumb__z1", children: "z" }),
+      /* @__PURE__ */ jsx27("span", { className: "computer-thumb__z2", children: "z" })
     ] });
-  return /* @__PURE__ */ jsx26("span", { className: "computer-thumb gbo-computer-thumb is-blank", "data-thumb": "blank", "aria-hidden": "true" });
+  return /* @__PURE__ */ jsx27("span", { className: "computer-thumb gbo-computer-thumb is-blank", "data-thumb": "blank", "aria-hidden": "true" });
 }
 function ComputerCard({ bot, status }) {
   const frame = useScreenThumb(bot);
   const card = computerCard(status, frame);
-  return /* @__PURE__ */ jsx26("div", { className: "panel-card gbo-panel-box", children: /* @__PURE__ */ jsxs24(
+  return /* @__PURE__ */ jsx27("div", { className: "panel-card gbo-panel-box", children: /* @__PURE__ */ jsxs25(
     "button",
     {
       type: "button",
@@ -63175,11 +63629,11 @@ function ComputerCard({ bot, status }) {
       "aria-label": `Bot’s computer: ${card.label}. Open it`,
       onClick: () => openBotScreen(bot),
       children: [
-        /* @__PURE__ */ jsxs24("span", { className: "panel-row__text", children: [
-          /* @__PURE__ */ jsx26("span", { className: "panel-row__title", children: "Bot’s computer" }),
-          /* @__PURE__ */ jsx26("span", { className: "panel-row__sub", children: card.label })
+        /* @__PURE__ */ jsxs25("span", { className: "panel-row__text", children: [
+          /* @__PURE__ */ jsx27("span", { className: "panel-row__title", children: "Bot’s computer" }),
+          /* @__PURE__ */ jsx27("span", { className: "panel-row__sub", children: card.label })
         ] }),
-        /* @__PURE__ */ jsx26(ComputerThumb, { card })
+        /* @__PURE__ */ jsx27(ComputerThumb, { card })
       ]
     }
   ) });
@@ -63208,49 +63662,50 @@ function ProfilePanel({ bot, onClose }) {
   const loading = !mine || cron.loading;
   const cronError = mine ? cron.error : null;
   const status = screen.key === rowKey(bot) ? screen.status : null;
-  return /* @__PURE__ */ jsxs24(OverlayScroll, { as: "aside", wrapClassName: "details__scroll gbo-panel-scroll", className: "details__body gbo-panel", "aria-label": `${name} profile`, children: [
-    /* @__PURE__ */ jsx26("div", { className: "details__top", children: onClose ? /* @__PURE__ */ jsx26("button", { type: "button", className: "icon-btn icon-btn--bordered gbo-panel-close", title: "Close profile", "aria-label": "Close profile", onClick: onClose, children: /* @__PURE__ */ jsx26(IconX, {}) }) : null }),
-    /* @__PURE__ */ jsxs24("div", { className: "details__identity gbo-panel-hero", children: [
-      /* @__PURE__ */ jsx26(BotAvatar, { shapeKey: rowKey(bot), name: bot.name, meta, size: 71 }),
-      /* @__PURE__ */ jsx26("div", { className: "details__name gbo-panel-name", title: name, children: name }),
-      subtitle ? /* @__PURE__ */ jsx26("div", { className: "gbo-panel-sub", children: subtitle }) : null,
-      description ? /* @__PURE__ */ jsx26("div", { className: "gbo-panel-sub", children: description }) : null
+  return /* @__PURE__ */ jsxs25(OverlayScroll, { as: "aside", wrapClassName: "details__scroll gbo-panel-scroll", className: "details__body gbo-panel", "aria-label": `${name} profile`, children: [
+    /* @__PURE__ */ jsx27("div", { className: "details__top", children: onClose ? /* @__PURE__ */ jsx27("button", { type: "button", className: "icon-btn icon-btn--bordered gbo-panel-close", title: "Close profile", "aria-label": "Close profile", onClick: onClose, children: /* @__PURE__ */ jsx27(IconX, {}) }) : null }),
+    /* @__PURE__ */ jsxs25("div", { className: "details__identity gbo-panel-hero", children: [
+      /* @__PURE__ */ jsx27(BotAvatar, { shapeKey: rowKey(bot), name: bot.name, meta, size: 71 }),
+      /* @__PURE__ */ jsx27("div", { className: "details__name gbo-panel-name", title: name, children: name }),
+      subtitle ? /* @__PURE__ */ jsx27("div", { className: "gbo-panel-sub", children: subtitle }) : null,
+      description ? /* @__PURE__ */ jsx27("div", { className: "gbo-panel-sub", children: description }) : null
     ] }),
-    /* @__PURE__ */ jsxs24("div", { className: "details__sections", children: [
-      /* @__PURE__ */ jsxs24("section", { className: "gbo-panel-section", children: [
-        /* @__PURE__ */ jsxs24("div", { className: "section-label section-label--row gbo-panel-label", children: [
-          /* @__PURE__ */ jsx26("span", { children: "Scheduled" }),
-          /* @__PURE__ */ jsxs24("span", { className: "gbo-label-actions", children: [
-            /* @__PURE__ */ jsx26("button", { type: "button", className: "icon-btn icon-btn--plain", title: "New scheduled job", "aria-label": "New scheduled job", onClick: () => openDialog({ kind: "cron-edit", bot, job: null }), children: /* @__PURE__ */ jsx26(IconPlus, {}) }),
-            /* @__PURE__ */ jsx26("button", { type: "button", className: "icon-btn icon-btn--plain", title: "Reload", "aria-label": "Reload scheduled jobs", onClick: () => void loadCron(bot), children: /* @__PURE__ */ jsx26(IconRefresh, {}) })
+    /* @__PURE__ */ jsxs25("div", { className: "details__sections", children: [
+      /* @__PURE__ */ jsx27(TodayCard, { bot }),
+      /* @__PURE__ */ jsxs25("section", { className: "gbo-panel-section", children: [
+        /* @__PURE__ */ jsxs25("div", { className: "section-label section-label--row gbo-panel-label", children: [
+          /* @__PURE__ */ jsx27("span", { children: "Scheduled" }),
+          /* @__PURE__ */ jsxs25("span", { className: "gbo-label-actions", children: [
+            /* @__PURE__ */ jsx27("button", { type: "button", className: "icon-btn icon-btn--plain", title: "New scheduled job", "aria-label": "New scheduled job", onClick: () => openDialog({ kind: "cron-edit", bot, job: null }), children: /* @__PURE__ */ jsx27(IconPlus, {}) }),
+            /* @__PURE__ */ jsx27("button", { type: "button", className: "icon-btn icon-btn--plain", title: "Reload", "aria-label": "Reload scheduled jobs", onClick: () => void loadCron(bot), children: /* @__PURE__ */ jsx27(IconRefresh, {}) })
           ] })
         ] }),
-        /* @__PURE__ */ jsxs24("div", { className: "panel-card gbo-panel-box", children: [
-          loading && !jobs.length ? /* @__PURE__ */ jsx26("div", { className: "panel-empty gbo-panel-empty", children: "Loading…" }) : null,
-          cronError ? /* @__PURE__ */ jsxs24("div", { className: "panel-empty gbo-panel-empty", children: [
+        /* @__PURE__ */ jsxs25("div", { className: "panel-card gbo-panel-box", children: [
+          loading && !jobs.length ? /* @__PURE__ */ jsx27("div", { className: "panel-empty gbo-panel-empty", children: "Loading…" }) : null,
+          cronError ? /* @__PURE__ */ jsxs25("div", { className: "panel-empty gbo-panel-empty", children: [
             "Could not load jobs: ",
             cronError
           ] }) : null,
-          !loading && !cronError && !jobs.length ? /* @__PURE__ */ jsx26("div", { className: "panel-empty gbo-panel-empty", children: "No scheduled jobs yet." }) : null,
+          !loading && !cronError && !jobs.length ? /* @__PURE__ */ jsx27("div", { className: "panel-empty gbo-panel-empty", children: "No scheduled jobs yet." }) : null,
           jobs.map((job) => {
             const id = String(job.job_id);
             const legacy = isLegacyDelegatedRoutine(job);
             const on = !legacy && job.enabled !== false && job.state !== "paused";
             const error = job.last_error || job.last_fire_error || job.last_delivery_error;
             const title = routineTitle(job);
-            return /* @__PURE__ */ jsxs24("div", { className: "panel-row panel-row--routine gbo-job", children: [
-              /* @__PURE__ */ jsx26("span", { className: "panel-row__icon", children: /* @__PURE__ */ jsx26(IconClock, {}) }),
-              /* @__PURE__ */ jsxs24("button", { type: "button", className: "panel-row__text gbo-job-open gbo-job-main", title: job.prompt_preview || title, onClick: () => openDialog({ kind: "cron-detail", bot, job }), children: [
-                /* @__PURE__ */ jsx26("span", { className: "panel-row__title gbo-job-name", children: title }),
-                /* @__PURE__ */ jsx26("span", { className: "panel-row__sub gbo-job-when", children: running[id] ? "Running now…" : jobWhen(job) }),
-                legacy ? /* @__PURE__ */ jsx26("span", { className: "panel-row__sub gbo-job-error", children: "Old delegated job: recreate it to switch it on" }) : error ? /* @__PURE__ */ jsx26("span", { className: "panel-row__sub gbo-job-error", title: String(error), children: "Last run failed" }) : null
+            return /* @__PURE__ */ jsxs25("div", { className: "panel-row panel-row--routine gbo-job", children: [
+              /* @__PURE__ */ jsx27("span", { className: "panel-row__icon", children: /* @__PURE__ */ jsx27(IconClock, {}) }),
+              /* @__PURE__ */ jsxs25("button", { type: "button", className: "panel-row__text gbo-job-open gbo-job-main", title: job.prompt_preview || title, onClick: () => openDialog({ kind: "cron-detail", bot, job }), children: [
+                /* @__PURE__ */ jsx27("span", { className: "panel-row__title gbo-job-name", children: title }),
+                /* @__PURE__ */ jsx27("span", { className: "panel-row__sub gbo-job-when", children: running[id] ? "Running now…" : jobWhen(job) }),
+                legacy ? /* @__PURE__ */ jsx27("span", { className: "panel-row__sub gbo-job-error", children: "Old delegated job: recreate it to switch it on" }) : error ? /* @__PURE__ */ jsx27("span", { className: "panel-row__sub gbo-job-error", title: String(error), children: "Last run failed" }) : null
               ] }),
-              /* @__PURE__ */ jsxs24("span", { className: "gbo-job-actions", children: [
-                /* @__PURE__ */ jsx26("button", { type: "button", className: "icon-btn icon-btn--plain", title: "Run now", "aria-label": `Run ${title} now`, disabled: Boolean(running[id]), onClick: () => void runJob(bot, job), children: /* @__PURE__ */ jsx26(IconPlay, {}) }),
-                /* @__PURE__ */ jsx26("button", { type: "button", className: "icon-btn icon-btn--plain", title: "Edit", "aria-label": `Edit ${title}`, onClick: () => openDialog({ kind: "cron-edit", bot, job }), children: /* @__PURE__ */ jsx26(IconEdit, {}) }),
-                /* @__PURE__ */ jsx26("button", { type: "button", className: "icon-btn icon-btn--plain", title: "Delete", "aria-label": `Delete ${title}`, onClick: () => openDialog({ kind: "cron-remove", bot, job }), children: /* @__PURE__ */ jsx26(IconTrash, {}) })
+              /* @__PURE__ */ jsxs25("span", { className: "gbo-job-actions", children: [
+                /* @__PURE__ */ jsx27("button", { type: "button", className: "icon-btn icon-btn--plain", title: "Run now", "aria-label": `Run ${title} now`, disabled: Boolean(running[id]), onClick: () => void runJob(bot, job), children: /* @__PURE__ */ jsx27(IconPlay, {}) }),
+                /* @__PURE__ */ jsx27("button", { type: "button", className: "icon-btn icon-btn--plain", title: "Edit", "aria-label": `Edit ${title}`, onClick: () => openDialog({ kind: "cron-edit", bot, job }), children: /* @__PURE__ */ jsx27(IconEdit, {}) }),
+                /* @__PURE__ */ jsx27("button", { type: "button", className: "icon-btn icon-btn--plain", title: "Delete", "aria-label": `Delete ${title}`, onClick: () => openDialog({ kind: "cron-remove", bot, job }), children: /* @__PURE__ */ jsx27(IconTrash, {}) })
               ] }),
-              /* @__PURE__ */ jsx26(
+              /* @__PURE__ */ jsx27(
                 "button",
                 {
                   type: "button",
@@ -63260,50 +63715,50 @@ function ProfilePanel({ bot, onClose }) {
                   "aria-label": `${on ? "Pause" : "Resume"} ${title}`,
                   disabled: Boolean(cron.busy?.[id]) || legacy,
                   onClick: () => void toggleCron(bot, job),
-                  children: /* @__PURE__ */ jsx26("span", { className: "toggle__knob" })
+                  children: /* @__PURE__ */ jsx27("span", { className: "toggle__knob" })
                 }
               )
             ] }, id);
           })
         ] })
       ] }),
-      /* @__PURE__ */ jsx26(SuggestedSlack, { bot }),
-      /* @__PURE__ */ jsx26(SlackStatusCard, { bot }),
-      /* @__PURE__ */ jsxs24("section", { className: "gbo-panel-section", children: [
-        /* @__PURE__ */ jsx26("div", { className: "section-label gbo-panel-label", children: /* @__PURE__ */ jsx26("span", { children: "Computer" }) }),
-        /* @__PURE__ */ jsx26(ComputerCard, { bot, status }),
-        cv.present ? /* @__PURE__ */ jsx26("div", { className: "panel-card gbo-panel-box", children: /* @__PURE__ */ jsxs24("button", { type: "button", className: "panel-row panel-row--link gbo-panel-link", title: `Computer viewer · ${cv.visible ? "Showing" : "Hidden"}`, onClick: openComputerViewer, children: [
-          /* @__PURE__ */ jsx26("span", { className: "panel-row__glyph", children: /* @__PURE__ */ jsx26(IconScreen, {}) }),
-          /* @__PURE__ */ jsxs24("span", { className: "panel-row__title", children: [
+      /* @__PURE__ */ jsx27(SuggestedSlack, { bot }),
+      /* @__PURE__ */ jsx27(SlackStatusCard, { bot }),
+      /* @__PURE__ */ jsxs25("section", { className: "gbo-panel-section", children: [
+        /* @__PURE__ */ jsx27("div", { className: "section-label gbo-panel-label", children: /* @__PURE__ */ jsx27("span", { children: "Computer" }) }),
+        /* @__PURE__ */ jsx27(ComputerCard, { bot, status }),
+        cv.present ? /* @__PURE__ */ jsx27("div", { className: "panel-card gbo-panel-box", children: /* @__PURE__ */ jsxs25("button", { type: "button", className: "panel-row panel-row--link gbo-panel-link", title: `Computer viewer · ${cv.visible ? "Showing" : "Hidden"}`, onClick: openComputerViewer, children: [
+          /* @__PURE__ */ jsx27("span", { className: "panel-row__glyph", children: /* @__PURE__ */ jsx27(IconScreen, {}) }),
+          /* @__PURE__ */ jsxs25("span", { className: "panel-row__title", children: [
             "Computer viewer · ",
             cv.visible ? "Showing" : "Hidden"
           ] }),
-          /* @__PURE__ */ jsx26("span", { className: `gbo-status-dot${cv.visible ? " is-on" : ""}` })
+          /* @__PURE__ */ jsx27("span", { className: `gbo-status-dot${cv.visible ? " is-on" : ""}` })
         ] }) }) : null
       ] }),
-      /* @__PURE__ */ jsx26(ModelCard, { bot }),
-      /* @__PURE__ */ jsx26(UsageCard, { bot }),
-      /* @__PURE__ */ jsx26(ApprovalCard, { bot }),
-      /* @__PURE__ */ jsxs24("section", { className: "gbo-panel-section", children: [
-        /* @__PURE__ */ jsx26("div", { className: "section-label gbo-panel-label", children: /* @__PURE__ */ jsx26("span", { children: "Profile" }) }),
-        /* @__PURE__ */ jsxs24("div", { className: "panel-card gbo-panel-box", children: [
-          /* @__PURE__ */ jsxs24("button", { type: "button", className: "panel-row panel-row--link gbo-panel-link", title: "Edit profile and avatar", onClick: () => openDialog({ kind: "edit", bot }), children: [
-            /* @__PURE__ */ jsx26("span", { className: "panel-row__glyph", children: /* @__PURE__ */ jsx26(IconEdit, {}) }),
-            /* @__PURE__ */ jsx26("span", { className: "panel-row__title", children: "Edit profile and avatar" })
+      /* @__PURE__ */ jsx27(ModelCard, { bot }),
+      /* @__PURE__ */ jsx27(UsageCard, { bot }),
+      /* @__PURE__ */ jsx27(ApprovalCard, { bot }),
+      /* @__PURE__ */ jsxs25("section", { className: "gbo-panel-section", children: [
+        /* @__PURE__ */ jsx27("div", { className: "section-label gbo-panel-label", children: /* @__PURE__ */ jsx27("span", { children: "Profile" }) }),
+        /* @__PURE__ */ jsxs25("div", { className: "panel-card gbo-panel-box", children: [
+          /* @__PURE__ */ jsxs25("button", { type: "button", className: "panel-row panel-row--link gbo-panel-link", title: "Edit profile and avatar", onClick: () => openDialog({ kind: "edit", bot }), children: [
+            /* @__PURE__ */ jsx27("span", { className: "panel-row__glyph", children: /* @__PURE__ */ jsx27(IconEdit, {}) }),
+            /* @__PURE__ */ jsx27("span", { className: "panel-row__title", children: "Edit profile and avatar" })
           ] }),
-          /* @__PURE__ */ jsxs24("button", { type: "button", className: "panel-row panel-row--link gbo-panel-link", title: "Skills, tools, MCP and model", onClick: () => openDialog({ kind: "config", bot }), children: [
-            /* @__PURE__ */ jsx26("span", { className: "panel-row__glyph", children: /* @__PURE__ */ jsx26(IconSettings, {}) }),
-            /* @__PURE__ */ jsx26("span", { className: "panel-row__title", children: "Skills, tools, MCP and model" })
+          /* @__PURE__ */ jsxs25("button", { type: "button", className: "panel-row panel-row--link gbo-panel-link", title: "Skills, tools, MCP and model", onClick: () => openDialog({ kind: "config", bot }), children: [
+            /* @__PURE__ */ jsx27("span", { className: "panel-row__glyph", children: /* @__PURE__ */ jsx27(IconSettings, {}) }),
+            /* @__PURE__ */ jsx27("span", { className: "panel-row__title", children: "Skills, tools, MCP and model" })
           ] }),
-          /* @__PURE__ */ jsxs24("button", { type: "button", className: "panel-row panel-row--link gbo-panel-link", title: "Groups", onClick: () => openDialog({ kind: "groups", bot }), children: [
-            /* @__PURE__ */ jsx26("span", { className: "panel-row__glyph", children: /* @__PURE__ */ jsx26(IconUsers, {}) }),
-            /* @__PURE__ */ jsx26("span", { className: "panel-row__title", children: "Groups" })
+          /* @__PURE__ */ jsxs25("button", { type: "button", className: "panel-row panel-row--link gbo-panel-link", title: "Groups", onClick: () => openDialog({ kind: "groups", bot }), children: [
+            /* @__PURE__ */ jsx27("span", { className: "panel-row__glyph", children: /* @__PURE__ */ jsx27(IconUsers, {}) }),
+            /* @__PURE__ */ jsx27("span", { className: "panel-row__title", children: "Groups" })
           ] }),
-          botRooms.map((room) => /* @__PURE__ */ jsxs24("button", { type: "button", className: "panel-row panel-row--link gbo-panel-link", title: `Open the group chat ${room.name}`, onClick: () => openRoom(rooms.route, room), children: [
-            /* @__PURE__ */ jsx26("span", { className: "panel-row__glyph", children: /* @__PURE__ */ jsx26(IconUsers, {}) }),
-            /* @__PURE__ */ jsx26("span", { className: "panel-row__title", children: room.name })
+          botRooms.map((room) => /* @__PURE__ */ jsxs25("button", { type: "button", className: "panel-row panel-row--link gbo-panel-link", title: `Open the group chat ${room.name}`, onClick: () => openRoom(rooms.route, room), children: [
+            /* @__PURE__ */ jsx27("span", { className: "panel-row__glyph", children: /* @__PURE__ */ jsx27(IconUsers, {}) }),
+            /* @__PURE__ */ jsx27("span", { className: "panel-row__title", children: room.name })
           ] }, room.room_id)),
-          rooms.loaded && rooms.route ? /* @__PURE__ */ jsxs24(
+          rooms.loaded && rooms.route ? /* @__PURE__ */ jsxs25(
             "button",
             {
               type: "button",
@@ -63314,21 +63769,21 @@ function ProfilePanel({ bot, onClose }) {
                 backToOverride();
               },
               children: [
-                /* @__PURE__ */ jsx26("span", { className: "panel-row__glyph", children: /* @__PURE__ */ jsx26(IconPlus, {}) }),
-                /* @__PURE__ */ jsx26("span", { className: "panel-row__title", children: "New group chat…" })
+                /* @__PURE__ */ jsx27("span", { className: "panel-row__glyph", children: /* @__PURE__ */ jsx27(IconPlus, {}) }),
+                /* @__PURE__ */ jsx27("span", { className: "panel-row__title", children: "New group chat…" })
               ]
             }
           ) : null
         ] })
       ] })
     ] }),
-    /* @__PURE__ */ jsx26(RosterDialogs, {})
+    /* @__PURE__ */ jsx27(RosterDialogs, {})
   ] });
 }
 
 // src/ui/Prompts.tsx
-import * as React25 from "react";
-import { Fragment as Fragment15, jsx as jsx27, jsxs as jsxs25 } from "react/jsx-runtime";
+import * as React26 from "react";
+import { Fragment as Fragment15, jsx as jsx28, jsxs as jsxs26 } from "react/jsx-runtime";
 var TITLES = {
   sudo: "needs your administrator password",
   secret: "needs a secret value",
@@ -63339,9 +63794,9 @@ var TITLES = {
 };
 function Footer({ waiting, bot }) {
   if (!waiting.error) return null;
-  return /* @__PURE__ */ jsxs25("div", { className: "gbo-card-error", role: "alert", children: [
+  return /* @__PURE__ */ jsxs26("div", { className: "gbo-card-error", role: "alert", children: [
     waiting.error,
-    waiting.unsupported ? /* @__PURE__ */ jsx27("button", { type: "button", className: "gbo-link-btn", onClick: () => void openInBotMode(bot, "Answer the question in the Hermes Bot Chat."), children: "Answer in Hermes Bot Mode" }) : null
+    waiting.unsupported ? /* @__PURE__ */ jsx28("button", { type: "button", className: "gbo-link-btn", onClick: () => void openInBotMode(bot, "Answer the question in the Hermes Bot Chat."), children: "Answer in Hermes Bot Mode" }) : null
   ] });
 }
 var SETTLED_NOTE = {
@@ -63377,7 +63832,7 @@ function ChoiceCard({
     if (qid && qid in overrides) return onPick?.(qid, overrides[qid], nextPage);
     onPage?.(nextPage);
   };
-  const baseId = React25.useId();
+  const baseId = React26.useId();
   const shown = paged ? [current, ...questions.map((_, i) => i).filter((i) => i !== current)] : questions.map((_, i) => i);
   const block = (qi) => {
     const q = questions[qi];
@@ -63387,18 +63842,18 @@ function ChoiceCard({
     const labels = (q.choices || []).map((choice) => bareChoice(choice));
     const typed = chosen.filter((v) => !labels.includes(v));
     const titleId = `${baseId}-q${qi}`;
-    return /* @__PURE__ */ jsxs25(
+    return /* @__PURE__ */ jsxs26(
       "div",
       {
         className: `gbo-ask-q${ghost ? " is-ghost" : ""}`,
         "aria-hidden": ghost || void 0,
         inert: ghost || void 0,
         children: [
-          /* @__PURE__ */ jsx27("div", { className: "gbo-ask-title", id: ghost ? void 0 : titleId, children: q.question }),
-          q.choices ? /* @__PURE__ */ jsx27("div", { className: "gbo-ask-rows", role: q.multiSelect ? "group" : "radiogroup", "aria-labelledby": ghost ? void 0 : titleId, children: q.choices.map((choice, i) => {
+          /* @__PURE__ */ jsx28("div", { className: "gbo-ask-title", id: ghost ? void 0 : titleId, children: q.question }),
+          q.choices ? /* @__PURE__ */ jsx28("div", { className: "gbo-ask-rows", role: q.multiSelect ? "group" : "radiogroup", "aria-labelledby": ghost ? void 0 : titleId, children: q.choices.map((choice, i) => {
             const label = labels[i];
             const on = chosen.includes(label);
-            return /* @__PURE__ */ jsxs25(
+            return /* @__PURE__ */ jsxs26(
               "button",
               {
                 type: "button",
@@ -63413,27 +63868,27 @@ function ChoiceCard({
                   onPick?.(q.qid, on ? chosen.filter((v) => v !== label) : [...chosen, label]);
                 },
                 children: [
-                  /* @__PURE__ */ jsx27("span", { className: "gbo-ask-key", "aria-hidden": "true", children: choiceLetter(i) }),
-                  /* @__PURE__ */ jsx27("span", { className: "gbo-ask-label", children: label }),
-                  choice !== label ? /* @__PURE__ */ jsx27("span", { className: "gbo-ask-tag", children: "Recommended" }) : null,
-                  on && !paged ? /* @__PURE__ */ jsx27("span", { className: "gbo-ask-check", "aria-hidden": "true", children: /* @__PURE__ */ jsx27(IconCheck, {}) }) : null
+                  /* @__PURE__ */ jsx28("span", { className: "gbo-ask-key", "aria-hidden": "true", children: choiceLetter(i) }),
+                  /* @__PURE__ */ jsx28("span", { className: "gbo-ask-label", children: label }),
+                  choice !== label ? /* @__PURE__ */ jsx28("span", { className: "gbo-ask-tag", children: "Recommended" }) : null,
+                  on && !paged ? /* @__PURE__ */ jsx28("span", { className: "gbo-ask-check", "aria-hidden": "true", children: /* @__PURE__ */ jsx28(IconCheck, {}) }) : null
                 ]
               },
               choice
             );
           }) }) : null,
-          typed.map((text3, j) => /* @__PURE__ */ jsxs25("div", { className: "gbo-ask-row is-on is-typed", role: "note", "aria-label": `Your answer: ${text3}`, children: [
-            /* @__PURE__ */ jsx27("span", { className: "gbo-ask-key", "aria-hidden": "true", children: choiceLetter(labels.length + j) }),
-            /* @__PURE__ */ jsx27("span", { className: "gbo-ask-label", children: text3 }),
-            !paged ? /* @__PURE__ */ jsx27("span", { className: "gbo-ask-check", "aria-hidden": "true", children: /* @__PURE__ */ jsx27(IconCheck, {}) }) : null
+          typed.map((text3, j) => /* @__PURE__ */ jsxs26("div", { className: "gbo-ask-row is-on is-typed", role: "note", "aria-label": `Your answer: ${text3}`, children: [
+            /* @__PURE__ */ jsx28("span", { className: "gbo-ask-key", "aria-hidden": "true", children: choiceLetter(labels.length + j) }),
+            /* @__PURE__ */ jsx28("span", { className: "gbo-ask-label", children: text3 }),
+            !paged ? /* @__PURE__ */ jsx28("span", { className: "gbo-ask-check", "aria-hidden": "true", children: /* @__PURE__ */ jsx28(IconCheck, {}) }) : null
           ] }, text3)),
-          live && !q.choices && !typed.length ? /* @__PURE__ */ jsx27("div", { className: "gbo-ask-hint", children: "Type your answer below." }) : null
+          live && !q.choices && !typed.length ? /* @__PURE__ */ jsx28("div", { className: "gbo-ask-hint", children: "Type your answer below." }) : null
         ]
       },
       q.qid
     );
   };
-  return /* @__PURE__ */ jsxs25(
+  return /* @__PURE__ */ jsxs26(
     "div",
     {
       className: `gbo-ask${live ? "" : " is-settled"}${busy ? " is-busy" : ""}${paged ? " is-paged" : ""}`,
@@ -63441,11 +63896,11 @@ function ChoiceCard({
       "aria-label": name ? `Question from ${name}` : "Question",
       "aria-busy": busy || void 0,
       children: [
-        paged ? /* @__PURE__ */ jsx27("div", { className: "gbo-ask-pages", children: shown.map(block) }) : shown.map(block),
-        paged ? /* @__PURE__ */ jsxs25("div", { className: "gbo-ask-actions is-paged", children: [
-          /* @__PURE__ */ jsx27("div", { className: "gbo-ask-dots", role: "img", "aria-label": `Question ${step + 1} of ${open.length}`, children: open.map((i) => /* @__PURE__ */ jsx27("span", { className: `gbo-ask-dot${i === current ? " is-current" : ""}` }, i)) }),
-          prevPage !== void 0 ? /* @__PURE__ */ jsx27("button", { type: "button", className: "gbo-pill-btn", disabled: busy, title: busy ? "Sending your answers…" : void 0, onClick: () => onPage?.(prevPage), children: "Back" }) : null,
-          /* @__PURE__ */ jsx27(
+        paged ? /* @__PURE__ */ jsx28("div", { className: "gbo-ask-pages", children: shown.map(block) }) : shown.map(block),
+        paged ? /* @__PURE__ */ jsxs26("div", { className: "gbo-ask-actions is-paged", children: [
+          /* @__PURE__ */ jsx28("div", { className: "gbo-ask-dots", role: "img", "aria-label": `Question ${step + 1} of ${open.length}`, children: open.map((i) => /* @__PURE__ */ jsx28("span", { className: `gbo-ask-dot${i === current ? " is-current" : ""}` }, i)) }),
+          prevPage !== void 0 ? /* @__PURE__ */ jsx28("button", { type: "button", className: "gbo-pill-btn", disabled: busy, title: busy ? "Sending your answers…" : void 0, onClick: () => onPage?.(prevPage), children: "Back" }) : null,
+          /* @__PURE__ */ jsx28(
             "button",
             {
               type: "button",
@@ -63456,7 +63911,7 @@ function ChoiceCard({
               children: "Skip"
             }
           ),
-          /* @__PURE__ */ jsx27(
+          /* @__PURE__ */ jsx28(
             "button",
             {
               type: "button",
@@ -63467,8 +63922,8 @@ function ChoiceCard({
               children: busy ? "Sending…" : nextPage === void 0 ? "Done" : "Next"
             }
           )
-        ] }) : live ? /* @__PURE__ */ jsxs25("div", { className: "gbo-ask-actions", children: [
-          !single ? /* @__PURE__ */ jsx27(
+        ] }) : live ? /* @__PURE__ */ jsxs26("div", { className: "gbo-ask-actions", children: [
+          !single ? /* @__PURE__ */ jsx28(
             "button",
             {
               type: "button",
@@ -63479,7 +63934,7 @@ function ChoiceCard({
               children: busy ? "Sending…" : "Answer"
             }
           ) : null,
-          /* @__PURE__ */ jsx27(
+          /* @__PURE__ */ jsx28(
             "button",
             {
               type: "button",
@@ -63489,18 +63944,18 @@ function ChoiceCard({
               children: busy && single ? "Sending…" : "Skip"
             }
           )
-        ] }) : SETTLED_NOTE[settled.status] ? /* @__PURE__ */ jsx27("div", { className: "gbo-ask-note", children: SETTLED_NOTE[settled.status] }) : null,
+        ] }) : SETTLED_NOTE[settled.status] ? /* @__PURE__ */ jsx28("div", { className: "gbo-ask-note", children: SETTLED_NOTE[settled.status] }) : null,
         footer
       ]
     }
   );
 }
 function SettledChoiceCard({ item }) {
-  return /* @__PURE__ */ jsx27(ChoiceCard, { questions: item.questions || [], picks: item.answers || {}, settled: { status: item.status } });
+  return /* @__PURE__ */ jsx28(ChoiceCard, { questions: item.questions || [], picks: item.answers || {}, settled: { status: item.status } });
 }
 function ValueCard({ waiting, onAnswer }) {
-  const first = React25.useRef(null);
-  const second = React25.useRef(null);
+  const first = React26.useRef(null);
+  const second = React26.useRef(null);
   const busy = Boolean(waiting.answering);
   const login = waiting.kind === "vault-login";
   const secret = waiting.kind !== "vault-code";
@@ -63513,7 +63968,7 @@ function ValueCard({ waiting, onAnswer }) {
     onAnswer(answer);
   };
   const label = waiting.kind === "sudo" ? "Password" : waiting.kind === "secret" ? waiting.envVar || "Value" : waiting.kind === "vault-unlock" ? "Master password" : waiting.kind === "vault-code" ? "Code" : "Username or email";
-  return /* @__PURE__ */ jsxs25(
+  return /* @__PURE__ */ jsxs26(
     "form",
     {
       className: "gbo-q",
@@ -63523,10 +63978,10 @@ function ValueCard({ waiting, onAnswer }) {
         send();
       },
       children: [
-        waiting.kind === "sudo" && waiting.text ? /* @__PURE__ */ jsx27("code", { children: waiting.text }) : null,
-        waiting.kind === "secret" && waiting.text ? /* @__PURE__ */ jsx27("div", { className: "gbo-card-desc", children: waiting.text }) : null,
-        waiting.kind === "vault-code" && waiting.hint ? /* @__PURE__ */ jsx27("div", { className: "gbo-card-desc", children: waiting.hint }) : null,
-        /* @__PURE__ */ jsx27(
+        waiting.kind === "sudo" && waiting.text ? /* @__PURE__ */ jsx28("code", { children: waiting.text }) : null,
+        waiting.kind === "secret" && waiting.text ? /* @__PURE__ */ jsx28("div", { className: "gbo-card-desc", children: waiting.text }) : null,
+        waiting.kind === "vault-code" && waiting.hint ? /* @__PURE__ */ jsx28("div", { className: "gbo-card-desc", children: waiting.hint }) : null,
+        /* @__PURE__ */ jsx28(
           "input",
           {
             ref: first,
@@ -63539,10 +63994,10 @@ function ValueCard({ waiting, onAnswer }) {
             disabled: busy
           }
         ),
-        login ? /* @__PURE__ */ jsx27("input", { ref: second, className: "gbo-input", type: "password", "aria-label": "Password", placeholder: "Password", autoComplete: "off", disabled: busy }) : null,
-        /* @__PURE__ */ jsxs25("div", { className: "gbo-card-actions", children: [
-          /* @__PURE__ */ jsx27("button", { type: "submit", className: "gbo-pill-btn is-primary", disabled: busy, children: busy ? "Sending…" : login ? "Save login" : "Send" }),
-          /* @__PURE__ */ jsx27("button", { type: "button", className: "gbo-pill-btn", disabled: busy, onClick: () => send(true), children: waiting.kind === "secret" || login ? "Skip" : "Cancel" })
+        login ? /* @__PURE__ */ jsx28("input", { ref: second, className: "gbo-input", type: "password", "aria-label": "Password", placeholder: "Password", autoComplete: "off", disabled: busy }) : null,
+        /* @__PURE__ */ jsxs26("div", { className: "gbo-card-actions", children: [
+          /* @__PURE__ */ jsx28("button", { type: "submit", className: "gbo-pill-btn is-primary", disabled: busy, children: busy ? "Sending…" : login ? "Save login" : "Send" }),
+          /* @__PURE__ */ jsx28("button", { type: "button", className: "gbo-pill-btn", disabled: busy, onClick: () => send(true), children: waiting.kind === "secret" || login ? "Skip" : "Cancel" })
         ] })
       ]
     }
@@ -63567,15 +64022,15 @@ function openExternal(url) {
 }
 function ConnectionCard({ waiting, onRespond }) {
   const busy = Boolean(waiting.answering);
-  const forms = React25.useRef({});
+  const forms = React26.useRef({});
   const targets = waiting.targets || [];
-  return /* @__PURE__ */ jsxs25(Fragment15, { children: [
-    targets.length === 0 ? /* @__PURE__ */ jsx27("div", { className: "gbo-card-desc", children: "Open the connections directory or keep going." }) : null,
+  return /* @__PURE__ */ jsxs26(Fragment15, { children: [
+    targets.length === 0 ? /* @__PURE__ */ jsx28("div", { className: "gbo-card-desc", children: "Open the connections directory or keep going." }) : null,
     targets.map((target) => {
       const name = String(target?.name || "");
       const env = Array.isArray(target?.required_env) ? target.required_env : [];
       const open = !target?.resolved && (target?.state === "pending" || target?.state === "initiated" || target?.state === "not_connected");
-      return /* @__PURE__ */ jsxs25(
+      return /* @__PURE__ */ jsxs26(
         "form",
         {
           className: "gbo-target",
@@ -63593,14 +64048,14 @@ function ConnectionCard({ waiting, onRespond }) {
             onRespond({ targets: [{ name, status: "approved", ...Object.keys(values).length ? { env: values } : {} }] });
           },
           children: [
-            /* @__PURE__ */ jsxs25("div", { className: "gbo-target-head", children: [
-              /* @__PURE__ */ jsx27("span", { className: "gbo-target-name", children: target?.display || name }),
-              /* @__PURE__ */ jsx27("span", { className: `gbo-target-state is-${target?.state || "pending"}`, children: TARGET_STATE[target?.state] || target?.state })
+            /* @__PURE__ */ jsxs26("div", { className: "gbo-target-head", children: [
+              /* @__PURE__ */ jsx28("span", { className: "gbo-target-name", children: target?.display || name }),
+              /* @__PURE__ */ jsx28("span", { className: `gbo-target-state is-${target?.state || "pending"}`, children: TARGET_STATE[target?.state] || target?.state })
             ] }),
-            target?.description || target?.detail ? /* @__PURE__ */ jsx27("div", { className: "gbo-card-desc", children: target.description || target.detail }) : null,
-            target?.instructions ? /* @__PURE__ */ jsx27("div", { className: "gbo-card-desc", children: target.instructions }) : null,
-            target?.launch?.target ? /* @__PURE__ */ jsx27("code", { children: target.launch.target }) : null,
-            open ? env.map((field) => /* @__PURE__ */ jsx27(
+            target?.description || target?.detail ? /* @__PURE__ */ jsx28("div", { className: "gbo-card-desc", children: target.description || target.detail }) : null,
+            target?.instructions ? /* @__PURE__ */ jsx28("div", { className: "gbo-card-desc", children: target.instructions }) : null,
+            target?.launch?.target ? /* @__PURE__ */ jsx28("code", { children: target.launch.target }) : null,
+            open ? env.map((field) => /* @__PURE__ */ jsx28(
               "input",
               {
                 name: field.name,
@@ -63615,26 +64070,26 @@ function ConnectionCard({ waiting, onRespond }) {
               },
               field.name
             )) : null,
-            open ? /* @__PURE__ */ jsxs25("div", { className: "gbo-card-actions", children: [
-              target?.connect_url && !isOpenableConnectUrl(String(target.connect_url)) ? /* @__PURE__ */ jsxs25("div", { className: "gbo-card-desc gbo-connect-url-blocked", children: [
+            open ? /* @__PURE__ */ jsxs26("div", { className: "gbo-card-actions", children: [
+              target?.connect_url && !isOpenableConnectUrl(String(target.connect_url)) ? /* @__PURE__ */ jsxs26("div", { className: "gbo-card-desc gbo-connect-url-blocked", children: [
                 "This sign-in link was not opened because it is not an https address: ",
-                /* @__PURE__ */ jsx27("code", { children: String(target.connect_url) })
-              ] }) : target?.connect_url ? /* @__PURE__ */ jsx27("button", { type: "button", className: "gbo-pill-btn is-primary", onClick: () => openExternal(String(target.connect_url)), children: "Sign in" }) : /* @__PURE__ */ jsx27("button", { type: "submit", className: "gbo-pill-btn is-primary", disabled: busy, children: "Approve" }),
-              /* @__PURE__ */ jsx27("button", { type: "button", className: "gbo-pill-btn", disabled: busy, onClick: () => onRespond({ targets: [{ name, status: "skipped" }] }), children: "Not now" })
+                /* @__PURE__ */ jsx28("code", { children: String(target.connect_url) })
+              ] }) : target?.connect_url ? /* @__PURE__ */ jsx28("button", { type: "button", className: "gbo-pill-btn is-primary", onClick: () => openExternal(String(target.connect_url)), children: "Sign in" }) : /* @__PURE__ */ jsx28("button", { type: "submit", className: "gbo-pill-btn is-primary", disabled: busy, children: "Approve" }),
+              /* @__PURE__ */ jsx28("button", { type: "button", className: "gbo-pill-btn", disabled: busy, onClick: () => onRespond({ targets: [{ name, status: "skipped" }] }), children: "Not now" })
             ] }) : null
           ]
         },
         name
       );
     }),
-    /* @__PURE__ */ jsx27("div", { className: "gbo-card-actions", children: /* @__PURE__ */ jsx27("button", { type: "button", className: "gbo-pill-btn", disabled: busy, onClick: () => onRespond({ settled_by: "continue" }), children: "Continue" }) })
+    /* @__PURE__ */ jsx28("div", { className: "gbo-card-actions", children: /* @__PURE__ */ jsx28("button", { type: "button", className: "gbo-pill-btn", disabled: busy, onClick: () => onRespond({ settled_by: "continue" }), children: "Continue" }) })
   ] });
 }
 function WaitingCard({ waiting, bot, name, controller: controller2 }) {
   const answer = (value) => void controller2?.answerPrompt(value);
   const respond = (result) => void controller2?.respondConnection(result);
   if (waiting.kind === "clarify") {
-    return /* @__PURE__ */ jsx27(
+    return /* @__PURE__ */ jsx28(
       ChoiceCard,
       {
         questions: waiting.questions || [],
@@ -63646,85 +64101,85 @@ function WaitingCard({ waiting, bot, name, controller: controller2 }) {
         onPick: (qid, value, page) => void controller2?.pickClarify(qid, value, page),
         onPage: (page) => void controller2?.pageClarify(page),
         onAnswer: answer,
-        footer: /* @__PURE__ */ jsx27(Footer, { waiting, bot })
+        footer: /* @__PURE__ */ jsx28(Footer, { waiting, bot })
       },
       waiting.id
     );
   }
-  return /* @__PURE__ */ jsxs25("div", { className: "gbo-card is-question", role: "group", "aria-label": "Waiting for your answer", children: [
-    /* @__PURE__ */ jsx27("div", { className: "gbo-card-title", children: "Waiting for your answer" }),
-    /* @__PURE__ */ jsxs25("div", { className: "gbo-card-desc", children: [
+  return /* @__PURE__ */ jsxs26("div", { className: "gbo-card is-question", role: "group", "aria-label": "Waiting for your answer", children: [
+    /* @__PURE__ */ jsx28("div", { className: "gbo-card-title", children: "Waiting for your answer" }),
+    /* @__PURE__ */ jsxs26("div", { className: "gbo-card-desc", children: [
       name,
       " ",
       TITLES[waiting.kind] || "is waiting for you",
       waiting.kind !== "sudo" && waiting.kind !== "secret" && waiting.text ? `: ${waiting.text}` : "."
     ] }),
-    waiting.kind === "connection" ? /* @__PURE__ */ jsx27(ConnectionCard, { waiting, onRespond: respond }) : /* @__PURE__ */ jsx27(ValueCard, { waiting, onAnswer: answer }, waiting.id),
-    /* @__PURE__ */ jsx27(Footer, { waiting, bot })
+    waiting.kind === "connection" ? /* @__PURE__ */ jsx28(ConnectionCard, { waiting, onRespond: respond }) : /* @__PURE__ */ jsx28(ValueCard, { waiting, onAnswer: answer }, waiting.id),
+    /* @__PURE__ */ jsx28(Footer, { waiting, bot })
   ] });
 }
 
 // src/ui/Tools.tsx
-import * as React26 from "react";
-import { jsx as jsx28, jsxs as jsxs26 } from "react/jsx-runtime";
+import * as React27 from "react";
+import { jsx as jsx29, jsxs as jsxs27 } from "react/jsx-runtime";
 var PREVIEW_CHARS = 4e3;
 function LongText({ text: text3, label }) {
-  const [all, setAll] = React26.useState(false);
+  const [all2, setAll] = React27.useState(false);
   const long = text3.length > PREVIEW_CHARS;
-  return /* @__PURE__ */ jsxs26("div", { className: "gbo-tool-block", children: [
-    /* @__PURE__ */ jsx28("div", { className: "gbo-tool-block-label", children: label }),
-    /* @__PURE__ */ jsx28("pre", { children: all || !long ? text3 : `${text3.slice(0, PREVIEW_CHARS)}…` }),
-    long ? /* @__PURE__ */ jsx28("button", { type: "button", className: "gbo-link-btn", onClick: () => setAll((v) => !v), children: all ? "Show less" : "Show all" }) : null
+  return /* @__PURE__ */ jsxs27("div", { className: "gbo-tool-block", children: [
+    /* @__PURE__ */ jsx29("div", { className: "gbo-tool-block-label", children: label }),
+    /* @__PURE__ */ jsx29("pre", { children: all2 || !long ? text3 : `${text3.slice(0, PREVIEW_CHARS)}…` }),
+    long ? /* @__PURE__ */ jsx29("button", { type: "button", className: "gbo-link-btn", onClick: () => setAll((v) => !v), children: all2 ? "Show less" : "Show all" }) : null
   ] });
 }
 function Diff({ diff }) {
-  return /* @__PURE__ */ jsxs26("div", { className: "gbo-tool-block", children: [
-    /* @__PURE__ */ jsx28("div", { className: "gbo-tool-block-label", children: "Changes" }),
-    /* @__PURE__ */ jsx28("pre", { className: "gbo-diff", children: diffLines(diff).map((line, i) => /* @__PURE__ */ jsxs26("span", { className: `is-${line.kind}`, children: [
+  return /* @__PURE__ */ jsxs27("div", { className: "gbo-tool-block", children: [
+    /* @__PURE__ */ jsx29("div", { className: "gbo-tool-block-label", children: "Changes" }),
+    /* @__PURE__ */ jsx29("pre", { className: "gbo-diff", children: diffLines(diff).map((line, i) => /* @__PURE__ */ jsxs27("span", { className: `is-${line.kind}`, children: [
       line.text,
       "\n"
     ] }, i)) })
   ] });
 }
 function ToolRow({ tool, bot }) {
-  const mark = /* @__PURE__ */ jsx28("span", { className: "gbo-tool-mark", children: tool.status === "error" ? "!" : "✓" });
-  const dur = Number(tool.duration) >= 1 ? /* @__PURE__ */ jsxs26("span", { className: "gbo-tool-dur", children: [
+  const mark = /* @__PURE__ */ jsx29("span", { className: "gbo-tool-mark", children: tool.status === "error" ? "!" : "✓" });
+  const dur = Number(tool.duration) >= 1 ? /* @__PURE__ */ jsxs27("span", { className: "gbo-tool-dur", children: [
     Math.round(tool.duration),
     "s"
   ] }) : null;
   if (!hasDetail(tool)) {
-    return /* @__PURE__ */ jsxs26("li", { className: `is-${tool.status}`, children: [
+    return /* @__PURE__ */ jsxs27("li", { className: `is-${tool.status}`, children: [
       mark,
-      /* @__PURE__ */ jsx28("span", { className: "gbo-tool-label", title: tool.summary || tool.label, children: tool.label }),
+      /* @__PURE__ */ jsx29("span", { className: "gbo-tool-label", title: tool.summary || tool.label, children: tool.label }),
       dur
     ] });
   }
-  return /* @__PURE__ */ jsx28("li", { className: `is-${tool.status} has-detail`, children: /* @__PURE__ */ jsxs26("details", { className: "gbo-tool-detail", children: [
-    /* @__PURE__ */ jsxs26("summary", { children: [
+  return /* @__PURE__ */ jsx29("li", { className: `is-${tool.status} has-detail`, children: /* @__PURE__ */ jsxs27("details", { className: "gbo-tool-detail", children: [
+    /* @__PURE__ */ jsxs27("summary", { children: [
       mark,
-      /* @__PURE__ */ jsx28("span", { className: "gbo-tool-label", title: tool.summary || tool.label, children: tool.label }),
+      /* @__PURE__ */ jsx29("span", { className: "gbo-tool-label", title: tool.summary || tool.label, children: tool.label }),
       dur
     ] }),
-    tool.summary ? /* @__PURE__ */ jsx28("div", { className: "gbo-card-desc", children: tool.summary }) : null,
-    tool.diff ? /* @__PURE__ */ jsx28(Diff, { diff: tool.diff }) : null,
-    tool.image ? /* @__PURE__ */ jsx28("div", { className: "gbo-media", children: /* @__PURE__ */ jsx28(OwnerMedia, { bot, item: { path: tool.image, kind: mediaKind(tool.image), name: mediaName(tool.image) } }) }) : null,
-    tool.args ? /* @__PURE__ */ jsx28(LongText, { label: "Arguments", text: tool.args }) : null,
-    tool.result ? /* @__PURE__ */ jsx28(LongText, { label: "Result", text: tool.result }) : null
+    tool.summary ? /* @__PURE__ */ jsx29("div", { className: "gbo-card-desc", children: tool.summary }) : null,
+    tool.diff ? /* @__PURE__ */ jsx29(Diff, { diff: tool.diff }) : null,
+    tool.image ? /* @__PURE__ */ jsx29("div", { className: "gbo-media", children: /* @__PURE__ */ jsx29(OwnerMedia, { bot, item: { path: tool.image, kind: mediaKind(tool.image), name: mediaName(tool.image) } }) }) : null,
+    tool.args ? /* @__PURE__ */ jsx29(LongText, { label: "Arguments", text: tool.args }) : null,
+    tool.result ? /* @__PURE__ */ jsx29(LongText, { label: "Result", text: tool.result }) : null
   ] }) });
 }
 function ToolGroup({ item, bot }) {
   const running = item.tools.filter((tool) => tool.status === "running");
   const done = item.tools.length - running.length;
   const secs = item.tools.reduce((sum, tool) => sum + (Number(tool.duration) || 0), 0);
-  return /* @__PURE__ */ jsxs26("div", { className: "gbo-tools-wrap", children: [
-    done > 0 ? /* @__PURE__ */ jsxs26("details", { className: "gbo-tools", children: [
-      /* @__PURE__ */ jsxs26("summary", { children: [
-        /* @__PURE__ */ jsx28(IconChevron, {}),
+  return /* @__PURE__ */ jsxs27("div", { className: "gbo-tools-wrap", children: [
+    done > 0 ? /* @__PURE__ */ jsxs27("details", { className: "gbo-tools", children: [
+      /* @__PURE__ */ jsxs27("summary", { children: [
+        /* @__PURE__ */ jsx29(IconChevron, {}),
         foldLabel({ done, workedMs: item.workedMs, toolSecs: secs })
       ] }),
-      /* @__PURE__ */ jsx28("ul", { children: item.tools.filter((tool) => tool.status !== "running").map((tool) => /* @__PURE__ */ jsx28(ToolRow, { tool, bot }, tool.id)) })
+      /* @__PURE__ */ jsx29("ul", { children: item.tools.filter((tool) => tool.status !== "running").map((tool) => /* @__PURE__ */ jsx29(ToolRow, { tool, bot }, tool.id)) })
     ] }) : null,
-    running.map((tool) => /* @__PURE__ */ jsx28("div", { className: "gbo-activity", children: /* @__PURE__ */ jsxs26("span", { className: "gbo-shimmer", children: [
+    running.map((tool) => /* @__PURE__ */ jsx29("div", { className: "gbo-activity", children: /* @__PURE__ */ jsxs27("span", { className: "gbo-shimmer", children: [
       tool.label,
       "…"
     ] }) }, tool.id))
@@ -63732,14 +64187,14 @@ function ToolGroup({ item, bot }) {
 }
 
 // src/ui/Chat.tsx
-import { Fragment as Fragment16, jsx as jsx29, jsxs as jsxs27 } from "react/jsx-runtime";
+import { Fragment as Fragment16, jsx as jsx30, jsxs as jsxs28 } from "react/jsx-runtime";
 function Thinking({ text: text3 }) {
-  return /* @__PURE__ */ jsxs27("details", { className: "gbo-think", children: [
-    /* @__PURE__ */ jsxs27("summary", { children: [
-      /* @__PURE__ */ jsx29(IconChevron, {}),
+  return /* @__PURE__ */ jsxs28("details", { className: "gbo-think", children: [
+    /* @__PURE__ */ jsxs28("summary", { children: [
+      /* @__PURE__ */ jsx30(IconChevron, {}),
       "Thought"
     ] }),
-    /* @__PURE__ */ jsx29("div", { className: "gbo-think-body", children: text3 })
+    /* @__PURE__ */ jsx30("div", { className: "gbo-think-body", children: text3 })
   ] });
 }
 function ApprovalCard2({ item, onAnswer }) {
@@ -63749,26 +64204,26 @@ function ApprovalCard2({ item, onAnswer }) {
   const ok = item.status === "answered" && item.answer !== "deny";
   const sandbox = item.approvalKind === "access" || item.approvalKind === "network";
   const namesNothing = approvalNamesNothing(item);
-  return /* @__PURE__ */ jsxs27("div", { className: `card${pending ? "" : " is-resolved"}`, role: "group", "aria-label": "Approval needed", "data-approval-kind": item.approvalKind || "command", children: [
-    /* @__PURE__ */ jsx29("div", { className: "card__head", children: /* @__PURE__ */ jsxs27("div", { className: "card__titles", children: [
-      /* @__PURE__ */ jsx29("div", { className: "card__title", children: approvalTitle(item) }),
-      item.description && !sandbox ? /* @__PURE__ */ jsx29("div", { className: "card__sub", children: item.description }) : null
+  return /* @__PURE__ */ jsxs28("div", { className: `card${pending ? "" : " is-resolved"}`, role: "group", "aria-label": "Approval needed", "data-approval-kind": item.approvalKind || "command", children: [
+    /* @__PURE__ */ jsx30("div", { className: "card__head", children: /* @__PURE__ */ jsxs28("div", { className: "card__titles", children: [
+      /* @__PURE__ */ jsx30("div", { className: "card__title", children: approvalTitle(item) }),
+      item.description && !sandbox ? /* @__PURE__ */ jsx30("div", { className: "card__sub", children: item.description }) : null
     ] }) }),
-    item.approvalKind === "access" && item.target ? /* @__PURE__ */ jsxs27("div", { className: "card__body gbo-approval-target", children: [
-      /* @__PURE__ */ jsx29("code", { children: item.target.path }),
-      item.target.access ? /* @__PURE__ */ jsx29("div", { className: "card__sub", children: accessLevelLabel(item.target.access) }) : null
-    ] }) : item.approvalKind === "network" && item.target ? /* @__PURE__ */ jsxs27("div", { className: "card__body gbo-approval-target", children: [
-      /* @__PURE__ */ jsx29("code", { children: item.target.label || item.target.host }),
-      item.target.label ? /* @__PURE__ */ jsx29("div", { className: "card__sub", children: item.target.host }) : null
-    ] }) : namesNothing ? /* @__PURE__ */ jsx29("div", { className: "card__body gbo-approval-target", children: /* @__PURE__ */ jsxs27("div", { className: "card__sub", children: [
+    item.approvalKind === "access" && item.target ? /* @__PURE__ */ jsxs28("div", { className: "card__body gbo-approval-target", children: [
+      /* @__PURE__ */ jsx30("code", { children: item.target.path }),
+      item.target.access ? /* @__PURE__ */ jsx30("div", { className: "card__sub", children: accessLevelLabel(item.target.access) }) : null
+    ] }) : item.approvalKind === "network" && item.target ? /* @__PURE__ */ jsxs28("div", { className: "card__body gbo-approval-target", children: [
+      /* @__PURE__ */ jsx30("code", { children: item.target.label || item.target.host }),
+      item.target.label ? /* @__PURE__ */ jsx30("div", { className: "card__sub", children: item.target.host }) : null
+    ] }) : namesNothing ? /* @__PURE__ */ jsx30("div", { className: "card__body gbo-approval-target", children: /* @__PURE__ */ jsxs28("div", { className: "card__sub", children: [
       "The request names no ",
       item.approvalKind === "access" ? "folder" : "site",
       ", so it can only be denied."
-    ] }) }) : sandbox && item.description ? /* @__PURE__ */ jsx29("div", { className: "card__sub", children: item.description }) : null,
-    sandbox && item.risk ? /* @__PURE__ */ jsx29("div", { className: "card__sub gbo-approval-risk", children: item.risk }) : null,
-    item.command && !sandbox ? /* @__PURE__ */ jsx29("div", { className: "card__body", children: /* @__PURE__ */ jsx29("code", { children: item.command }) }) : null,
-    sandbox && pending && item.choices.includes("once") ? /* @__PURE__ */ jsx29("div", { className: "card__sub gbo-approval-hint", children: "Allow lasts until the sandbox is switched off." }) : null,
-    pending ? /* @__PURE__ */ jsx29("div", { className: "card__actions", children: item.choices.map((choice) => /* @__PURE__ */ jsx29(
+    ] }) }) : sandbox && item.description ? /* @__PURE__ */ jsx30("div", { className: "card__sub", children: item.description }) : null,
+    sandbox && item.risk ? /* @__PURE__ */ jsx30("div", { className: "card__sub gbo-approval-risk", children: item.risk }) : null,
+    item.command && !sandbox ? /* @__PURE__ */ jsx30("div", { className: "card__body", children: /* @__PURE__ */ jsx30("code", { children: item.command }) }) : null,
+    sandbox && pending && item.choices.includes("once") ? /* @__PURE__ */ jsx30("div", { className: "card__sub gbo-approval-hint", children: "Allow lasts until the sandbox is switched off." }) : null,
+    pending ? /* @__PURE__ */ jsx30("div", { className: "card__actions", children: item.choices.map((choice) => /* @__PURE__ */ jsx30(
       "button",
       {
         type: "button",
@@ -63778,11 +64233,11 @@ function ApprovalCard2({ item, onAnswer }) {
         children: choiceLabel(item, choice)
       },
       choice
-    )) }) : /* @__PURE__ */ jsxs27("div", { className: `card__outcome${ok ? " is-ok" : ""}`, children: [
+    )) }) : /* @__PURE__ */ jsxs28("div", { className: `card__outcome${ok ? " is-ok" : ""}`, children: [
       ok ? "✓ " : "",
       stateText
     ] }),
-    item.error ? /* @__PURE__ */ jsx29("div", { className: "card__error gbo-card-error", children: item.error }) : null
+    item.error ? /* @__PURE__ */ jsx30("div", { className: "card__error gbo-card-error", children: item.error }) : null
   ] });
 }
 function UserMeta({
@@ -63795,45 +64250,45 @@ function UserMeta({
     if (item.delivery !== "not-sent") {
       const status = !item.checked ? "Delivery unknown: checking the chat history…" : item.checkFailed ? "Delivery unknown: the chat history could not be read." : "Delivery unknown: not in the chat history yet. It may still be queued.";
       if (item.idempotent) {
-        return /* @__PURE__ */ jsxs27("div", { className: "gbo-msg-meta gbo-msg-failed", children: [
-          /* @__PURE__ */ jsxs27("span", { children: [
+        return /* @__PURE__ */ jsxs28("div", { className: "gbo-msg-meta gbo-msg-failed", children: [
+          /* @__PURE__ */ jsxs28("span", { children: [
             status,
             " Retrying is safe: Hermes recognises this message and never runs it twice."
           ] }),
-          /* @__PURE__ */ jsx29("button", { type: "button", className: "gbo-pill-btn", onClick: () => onRetry(item.id), children: "Retry" }),
-          item.checked ? /* @__PURE__ */ jsx29("button", { type: "button", className: "gbo-pill-btn", onClick: () => onRecheck(item.id), children: "Check again" }) : null
+          /* @__PURE__ */ jsx30("button", { type: "button", className: "gbo-pill-btn", onClick: () => onRetry(item.id), children: "Retry" }),
+          item.checked ? /* @__PURE__ */ jsx30("button", { type: "button", className: "gbo-pill-btn", onClick: () => onRecheck(item.id), children: "Check again" }) : null
         ] });
       }
-      return /* @__PURE__ */ jsxs27("div", { className: "gbo-msg-meta gbo-msg-failed", children: [
-        /* @__PURE__ */ jsxs27("span", { children: [
+      return /* @__PURE__ */ jsxs28("div", { className: "gbo-msg-meta gbo-msg-failed", children: [
+        /* @__PURE__ */ jsxs28("span", { children: [
           status,
           " It is not sent again from here, so it cannot run twice."
         ] }),
-        item.checked ? /* @__PURE__ */ jsx29("button", { type: "button", className: "gbo-pill-btn", onClick: () => onRecheck(item.id), children: "Check again" }) : null,
-        /* @__PURE__ */ jsx29("button", { type: "button", className: "gbo-pill-btn", onClick: onOpen, children: "Open in Hermes Bot Mode" })
+        item.checked ? /* @__PURE__ */ jsx30("button", { type: "button", className: "gbo-pill-btn", onClick: () => onRecheck(item.id), children: "Check again" }) : null,
+        /* @__PURE__ */ jsx30("button", { type: "button", className: "gbo-pill-btn", onClick: onOpen, children: "Open in Hermes Bot Mode" })
       ] });
     }
-    return /* @__PURE__ */ jsxs27("div", { className: "gbo-msg-meta gbo-msg-failed", children: [
+    return /* @__PURE__ */ jsxs28("div", { className: "gbo-msg-meta gbo-msg-failed", children: [
       "Not sent: ",
       item.failed,
-      /* @__PURE__ */ jsx29("button", { type: "button", className: "gbo-pill-btn", onClick: () => onRetry(item.id), children: "Retry" })
+      /* @__PURE__ */ jsx30("button", { type: "button", className: "gbo-pill-btn", onClick: () => onRetry(item.id), children: "Retry" })
     ] });
   }
   if (item.receipt === "unknown") {
-    return /* @__PURE__ */ jsx29("div", { className: "gbo-msg-meta gbo-msg-failed", children: "Hermes accepted this message but lost track of it, so it will not run." });
+    return /* @__PURE__ */ jsx30("div", { className: "gbo-msg-meta gbo-msg-failed", children: "Hermes accepted this message but lost track of it, so it will not run." });
   }
-  if (item.receipt === "terminal") return /* @__PURE__ */ jsx29("div", { className: "gbo-msg-meta", children: "Already delivered" });
+  if (item.receipt === "terminal") return /* @__PURE__ */ jsx30("div", { className: "gbo-msg-meta", children: "Already delivered" });
   if (item.pending || item.receipt === "queued" || item.receipt === "steered" || item.receipt === "redirected") {
-    return /* @__PURE__ */ jsx29("div", { className: "gbo-msg-meta", children: item.pending ? "Sending…" : item.receipt === "queued" ? "Queued after the current reply" : "Sent to the running reply" });
+    return /* @__PURE__ */ jsx30("div", { className: "gbo-msg-meta", children: item.pending ? "Sending…" : item.receipt === "queued" ? "Queued after the current reply" : "Sent to the running reply" });
   }
   return null;
 }
 var STREAM_RENDER_MS = 60;
 function useStreamText(text3, streaming) {
-  const [shown, setShown] = React27.useState(text3);
-  const latest = React27.useRef(text3);
+  const [shown, setShown] = React28.useState(text3);
+  const latest = React28.useRef(text3);
   latest.current = text3;
-  React27.useEffect(() => {
+  React28.useEffect(() => {
     if (!streaming) return void 0;
     setShown(latest.current);
     const id = setInterval(() => setShown((current) => current === latest.current ? current : latest.current), STREAM_RENDER_MS);
@@ -63842,23 +64297,23 @@ function useStreamText(text3, streaming) {
   return streaming ? shown : text3;
 }
 function DirectivePlaceholder({ pending }) {
-  return /* @__PURE__ */ jsx29("div", { className: "gbo-directive is-pending", "aria-hidden": "true", children: pending.name === "preview" ? /* @__PURE__ */ jsx29("div", { className: "gbo-preview is-loading is-pending", style: { height: previewStartHeight(pending.attrs?.height) } }) : /* @__PURE__ */ jsx29("div", { className: "gbo-dcard is-loading is-pending", children: /* @__PURE__ */ jsx29("span", { className: "gbo-dcard-skeleton" }) }) });
+  return /* @__PURE__ */ jsx30("div", { className: "gbo-directive is-pending", "aria-hidden": "true", children: pending.name === "preview" ? /* @__PURE__ */ jsx30("div", { className: "gbo-preview is-loading is-pending", style: { height: previewStartHeight(pending.attrs?.height) } }) : /* @__PURE__ */ jsx30("div", { className: "gbo-dcard is-loading is-pending", children: /* @__PURE__ */ jsx30("span", { className: "gbo-dcard-skeleton" }) }) });
 }
 function AssistantBody({ item, bot, pos }) {
   const streaming = Boolean(item.streaming);
   const shown = useStreamText(item.text, streaming);
-  const safe = React27.useMemo(() => streaming ? streamSafeParts(shown) : null, [streaming, shown]);
+  const safe = React28.useMemo(() => streaming ? streamSafeParts(shown) : null, [streaming, shown]);
   const text3 = safe ? safe.text : item.text;
   const { segments: found, scope } = useDirectiveSegments(text3);
-  const segments = React27.useMemo(() => found && scope ? found : [{ kind: "prose", text: text3 }], [found, scope, text3]);
-  const time2 = React27.useMemo(() => item.at ? /* @__PURE__ */ jsx29("span", { className: "bubble__time", children: clock(item.at) }) : null, [item.at]);
+  const segments = React28.useMemo(() => found && scope ? found : [{ kind: "prose", text: text3 }], [found, scope, text3]);
+  const time2 = React28.useMemo(() => item.at ? /* @__PURE__ */ jsx30("span", { className: "bubble__time", children: clock(item.at) }) : null, [item.at]);
   const poll = Boolean(scope?.recent.has(item.id));
-  const body = React27.useMemo(() => {
+  const body = React28.useMemo(() => {
     const lastProse = segments.map((segment) => segment.kind).lastIndexOf("prose");
     let prose = 0;
     let directives = 0;
     return segments.map(
-      (segment, index) => segment.kind === "prose" ? /* @__PURE__ */ jsx29(
+      (segment, index) => segment.kind === "prose" ? /* @__PURE__ */ jsx30(
         BotProse,
         {
           bot,
@@ -63868,20 +64323,20 @@ function AssistantBody({ item, bot, pos }) {
           streaming: streaming && index === lastProse
         },
         `p${prose++}`
-      ) : /* @__PURE__ */ jsx29(DirectiveBlock, { segment, poll, scope }, `d${directives++}`)
+      ) : /* @__PURE__ */ jsx30(DirectiveBlock, { segment, poll, scope }, `d${directives++}`)
     );
   }, [segments, bot, pos, time2, streaming, poll, scope]);
-  const placeholder = React27.useMemo(() => safe?.pending && scope ? /* @__PURE__ */ jsx29(DirectivePlaceholder, { pending: safe.pending }) : null, [safe, scope]);
-  return /* @__PURE__ */ jsxs27(Fragment16, { children: [
+  const placeholder = React28.useMemo(() => safe?.pending && scope ? /* @__PURE__ */ jsx30(DirectivePlaceholder, { pending: safe.pending }) : null, [safe, scope]);
+  return /* @__PURE__ */ jsxs28(Fragment16, { children: [
     body,
     placeholder
   ] });
 }
 function TurnErrorCard({ item, bot, controller: controller2 }) {
-  const [open, setOpen] = React27.useState(false);
-  const [starting, setStarting] = React27.useState(false);
-  const pressed = React27.useRef(false);
-  React27.useEffect(() => {
+  const [open, setOpen] = React28.useState(false);
+  const [starting, setStarting] = React28.useState(false);
+  const pressed = React28.useRef(false);
+  React28.useEffect(() => {
     if (!item.retrying) pressed.current = false;
   }, [item.retrying, item.id]);
   const retry = () => {
@@ -63891,13 +64346,13 @@ function TurnErrorCard({ item, bot, controller: controller2 }) {
     void Promise.resolve(controller2.retryTurn(item.id, item.prompt)).finally(() => setStarting(false));
   };
   const busy = item.retrying || starting;
-  return /* @__PURE__ */ jsxs27("div", { className: "gbo-turn-error", role: "group", "aria-label": "Reply failed", children: [
-    /* @__PURE__ */ jsx29("div", { className: "gbo-turn-error-title", children: item.stillFailing ? `${STILL_FAILING_TITLE}.` : FAILED_TITLE }),
-    /* @__PURE__ */ jsxs27("div", { className: "gbo-turn-error-actions", children: [
-      item.stillFailing ? /* @__PURE__ */ jsx29("button", { type: "button", className: "gbo-pill-btn is-primary", onClick: () => newChatWith(bot), children: "Start a new chat" }) : /* @__PURE__ */ jsx29("button", { type: "button", className: "gbo-pill-btn is-primary", disabled: busy || !item.canRetry, "aria-busy": busy || void 0, onClick: retry, children: busy ? "Trying again…" : "Try again" }),
-      item.detail ? /* @__PURE__ */ jsx29("button", { type: "button", className: "gbo-link-btn gbo-turn-error-toggle", "aria-expanded": open, onClick: () => setOpen(!open), children: "Details" }) : null
+  return /* @__PURE__ */ jsxs28("div", { className: "gbo-turn-error", role: "group", "aria-label": "Reply failed", children: [
+    /* @__PURE__ */ jsx30("div", { className: "gbo-turn-error-title", children: item.stillFailing ? `${STILL_FAILING_TITLE}.` : FAILED_TITLE }),
+    /* @__PURE__ */ jsxs28("div", { className: "gbo-turn-error-actions", children: [
+      item.stillFailing ? /* @__PURE__ */ jsx30("button", { type: "button", className: "gbo-pill-btn is-primary", onClick: () => newChatWith(bot), children: "Start a new chat" }) : /* @__PURE__ */ jsx30("button", { type: "button", className: "gbo-pill-btn is-primary", disabled: busy || !item.canRetry, "aria-busy": busy || void 0, onClick: retry, children: busy ? "Trying again…" : "Try again" }),
+      item.detail ? /* @__PURE__ */ jsx30("button", { type: "button", className: "gbo-link-btn gbo-turn-error-toggle", "aria-expanded": open, onClick: () => setOpen(!open), children: "Details" }) : null
     ] }),
-    item.detail ? /* @__PURE__ */ jsx29("div", { className: "gbo-turn-error-detail", hidden: !open, children: item.detail }) : null
+    item.detail ? /* @__PURE__ */ jsx30("div", { className: "gbo-turn-error-detail", hidden: !open, children: item.detail }) : null
   ] });
 }
 function Item({
@@ -63915,48 +64370,48 @@ function Item({
   const react = (emoji) => void controller2?.react(item.id, emoji);
   switch (item.kind) {
     case "divider":
-      return /* @__PURE__ */ jsx29("div", { className: "divider gbo-divider", children: item.label });
+      return /* @__PURE__ */ jsx30("div", { className: "divider gbo-divider", children: item.label });
     case "new":
-      return /* @__PURE__ */ jsx29(NewLine, {});
+      return /* @__PURE__ */ jsx30(NewLine, {});
     case "user":
-      return /* @__PURE__ */ jsxs27("div", { className: "gbo-msg is-user", ...{ [ANCHOR_ATTR]: String(item.renderKey ?? item.id) }, children: [
-        item.attachments?.length ? /* @__PURE__ */ jsx29("div", { className: "gbo-attach-chips", children: item.attachments.map((a2, i) => /* @__PURE__ */ jsx29("span", { className: "gbo-chip", children: a2.name || a2.kind }, i)) }) : null,
-        item.text ? /* @__PURE__ */ jsxs27("div", { className: "bubble-wrap is-right", children: [
-          /* @__PURE__ */ jsx29("div", { className: `bubble is-user${pos}`, children: /* @__PURE__ */ jsx29("div", { className: "bubble__plain", children: item.text }) }),
-          item.at ? /* @__PURE__ */ jsx29("span", { className: "bubble__time", children: clock(item.at) }) : null
+      return /* @__PURE__ */ jsxs28("div", { className: "gbo-msg is-user", ...{ [ANCHOR_ATTR]: String(item.renderKey ?? item.id) }, children: [
+        item.attachments?.length ? /* @__PURE__ */ jsx30("div", { className: "gbo-attach-chips", children: item.attachments.map((a2, i) => /* @__PURE__ */ jsx30("span", { className: "gbo-chip", children: a2.name || a2.kind }, i)) }) : null,
+        item.text ? /* @__PURE__ */ jsxs28("div", { className: "bubble-wrap is-right", children: [
+          /* @__PURE__ */ jsx30("div", { className: `bubble is-user${pos}`, children: /* @__PURE__ */ jsx30("div", { className: "bubble__plain", children: item.text }) }),
+          item.at ? /* @__PURE__ */ jsx30("span", { className: "bubble__time", children: clock(item.at) }) : null
         ] }) : null,
-        /* @__PURE__ */ jsx29(Reactions, { item, onReact: react }),
-        /* @__PURE__ */ jsx29(UserMeta, { item, onRetry, onRecheck, onOpen }),
-        /* @__PURE__ */ jsx29(UserActions, { item, controller: controller2, busy, onPrefill })
+        /* @__PURE__ */ jsx30(Reactions, { item, onReact: react }),
+        /* @__PURE__ */ jsx30(UserMeta, { item, onRetry, onRecheck, onOpen }),
+        /* @__PURE__ */ jsx30(UserActions, { item, controller: controller2, busy, onPrefill })
       ] });
     case "assistant":
-      return /* @__PURE__ */ jsxs27("div", { className: "gbo-msg is-bot", ...{ [ANCHOR_ATTR]: String(item.renderKey ?? item.id) }, children: [
-        item.reasoning ? /* @__PURE__ */ jsx29(Thinking, { text: item.reasoning }) : null,
-        item.text ? /* @__PURE__ */ jsx29(AssistantBody, { item, bot, pos }) : null,
-        /* @__PURE__ */ jsx29(Reactions, { item, onReact: react }),
-        item.text && !item.streaming ? /* @__PURE__ */ jsx29(AssistantActions, { item, controller: controller2, busy }) : null
+      return /* @__PURE__ */ jsxs28("div", { className: "gbo-msg is-bot", ...{ [ANCHOR_ATTR]: String(item.renderKey ?? item.id) }, children: [
+        item.reasoning ? /* @__PURE__ */ jsx30(Thinking, { text: item.reasoning }) : null,
+        item.text ? /* @__PURE__ */ jsx30(AssistantBody, { item, bot, pos }) : null,
+        /* @__PURE__ */ jsx30(Reactions, { item, onReact: react }),
+        item.text && !item.streaming ? /* @__PURE__ */ jsx30(AssistantActions, { item, controller: controller2, busy }) : null
       ] });
     case "tools":
-      return /* @__PURE__ */ jsx29(ToolGroup, { item, bot });
+      return /* @__PURE__ */ jsx30(ToolGroup, { item, bot });
     case "approval":
-      return /* @__PURE__ */ jsx29(ApprovalCard2, { item, onAnswer });
+      return /* @__PURE__ */ jsx30(ApprovalCard2, { item, onAnswer });
     case "email-draft":
-      return /* @__PURE__ */ jsx29(EmailDraftCard, { item, bot, controller: controller2 });
+      return /* @__PURE__ */ jsx30(EmailDraftCard, { item, bot, controller: controller2 });
     case "clarify":
-      return /* @__PURE__ */ jsx29(SettledChoiceCard, { item });
+      return /* @__PURE__ */ jsx30(SettledChoiceCard, { item });
     case "notice":
-      return /* @__PURE__ */ jsx29("div", { className: "system-event gbo-notice", title: item.title || void 0, children: item.text });
+      return /* @__PURE__ */ jsx30("div", { className: "system-event gbo-notice", title: item.title || void 0, children: item.text });
     case "command":
-      return /* @__PURE__ */ jsxs27("div", { className: `gbo-command${item.error ? " is-error" : ""}`, role: "status", children: [
-        /* @__PURE__ */ jsx29("div", { className: "gbo-command-head", children: item.command }),
-        item.running ? /* @__PURE__ */ jsx29("div", { className: "gbo-shimmer", children: "Running…" }) : item.output ? /* @__PURE__ */ jsx29("pre", { children: item.output }) : null
+      return /* @__PURE__ */ jsxs28("div", { className: `gbo-command${item.error ? " is-error" : ""}`, role: "status", children: [
+        /* @__PURE__ */ jsx30("div", { className: "gbo-command-head", children: item.command }),
+        item.running ? /* @__PURE__ */ jsx30("div", { className: "gbo-shimmer", children: "Running…" }) : item.output ? /* @__PURE__ */ jsx30("pre", { children: item.output }) : null
       ] });
     case "error":
-      return /* @__PURE__ */ jsx29("div", { className: "notice is-error gbo-error", children: item.text });
+      return /* @__PURE__ */ jsx30("div", { className: "notice is-error gbo-error", children: item.text });
     case "turn-error":
-      return /* @__PURE__ */ jsx29(TurnErrorCard, { item, bot, controller: controller2 });
+      return /* @__PURE__ */ jsx30(TurnErrorCard, { item, bot, controller: controller2 });
     case "undo-note":
-      return /* @__PURE__ */ jsx29("div", { className: "system-event gbo-notice gbo-undo-note", role: "status", children: item.text });
+      return /* @__PURE__ */ jsx30("div", { className: "system-event gbo-notice gbo-undo-note", role: "status", children: item.text });
     default:
       return null;
   }
@@ -63971,16 +64426,16 @@ function lookingAt(el) {
 }
 function useNewLine(key, items, ready, ref) {
   const line = useStore(roster2.newLine);
-  const latest = React27.useRef({ key, items, ready });
+  const latest = React28.useRef({ key, items, ready });
   latest.current = { key, items, ready };
-  const note = React27.useCallback(() => {
+  const note = React28.useCallback(() => {
     const { key: k, items: list, ready: ok } = latest.current;
     noteTranscript(k, list, ok, lookingAt(ref.current));
   }, [ref]);
-  React27.useEffect(() => {
+  React28.useEffect(() => {
     note();
   }, [key, items, ready, note]);
-  React27.useEffect(() => {
+  React28.useEffect(() => {
     const win = globalThis.window;
     const doc = globalThis.document;
     win?.addEventListener?.("focus", note);
@@ -63993,18 +64448,18 @@ function useNewLine(key, items, ready, ref) {
   return { id: line.markers[key] ?? null, note };
 }
 function NewLine() {
-  return /* @__PURE__ */ jsx29("div", { className: "gbo-new-line", role: "separator", "aria-label": "New messages", children: /* @__PURE__ */ jsx29("span", { children: "NEW" }) });
+  return /* @__PURE__ */ jsx30("div", { className: "gbo-new-line", role: "separator", "aria-label": "New messages", children: /* @__PURE__ */ jsx30("span", { children: "NEW" }) });
 }
-var SlotContext = React27.createContext(mainSlot);
-var useController = () => React27.useContext(SlotContext).controller();
+var SlotContext = React28.createContext(mainSlot);
+var useController = () => React28.useContext(SlotContext).controller();
 function Transcript({ state, bot, meta, onPrefill }) {
   const items = state.chat.items;
   const showWork = useStore(app.showWork);
-  const mine = React27.useMemo(() => {
+  const mine = React28.useMemo(() => {
     for (let i = items.length - 1; i >= 0; i -= 1) if (items[i]?.kind === "user") return String(items[i].renderKey ?? items[i].id);
     return "";
   }, [items]);
-  const latest = React27.useMemo(() => {
+  const latest = React28.useMemo(() => {
     for (let i = items.length - 1; i >= 0; i -= 1) {
       const kind = items[i]?.kind;
       if (kind === "user" || kind === "assistant") return String(items[i].renderKey ?? items[i].id);
@@ -64017,7 +64472,7 @@ function Transcript({ state, bot, meta, onPrefill }) {
     onStickScroll();
     newLine.note();
   };
-  const decorated = React27.useMemo(
+  const decorated = React28.useMemo(
     () => groupMessages(
       withNewMarker(withDividers(withTurnCards(visibleItems(withWorkTimes(withEmailDrafts(items), { busy: Boolean(state.chat.busy) }), showWork), { busy: Boolean(state.chat.busy), retry: state.turnRetry })), newLine.id)
     ),
@@ -64030,8 +64485,8 @@ function Transcript({ state, bot, meta, onPrefill }) {
   const openStock = () => void openInBotMode(bot, "Check whether your message arrived before sending anything again.");
   const activity2 = state.chat.busy ? activityLabel(state.chat, showWork) : "";
   const recentKey = items.slice(-8).map((item) => item.id).join("|");
-  const outer = React27.useContext(DirectiveContext);
-  const directives = React27.useMemo(
+  const outer = React28.useContext(DirectiveContext);
+  const directives = React28.useMemo(
     () => !controller2 ? outer : state.storedId ? {
       bot,
       sessionId: String(state.storedId),
@@ -64040,10 +64495,10 @@ function Transcript({ state, bot, meta, onPrefill }) {
     } : null,
     [bot, state.storedId, controller2, recentKey, outer]
   );
-  React27.useEffect(() => {
+  React28.useEffect(() => {
     pin();
   }, [state.storedId]);
-  return /* @__PURE__ */ jsx29(DirectiveContext.Provider, { value: directives, children: /* @__PURE__ */ jsx29(
+  return /* @__PURE__ */ jsx30(DirectiveContext.Provider, { value: directives, children: /* @__PURE__ */ jsx30(
     OverlayScroll,
     {
       wrapClassName: "transcript-wrap gbo-transcript-scroll",
@@ -64052,52 +64507,52 @@ function Transcript({ state, bot, meta, onPrefill }) {
       onScroll,
       onContentResize,
       onReaderInput,
-      overlay: unseen ? /* @__PURE__ */ jsx29("button", { type: "button", className: "jump-btn gbo-jump", "aria-label": "Jump to latest", title: "Jump to latest", onClick: jump, children: /* @__PURE__ */ jsx29(IconChevronDown, {}) }) : null,
-      children: /* @__PURE__ */ jsxs27("div", { className: "transcript__col gbo-column", children: [
-        state.hasMore ? /* @__PURE__ */ jsx29("button", { type: "button", className: "btn btn--sm btn--secondary gbo-more", disabled: state.loadingMore, onClick: () => void keepPlace(() => controller2?.loadEarlier()), children: state.loadingMore ? "Loading…" : "Show earlier messages" }) : null,
-        !items.length && state.phase === "ready" ? /* @__PURE__ */ jsxs27("div", { className: "empty-chat", children: [
-          /* @__PURE__ */ jsx29(BotAvatar, { shapeKey: rowKey(bot), name: bot.name, meta, size: 80 }),
-          /* @__PURE__ */ jsx29("div", { className: "empty-chat__title", children: displayName(bot, meta) }),
-          /* @__PURE__ */ jsx29("div", { className: "empty-chat__sub", children: "Send a message to start the conversation" })
+      overlay: unseen ? /* @__PURE__ */ jsx30("button", { type: "button", className: "jump-btn gbo-jump", "aria-label": "Jump to latest", title: "Jump to latest", onClick: jump, children: /* @__PURE__ */ jsx30(IconChevronDown, {}) }) : null,
+      children: /* @__PURE__ */ jsxs28("div", { className: "transcript__col gbo-column", children: [
+        state.hasMore ? /* @__PURE__ */ jsx30("button", { type: "button", className: "btn btn--sm btn--secondary gbo-more", disabled: state.loadingMore, onClick: () => void keepPlace(() => controller2?.loadEarlier()), children: state.loadingMore ? "Loading…" : "Show earlier messages" }) : null,
+        !items.length && state.phase === "ready" ? /* @__PURE__ */ jsxs28("div", { className: "empty-chat", children: [
+          /* @__PURE__ */ jsx30(BotAvatar, { shapeKey: rowKey(bot), name: bot.name, meta, size: 80 }),
+          /* @__PURE__ */ jsx30("div", { className: "empty-chat__title", children: displayName(bot, meta) }),
+          /* @__PURE__ */ jsx30("div", { className: "empty-chat__sub", children: "Send a message to start the conversation" })
         ] }) : null,
         decorated.map((entry) => {
           const props = { bot, controller: controller2, busy: Boolean(state.chat.busy), onPrefill, onAnswer: answer, onRetry: retry, onRecheck: recheck, onOpen: openStock };
-          if (entry.kind !== "group") return /* @__PURE__ */ jsx29(Item, { item: entry, ...props }, entry.renderKey ?? entry.id);
+          if (entry.kind !== "group") return /* @__PURE__ */ jsx30(Item, { item: entry, ...props }, entry.renderKey ?? entry.id);
           const bubbles = entry.items.filter((item) => item.text);
-          return /* @__PURE__ */ jsx29("div", { className: `group is-${entry.side}`, children: entry.items.map((item) => /* @__PURE__ */ jsx29(Item, { item, ...props, pos: item.text ? cornerClass(bubbles.indexOf(item), bubbles.length) : "" }, item.renderKey ?? item.id)) }, entry.id);
+          return /* @__PURE__ */ jsx30("div", { className: `group is-${entry.side}`, children: entry.items.map((item) => /* @__PURE__ */ jsx30(Item, { item, ...props, pos: item.text ? cornerClass(bubbles.indexOf(item), bubbles.length) : "" }, item.renderKey ?? item.id)) }, entry.id);
         }),
-        state.chat.waiting ? /* @__PURE__ */ jsx29(WaitingCard, { waiting: state.chat.waiting, bot, name: displayName(bot, meta), controller: controller2 }) : null,
-        activity2 ? /* @__PURE__ */ jsxs27("div", { className: "activity-line gbo-activity", role: "status", children: [
-          /* @__PURE__ */ jsx29("span", { className: "activity-line__mark", children: /* @__PURE__ */ jsx29(BotAvatar, { shapeKey: rowKey(bot), name: bot.name, meta, size: 22 }) }),
-          /* @__PURE__ */ jsxs27("span", { className: "activity-line__text shimmer", children: [
+        state.chat.waiting ? /* @__PURE__ */ jsx30(WaitingCard, { waiting: state.chat.waiting, bot, name: displayName(bot, meta), controller: controller2 }) : null,
+        activity2 ? /* @__PURE__ */ jsxs28("div", { className: "activity-line gbo-activity", role: "status", children: [
+          /* @__PURE__ */ jsx30("span", { className: "activity-line__mark", children: /* @__PURE__ */ jsx30(BotAvatar, { shapeKey: rowKey(bot), name: bot.name, meta, size: 22 }) }),
+          /* @__PURE__ */ jsxs28("span", { className: "activity-line__text shimmer", children: [
             activity2,
             "…"
           ] })
         ] }) : null,
-        state.reconnecting && !state.runtimeId && state.phase === "ready" ? /* @__PURE__ */ jsx29("div", { className: "notice gbo-notice gbo-reconnecting", role: "status", children: "Reconnecting…" }) : null
+        state.reconnecting && !state.runtimeId && state.phase === "ready" ? /* @__PURE__ */ jsx30("div", { className: "notice gbo-notice gbo-reconnecting", role: "status", children: "Reconnecting…" }) : null
       ] })
     }
   ) });
 }
 function Center({ state, bot }) {
   const controller2 = useController();
-  const slot = React27.useContext(SlotContext);
+  const slot = React28.useContext(SlotContext);
   const name = displayName(bot, metaFor(bot));
   if (state.phase === "no-chat") {
-    return /* @__PURE__ */ jsxs27("div", { className: "gbo-center", children: [
-      /* @__PURE__ */ jsx29(BotAvatar, { shapeKey: rowKey(bot), name: bot.name, meta: metaFor(bot), size: 80 }),
-      /* @__PURE__ */ jsx29("h2", { children: "No Bot Chat yet" }),
-      /* @__PURE__ */ jsxs27("p", { children: [
+    return /* @__PURE__ */ jsxs28("div", { className: "gbo-center", children: [
+      /* @__PURE__ */ jsx30(BotAvatar, { shapeKey: rowKey(bot), name: bot.name, meta: metaFor(bot), size: 80 }),
+      /* @__PURE__ */ jsx30("h2", { children: "No Bot Chat yet" }),
+      /* @__PURE__ */ jsxs28("p", { children: [
         name,
         " has no Bot Chat yet. Start it here; it is the same one forever-chat Hermes Bot Mode opens."
       ] }),
-      /* @__PURE__ */ jsx29("button", { type: "button", className: "btn btn--primary", onClick: () => void controller2?.create(), children: "Start Bot Chat" })
+      /* @__PURE__ */ jsx30("button", { type: "button", className: "btn btn--primary", onClick: () => void controller2?.create(), children: "Start Bot Chat" })
     ] });
   }
   if (state.phase === "creating") {
-    return /* @__PURE__ */ jsxs27("div", { className: "gbo-center", children: [
-      /* @__PURE__ */ jsx29(BotAvatar, { shapeKey: rowKey(bot), name: bot.name, meta: metaFor(bot), size: 72, working: true }),
-      /* @__PURE__ */ jsxs27("p", { children: [
+    return /* @__PURE__ */ jsxs28("div", { className: "gbo-center", children: [
+      /* @__PURE__ */ jsx30(BotAvatar, { shapeKey: rowKey(bot), name: bot.name, meta: metaFor(bot), size: 72, working: true }),
+      /* @__PURE__ */ jsxs28("p", { children: [
         "Starting ",
         name,
         "’s Bot Chat…"
@@ -64108,25 +64563,25 @@ function Center({ state, bot }) {
     const fresh = freshBot(bot);
     const retry = () => fresh && fresh !== bot && !slot.extra ? selectBot(fresh) : void controller2?.open();
     const stockProblem = stockHandoffProblem(fresh || bot);
-    return /* @__PURE__ */ jsxs27("div", { className: "gbo-center", children: [
-      /* @__PURE__ */ jsxs27("h2", { children: [
+    return /* @__PURE__ */ jsxs28("div", { className: "gbo-center", children: [
+      /* @__PURE__ */ jsxs28("h2", { children: [
         "Could not open ",
         name
       ] }),
-      /* @__PURE__ */ jsx29("p", { children: state.error }),
-      stockProblem ? /* @__PURE__ */ jsxs27("p", { children: [
+      /* @__PURE__ */ jsx30("p", { children: state.error }),
+      stockProblem ? /* @__PURE__ */ jsxs28("p", { children: [
         stockProblem,
         ". Hermes Bot Mode is not offered until it is."
       ] }) : null,
-      /* @__PURE__ */ jsxs27("div", { className: "gbo-card-actions", children: [
-        /* @__PURE__ */ jsx29("button", { type: "button", className: "btn btn--primary", onClick: retry, children: "Try again" }),
-        stockProblem ? null : /* @__PURE__ */ jsx29("button", { type: "button", className: "btn btn--secondary", onClick: () => void openInBotMode(fresh || bot), children: "Open in Hermes Bot Mode" })
+      /* @__PURE__ */ jsxs28("div", { className: "gbo-card-actions", children: [
+        /* @__PURE__ */ jsx30("button", { type: "button", className: "btn btn--primary", onClick: retry, children: "Try again" }),
+        stockProblem ? null : /* @__PURE__ */ jsx30("button", { type: "button", className: "btn btn--secondary", onClick: () => void openInBotMode(fresh || bot), children: "Open in Hermes Bot Mode" })
       ] })
     ] });
   }
-  return /* @__PURE__ */ jsxs27("div", { className: "gbo-center", children: [
-    /* @__PURE__ */ jsx29(BotAvatar, { shapeKey: rowKey(bot), name: bot.name, meta: metaFor(bot), size: 72, working: true }),
-    /* @__PURE__ */ jsxs27("p", { children: [
+  return /* @__PURE__ */ jsxs28("div", { className: "gbo-center", children: [
+    /* @__PURE__ */ jsx30(BotAvatar, { shapeKey: rowKey(bot), name: bot.name, meta: metaFor(bot), size: 72, working: true }),
+    /* @__PURE__ */ jsxs28("p", { children: [
       "Opening ",
       name,
       "’s chat…"
@@ -64135,7 +64590,7 @@ function Center({ state, bot }) {
 }
 var NARROW_PANE_PX = 900;
 function usePaneWidth(ref, enabled = true) {
-  React27.useLayoutEffect(() => {
+  React28.useLayoutEffect(() => {
     const el = ref.current;
     if (!enabled) return void 0;
     const RO = globalThis.ResizeObserver;
@@ -64174,7 +64629,7 @@ function PanelSash({ rootRef }) {
     target.addEventListener("pointerup", end);
     target.addEventListener("pointercancel", end);
   };
-  return /* @__PURE__ */ jsx29(
+  return /* @__PURE__ */ jsx30(
     "div",
     {
       className: "gbo-panel-sash",
@@ -64189,14 +64644,14 @@ function PanelSash({ rootRef }) {
   );
 }
 function ProfileDrawer({ bot, onClose, backgroundRef }) {
-  const ref = React27.useRef(null);
-  React27.useEffect(() => {
+  const ref = React28.useRef(null);
+  React28.useEffect(() => {
     if (!ref.current) return;
     return trapFocus(ref.current, { background: backgroundRef.current });
   }, [backgroundRef]);
-  return /* @__PURE__ */ jsxs27(Fragment16, { children: [
-    /* @__PURE__ */ jsx29("div", { className: "gbo-scrim", "aria-hidden": "true", onClick: onClose }),
-    /* @__PURE__ */ jsxs27(
+  return /* @__PURE__ */ jsxs28(Fragment16, { children: [
+    /* @__PURE__ */ jsx30("div", { className: "gbo-scrim", "aria-hidden": "true", onClick: onClose }),
+    /* @__PURE__ */ jsxs28(
       "div",
       {
         className: "gbo-drawer",
@@ -64207,8 +64662,8 @@ function ProfileDrawer({ bot, onClose, backgroundRef }) {
         ref,
         onKeyDown: (event) => drawerKeyDown(event, ref.current, onClose),
         children: [
-          /* @__PURE__ */ jsx29("button", { type: "button", className: "icon-btn icon-btn--bordered gbo-drawer-close", title: "Close profile", "aria-label": "Close profile", onClick: onClose, children: /* @__PURE__ */ jsx29(IconX, {}) }),
-          /* @__PURE__ */ jsx29(ProfilePanel, { bot })
+          /* @__PURE__ */ jsx30("button", { type: "button", className: "icon-btn icon-btn--bordered gbo-drawer-close", title: "Close profile", "aria-label": "Close profile", onClick: onClose, children: /* @__PURE__ */ jsx30(IconX, {}) }),
+          /* @__PURE__ */ jsx30(ProfilePanel, { bot })
         ]
       }
     )
@@ -64224,22 +64679,22 @@ function ChatWorkspace({ slot = mainSlot } = {}) {
   const roster = useStore(app.roster);
   const rosterShown = useStore(app.rosterShown);
   useStore(roster2.gatewayMeta);
-  const rootRef = React27.useRef(null);
-  const draftRef = React27.useRef(null);
-  const chatRef = React27.useRef(null);
+  const rootRef = React28.useRef(null);
+  const draftRef = React28.useRef(null);
+  const chatRef = React28.useRef(null);
   usePaneWidth(rootRef, !slot.extra);
-  const closeDrawer = React27.useCallback(() => app.drawerOpen.set(false), []);
+  const closeDrawer = React28.useCallback(() => app.drawerOpen.set(false), []);
   const bot = state?.bot ? findBot(rowKey(state.bot)) || state.bot : findBot(selectedKey);
   const pending = !state && bot && !slot.extra ? rowKey(bot) : "";
-  React27.useEffect(() => {
+  React28.useEffect(() => {
     if (!pending || app.chat.get()) return;
     const target = findBot(pending);
     if (target) selectBot(target, { openWorkspace: false });
   }, [pending]);
   if (!bot || !state) {
-    return /* @__PURE__ */ jsx29("div", { "data-gbo-root": "", className: "gbo-ws", ref: rootRef, children: /* @__PURE__ */ jsxs27("div", { className: "gbo-center", children: [
-      /* @__PURE__ */ jsx29("h2", { children: "Pick a bot" }),
-      /* @__PURE__ */ jsx29("p", { children: "Choose a bot in the Bots sidebar to open its Bot Chat." })
+    return /* @__PURE__ */ jsx30("div", { "data-gbo-root": "", className: "gbo-ws", ref: rootRef, children: /* @__PURE__ */ jsxs28("div", { className: "gbo-center", children: [
+      /* @__PURE__ */ jsx30("h2", { children: "Pick a bot" }),
+      /* @__PURE__ */ jsx30("p", { children: "Choose a bot in the Bots sidebar to open its Bot Chat." })
     ] }) });
   }
   const meta = metaFor(bot);
@@ -64251,29 +64706,29 @@ function ChatWorkspace({ slot = mainSlot } = {}) {
   const shown = extra ? false : narrow ? drawerOpen : panelOpen;
   const togglePanel = () => extra ? selectBot(bot) : narrow ? app.drawerOpen.set(!drawerOpen) : setPanelOpen(!panelOpen);
   const completeSlash = (text3) => controller2?.completeSlash(text3) ?? Promise.resolve({ items: [], replaceFrom: 0 });
-  const view = /* @__PURE__ */ jsxs27("div", { "data-gbo-root": "", className: `gbo-ws${narrow && !extra ? " is-narrow" : ""}`, style, ref: rootRef, children: [
-    /* @__PURE__ */ jsxs27("main", { className: "chat gbo-chat", ref: chatRef, children: [
-      /* @__PURE__ */ jsxs27("header", { className: "chat__header gbo-head", children: [
-        !extra && !rosterShown && canToggleSidebar() ? /* @__PURE__ */ jsx29("div", { className: "gbo-head-left", children: /* @__PURE__ */ jsx29("button", { type: "button", className: "icon-btn icon-btn--plain", title: "Show sidebar (⌘B)", "aria-label": "Show sidebar", onClick: () => void toggleSidebar(), children: /* @__PURE__ */ jsx29(IconSidebar, {}) }) }) : null,
-        /* @__PURE__ */ jsx29("span", { className: "chat__pill-anchor", children: /* @__PURE__ */ jsxs27("button", { type: "button", className: "chat__pill gbo-head-pill", title: `${name}: profile`, "aria-expanded": shown, onClick: togglePanel, children: [
-          /* @__PURE__ */ jsx29(BotAvatar, { shapeKey: rowKey(bot), name: bot.name, meta, size: 27, working: Boolean(state.chat.busy) }),
-          /* @__PURE__ */ jsx29("span", { className: "chat__pill-name", children: name })
+  const view = /* @__PURE__ */ jsxs28("div", { "data-gbo-root": "", className: `gbo-ws${narrow && !extra ? " is-narrow" : ""}`, style, ref: rootRef, children: [
+    /* @__PURE__ */ jsxs28("main", { className: "chat gbo-chat", ref: chatRef, children: [
+      /* @__PURE__ */ jsxs28("header", { className: "chat__header gbo-head", children: [
+        !extra && !rosterShown && canToggleSidebar() ? /* @__PURE__ */ jsx30("div", { className: "gbo-head-left", children: /* @__PURE__ */ jsx30("button", { type: "button", className: "icon-btn icon-btn--plain", title: "Show sidebar (⌘B)", "aria-label": "Show sidebar", onClick: () => void toggleSidebar(), children: /* @__PURE__ */ jsx30(IconSidebar, {}) }) }) : null,
+        /* @__PURE__ */ jsx30("span", { className: "chat__pill-anchor", children: /* @__PURE__ */ jsxs28("button", { type: "button", className: "chat__pill gbo-head-pill", title: `${name}: profile`, "aria-expanded": shown, onClick: togglePanel, children: [
+          /* @__PURE__ */ jsx30(BotAvatar, { shapeKey: rowKey(bot), name: bot.name, meta, size: 27, working: Boolean(state.chat.busy) }),
+          /* @__PURE__ */ jsx30("span", { className: "chat__pill-name", children: name })
         ] }) }),
-        /* @__PURE__ */ jsxs27("div", { className: "chat__header-right gbo-head-right", children: [
-          !extra && !shown ? /* @__PURE__ */ jsx29("button", { type: "button", className: "icon-btn icon-btn--bordered gbo-panel-toggle", title: "Show profile", "aria-label": "Show profile", "aria-expanded": false, onClick: togglePanel, children: /* @__PURE__ */ jsx29(IconPanel, {}) }) : null,
-          /* @__PURE__ */ jsx29(
+        /* @__PURE__ */ jsxs28("div", { className: "chat__header-right gbo-head-right", children: [
+          !extra && !shown ? /* @__PURE__ */ jsx30("button", { type: "button", className: "icon-btn icon-btn--bordered gbo-panel-toggle", title: "Show profile", "aria-label": "Show profile", "aria-expanded": false, onClick: togglePanel, children: /* @__PURE__ */ jsx30(IconPanel, {}) }) : null,
+          /* @__PURE__ */ jsx30(
             MenuButton,
             {
               label: "Share",
               className: "share-btn",
-              entries: [{ label: "Open another chat beside this one", icon: /* @__PURE__ */ jsx29(IconOpen, {}), onSelect: () => openBotInNewTab(bot) }],
+              entries: [{ label: "Open another chat beside this one", icon: /* @__PURE__ */ jsx30(IconOpen, {}), onSelect: () => openBotInNewTab(bot) }],
               children: "Share"
             }
           )
         ] })
       ] }),
-      ready ? /* @__PURE__ */ jsx29(Transcript, { state, bot, meta, onPrefill: (text3) => draftRef.current?.(text3, draftOwnerKey(bot)) }) : /* @__PURE__ */ jsx29(Center, { state, bot }),
-      /* @__PURE__ */ jsx29(
+      ready ? /* @__PURE__ */ jsx30(Transcript, { state, bot, meta, onPrefill: (text3) => draftRef.current?.(text3, draftOwnerKey(bot)) }) : /* @__PURE__ */ jsx30(Center, { state, bot }),
+      /* @__PURE__ */ jsx30(
         Composer,
         {
           bot,
@@ -64297,17 +64752,17 @@ function ChatWorkspace({ slot = mainSlot } = {}) {
         rowKey(bot)
       )
     ] }),
-    extra ? null : narrow ? drawerOpen ? /* @__PURE__ */ jsx29(ProfileDrawer, { bot, onClose: closeDrawer, backgroundRef: chatRef }) : null : panelOpen ? /* @__PURE__ */ jsxs27("div", { className: "details gbo-panel-dock", style: { width: panelWidth }, children: [
-      /* @__PURE__ */ jsx29(PanelSash, { rootRef }),
-      /* @__PURE__ */ jsx29("div", { className: "gbo-drag-band", "aria-hidden": "true" }),
-      /* @__PURE__ */ jsx29(ProfilePanel, { bot, onClose: () => setPanelOpen(false) })
+    extra ? null : narrow ? drawerOpen ? /* @__PURE__ */ jsx30(ProfileDrawer, { bot, onClose: closeDrawer, backgroundRef: chatRef }) : null : panelOpen ? /* @__PURE__ */ jsxs28("div", { className: "details gbo-panel-dock", style: { width: panelWidth }, children: [
+      /* @__PURE__ */ jsx30(PanelSash, { rootRef }),
+      /* @__PURE__ */ jsx30("div", { className: "gbo-drag-band", "aria-hidden": "true" }),
+      /* @__PURE__ */ jsx30(ProfilePanel, { bot, onClose: () => setPanelOpen(false) })
     ] }) : null
   ] });
-  return /* @__PURE__ */ jsx29(SlotContext.Provider, { value: slot, children: view });
+  return /* @__PURE__ */ jsx30(SlotContext.Provider, { value: slot, children: view });
 }
 
 // src/ui/Roster.tsx
-import * as React30 from "react";
+import * as React31 from "react";
 
 // src/core/person.js
 function initialsOf(name) {
@@ -64324,28 +64779,28 @@ function footerPerson(name) {
 }
 
 // src/ui/Unread.tsx
-import * as React28 from "react";
-import { jsx as jsx30 } from "react/jsx-runtime";
+import * as React29 from "react";
+import { jsx as jsx31 } from "react/jsx-runtime";
 var UNREAD_STATE_SELECTOR = '[role="status"][data-gbo-unread="true"]';
 var UNREAD_DOT_SELECTOR = `.gbo-unread-dot ${UNREAD_STATE_SELECTOR}`;
 function StatusDot({ bot, className }) {
   const Dot = sdk.SessionStatusDot;
   const id = botCanonicalSessionId(bot);
   if (!id || !(typeof Dot === "function" || Dot && typeof Dot === "object")) return null;
-  return /* @__PURE__ */ jsx30("span", { className, children: React28.createElement(Dot, { storedSessionId: id }) });
+  return /* @__PURE__ */ jsx31("span", { className, children: React29.createElement(Dot, { storedSessionId: id }) });
 }
 function UnreadDot({ bot }) {
   const unread = useStore(roster2.unread);
   const roster = useStore(app.roster);
   if (!botIsUnread(bot, unread, roster.sources)) return null;
-  return /* @__PURE__ */ jsx30("span", { className: "gbo-unread-dot", children: /* @__PURE__ */ jsx30("span", { role: "status", "data-gbo-unread": "true", className: "gbo-unread-dot-inner", "aria-label": "Unread" }) });
+  return /* @__PURE__ */ jsx31("span", { className: "gbo-unread-dot", children: /* @__PURE__ */ jsx31("span", { role: "status", "data-gbo-unread": "true", className: "gbo-unread-dot-inner", "aria-label": "Unread" }) });
 }
 function RunningDot({ bot }) {
-  return /* @__PURE__ */ jsx30(StatusDot, { bot, className: "gbo-run-dot" });
+  return /* @__PURE__ */ jsx31(StatusDot, { bot, className: "gbo-run-dot" });
 }
 
 // src/ui/UnreadPill.tsx
-import * as React29 from "react";
+import * as React30 from "react";
 
 // src/core/unreadPill.js
 var IN_VIEW_RATIO = 0.5;
@@ -64373,7 +64828,7 @@ function scrollTopFor2(rect, view, scrollTop) {
 }
 
 // src/ui/UnreadPill.tsx
-import { Fragment as Fragment17, jsx as jsx31, jsxs as jsxs28 } from "react/jsx-runtime";
+import { Fragment as Fragment17, jsx as jsx32, jsxs as jsxs29 } from "react/jsx-runtime";
 var ITEM_SELECTOR = ".gbo-row-wrap, .gbo-pin-wrap";
 var ITEM_BUTTON = "button.gbo-row, button.gbo-pin";
 function touchesMembership(record) {
@@ -64396,9 +64851,9 @@ function movesRows(record) {
   return false;
 }
 function useUnreadPill(scrollerRef) {
-  const [sides, setSides] = React29.useState({ up: false, down: false });
-  const jumpRef = React29.useRef(null);
-  React29.useEffect(() => {
+  const [sides, setSides] = React30.useState({ up: false, down: false });
+  const jumpRef = React30.useRef(null);
+  React30.useEffect(() => {
     const scroller = scrollerRef.current;
     const IO = globalThis.IntersectionObserver;
     const MO = globalThis.MutationObserver;
@@ -64533,27 +64988,27 @@ function useUnreadPill(scrollerRef) {
       scroller.removeEventListener("scroll", onScroll);
     };
   }, [scrollerRef]);
-  const jump = React29.useCallback((direction) => jumpRef.current?.(direction), []);
+  const jump = React30.useCallback((direction) => jumpRef.current?.(direction), []);
   return { sides, jump };
 }
 function UnreadPills({ sides, jump }) {
-  return /* @__PURE__ */ jsxs28(Fragment17, { children: [
-    sides.up ? /* @__PURE__ */ jsxs28("button", { type: "button", className: "gbo-unread-pill is-up", "aria-label": "More unreads above", onClick: () => jump("up"), children: [
-      /* @__PURE__ */ jsx31(IconArrowUp, {}),
+  return /* @__PURE__ */ jsxs29(Fragment17, { children: [
+    sides.up ? /* @__PURE__ */ jsxs29("button", { type: "button", className: "gbo-unread-pill is-up", "aria-label": "More unreads above", onClick: () => jump("up"), children: [
+      /* @__PURE__ */ jsx32(IconArrowUp, {}),
       "More unreads"
     ] }) : null,
-    sides.down ? /* @__PURE__ */ jsxs28("button", { type: "button", className: "gbo-unread-pill is-down", "aria-label": "More unreads below", onClick: () => jump("down"), children: [
-      /* @__PURE__ */ jsx31("span", { className: "gbo-unread-pill-down", "aria-hidden": "true", children: /* @__PURE__ */ jsx31(IconArrowUp, {}) }),
+    sides.down ? /* @__PURE__ */ jsxs29("button", { type: "button", className: "gbo-unread-pill is-down", "aria-label": "More unreads below", onClick: () => jump("down"), children: [
+      /* @__PURE__ */ jsx32("span", { className: "gbo-unread-pill-down", "aria-hidden": "true", children: /* @__PURE__ */ jsx32(IconArrowUp, {}) }),
       "More unreads"
     ] }) : null
   ] });
 }
 
 // src/ui/Roster.tsx
-import { Fragment as Fragment19, jsx as jsx32, jsxs as jsxs29 } from "react/jsx-runtime";
+import { Fragment as Fragment19, jsx as jsx33, jsxs as jsxs30 } from "react/jsx-runtime";
 function useNow(ms = 3e4) {
-  const [now, setNow] = React30.useState(() => Date.now());
-  React30.useEffect(() => {
+  const [now, setNow] = React31.useState(() => Date.now());
+  React31.useEffect(() => {
     const id = setInterval(() => setNow(Date.now()), ms);
     return () => clearInterval(id);
   }, [ms]);
@@ -64568,8 +65023,8 @@ function BotRow({ bot, selected, working, livePreview, now, hidden = false }) {
   const age = at ? shortAge(at, now) : "";
   const attention = attentionFor(bot);
   const entries = botMenuEntries(bot);
-  return /* @__PURE__ */ jsxs29("div", { className: "gbo-row-wrap", children: [
-    /* @__PURE__ */ jsx32(ContextMenuFor, { entries, children: /* @__PURE__ */ jsxs29(
+  return /* @__PURE__ */ jsxs30("div", { className: "gbo-row-wrap", children: [
+    /* @__PURE__ */ jsx33(ContextMenuFor, { entries, children: /* @__PURE__ */ jsxs30(
       "button",
       {
         type: "button",
@@ -64579,32 +65034,32 @@ function BotRow({ bot, selected, working, livePreview, now, hidden = false }) {
         onClick: () => selectBot(bot),
         onPointerEnter: () => warmBot(bot),
         children: [
-          /* @__PURE__ */ jsxs29("span", { className: "bot-row__avatar gbo-row-face", children: [
-            /* @__PURE__ */ jsx32(BotAvatar, { shapeKey: rowKey(bot), name: bot.name, meta, size: 40, working }),
-            /* @__PURE__ */ jsx32(RunningDot, { bot })
+          /* @__PURE__ */ jsxs30("span", { className: "bot-row__avatar gbo-row-face", children: [
+            /* @__PURE__ */ jsx33(BotAvatar, { shapeKey: rowKey(bot), name: bot.name, meta, size: 40, working }),
+            /* @__PURE__ */ jsx33(RunningDot, { bot })
           ] }),
-          /* @__PURE__ */ jsxs29("span", { className: "bot-row__text gbo-row-main", children: [
-            /* @__PURE__ */ jsxs29("span", { className: "gbo-row-line", children: [
-              /* @__PURE__ */ jsx32("span", { className: "bot-row__name gbo-row-name", children: name }),
-              meta?.pinned ? /* @__PURE__ */ jsx32(IconPin, {}) : null,
-              hidden ? /* @__PURE__ */ jsx32("span", { className: "gbo-row-flag", title: "Hidden from the roster", children: /* @__PURE__ */ jsx32(IconEyeOff, {}) }) : null,
-              attention ? /* @__PURE__ */ jsx32("span", { className: "gbo-attn", role: "img", "aria-label": "needs attention", title: botAttentionHint(attention.reason), children: /* @__PURE__ */ jsx32(IconWarn, {}) }) : null
+          /* @__PURE__ */ jsxs30("span", { className: "bot-row__text gbo-row-main", children: [
+            /* @__PURE__ */ jsxs30("span", { className: "gbo-row-line", children: [
+              /* @__PURE__ */ jsx33("span", { className: "bot-row__name gbo-row-name", children: name }),
+              meta?.pinned ? /* @__PURE__ */ jsx33(IconPin, {}) : null,
+              hidden ? /* @__PURE__ */ jsx33("span", { className: "gbo-row-flag", title: "Hidden from the roster", children: /* @__PURE__ */ jsx33(IconEyeOff, {}) }) : null,
+              attention ? /* @__PURE__ */ jsx33("span", { className: "gbo-attn", role: "img", "aria-label": "needs attention", title: botAttentionHint(attention.reason), children: /* @__PURE__ */ jsx33(IconWarn, {}) }) : null
             ] }),
-            /* @__PURE__ */ jsx32("span", { className: `bot-row__preview gbo-row-preview${working ? " is-working" : ""}`, children: line })
+            /* @__PURE__ */ jsx33("span", { className: `bot-row__preview gbo-row-preview${working ? " is-working" : ""}`, children: line })
           ] }),
-          /* @__PURE__ */ jsx32(UnreadDot, { bot })
+          /* @__PURE__ */ jsx33(UnreadDot, { bot })
         ]
       }
     ) }),
-    /* @__PURE__ */ jsx32(MenuButton, { entries, label: `Actions for ${name}`, className: "icon-btn gbo-row-more" })
+    /* @__PURE__ */ jsx33(MenuButton, { entries, label: `Actions for ${name}`, className: "icon-btn gbo-row-more" })
   ] });
 }
 function SectionNameField({ initial = "", label, onCommit, onCancel }) {
-  const [value, setValue] = React30.useState(initial);
-  const ref = React30.useRef(null);
-  const done = React30.useRef(false);
-  const mountedAt = React30.useRef(Date.now());
-  React30.useEffect(() => {
+  const [value, setValue] = React31.useState(initial);
+  const ref = React31.useRef(null);
+  const done = React31.useRef(false);
+  const mountedAt = React31.useRef(Date.now());
+  React31.useEffect(() => {
     const focus = () => {
       if (done.current) return;
       ref.current?.focus();
@@ -64621,7 +65076,7 @@ function SectionNameField({ initial = "", label, onCommit, onCancel }) {
     if (save && name) onCommit(name);
     else onCancel();
   };
-  return /* @__PURE__ */ jsx32("div", { className: "gbo-section-edit", children: /* @__PURE__ */ jsx32(
+  return /* @__PURE__ */ jsx33("div", { className: "gbo-section-edit", children: /* @__PURE__ */ jsx33(
     "input",
     {
       ref,
@@ -64655,7 +65110,7 @@ function PinnedBot({ bot, size, selected, working }) {
   const meta = metaFor(bot);
   const name = displayName(bot, meta);
   const dim = sourceUnreachable(bot);
-  return /* @__PURE__ */ jsx32("div", { className: "gbo-pin-wrap", children: /* @__PURE__ */ jsx32(ContextMenuFor, { entries: botMenuEntries(bot), children: /* @__PURE__ */ jsxs29(
+  return /* @__PURE__ */ jsx33("div", { className: "gbo-pin-wrap", children: /* @__PURE__ */ jsx33(ContextMenuFor, { entries: botMenuEntries(bot), children: /* @__PURE__ */ jsxs30(
     "button",
     {
       type: "button",
@@ -64665,18 +65120,18 @@ function PinnedBot({ bot, size, selected, working }) {
       onClick: () => selectBot(bot),
       onPointerEnter: () => warmBot(bot),
       children: [
-        /* @__PURE__ */ jsxs29("span", { className: "pinned__avatar gbo-row-face gbo-pin-face", children: [
-          /* @__PURE__ */ jsx32(BotAvatar, { shapeKey: rowKey(bot), name: bot.name, meta, size, working }),
-          /* @__PURE__ */ jsx32(RunningDot, { bot }),
-          /* @__PURE__ */ jsx32(UnreadDot, { bot })
+        /* @__PURE__ */ jsxs30("span", { className: "pinned__avatar gbo-row-face gbo-pin-face", children: [
+          /* @__PURE__ */ jsx33(BotAvatar, { shapeKey: rowKey(bot), name: bot.name, meta, size, working }),
+          /* @__PURE__ */ jsx33(RunningDot, { bot }),
+          /* @__PURE__ */ jsx33(UnreadDot, { bot })
         ] }),
-        /* @__PURE__ */ jsx32("span", { className: "pinned__label gbo-pin-name", children: name })
+        /* @__PURE__ */ jsx33("span", { className: "pinned__label gbo-pin-name", children: name })
       ]
     }
   ) }) });
 }
 function useRosterShown(ref) {
-  React30.useEffect(() => {
+  React31.useEffect(() => {
     app.rosterShown.set(true);
     const el = ref.current;
     const RO = globalThis.ResizeObserver;
@@ -64693,7 +65148,7 @@ function useRosterShown(ref) {
 }
 var NAV_KEYS = /* @__PURE__ */ new Set(["Tab", "ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight", "Home", "End"]);
 function usePointerMode(ref) {
-  React30.useEffect(() => {
+  React31.useEffect(() => {
     const el = ref.current;
     const doc = el?.ownerDocument;
     if (!el || !doc) return;
@@ -64726,11 +65181,11 @@ function RosterPane() {
   const sectionEdit = useStore(roster2.sectionEdit);
   const sectionDelete = useStore(roster2.sectionDelete);
   const person = footerPerson(useStore(app.userName));
-  React30.useEffect(() => loadUserName(), []);
-  const [searching, setSearching] = React30.useState(false);
+  React31.useEffect(() => loadUserName(), []);
+  const [searching, setSearching] = React31.useState(false);
   const now = useNow();
-  const rootRef = React30.useRef(null);
-  const scrollRef = React30.useRef(null);
+  const rootRef = React31.useRef(null);
+  const scrollRef = React31.useRef(null);
   const unreadPill = useUnreadPill(scrollRef);
   useRosterShown(rootRef);
   usePointerMode(rootRef);
@@ -64745,7 +65200,7 @@ function RosterPane() {
   const hiddenListed = pinned ? withoutPinned(view.hidden, pinned, rowKey) : view.hidden;
   const list = buildSections(listed, { metaFor, sections: ownSections, query: "", keepEmpty: !view.hasConstraint });
   const ownCount = list.filter((section) => section.own).length;
-  const newSectionField = sectionEdit?.kind === "new" ? /* @__PURE__ */ jsx32(
+  const newSectionField = sectionEdit?.kind === "new" ? /* @__PURE__ */ jsx33(
     SectionNameField,
     {
       label: "New section name",
@@ -64770,7 +65225,7 @@ function RosterPane() {
   const chatKey = chat ? rowKey(chat.bot) : "";
   const row = (bot, hidden = false) => {
     const key = rowKey(bot);
-    return /* @__PURE__ */ jsx32(
+    return /* @__PURE__ */ jsx33(
       BotRow,
       {
         bot,
@@ -64784,12 +65239,12 @@ function RosterPane() {
     );
   };
   const showSearchBox = searching || Boolean(query) || Boolean(view.showFilters && view.activeFilterCount);
-  return /* @__PURE__ */ jsxs29("div", { "data-gbo-root": "", className: "sidebar gbo-roster", ref: rootRef, children: [
-    /* @__PURE__ */ jsxs29("div", { className: "sidebar__titlebar gbo-roster-top", children: [
-      /* @__PURE__ */ jsx32("h2", { className: "gbo-roster-title", children: "Bots" }),
-      /* @__PURE__ */ jsxs29("div", { className: "sidebar__controls", children: [
-        canToggleSidebar() ? /* @__PURE__ */ jsx32("button", { type: "button", className: "icon-btn icon-btn--plain", title: "Hide sidebar (⌘B)", "aria-label": "Hide sidebar", onClick: () => void toggleSidebar(), children: /* @__PURE__ */ jsx32(IconSidebar, {}) }) : null,
-        /* @__PURE__ */ jsx32(
+  return /* @__PURE__ */ jsxs30("div", { "data-gbo-root": "", className: "sidebar gbo-roster", ref: rootRef, children: [
+    /* @__PURE__ */ jsxs30("div", { className: "sidebar__titlebar gbo-roster-top", children: [
+      /* @__PURE__ */ jsx33("h2", { className: "gbo-roster-title", children: "Bots" }),
+      /* @__PURE__ */ jsxs30("div", { className: "sidebar__controls", children: [
+        canToggleSidebar() ? /* @__PURE__ */ jsx33("button", { type: "button", className: "icon-btn icon-btn--plain", title: "Hide sidebar (⌘B)", "aria-label": "Hide sidebar", onClick: () => void toggleSidebar(), children: /* @__PURE__ */ jsx33(IconSidebar, {}) }) : null,
+        /* @__PURE__ */ jsx33(
           "button",
           {
             type: "button",
@@ -64801,15 +65256,15 @@ function RosterPane() {
               setSearching((v) => !v);
               if (showSearchBox) app.query.set("");
             },
-            children: /* @__PURE__ */ jsx32(IconSearch, {})
+            children: /* @__PURE__ */ jsx33(IconSearch, {})
           }
         ),
-        /* @__PURE__ */ jsx32(MenuButton, { entries: newMenuEntries(), label: "New bot or group", className: "icon-btn", children: /* @__PURE__ */ jsx32(IconPlus, {}) })
+        /* @__PURE__ */ jsx33(MenuButton, { entries: newMenuEntries(), label: "New bot or group", className: "icon-btn", children: /* @__PURE__ */ jsx33(IconPlus, {}) })
       ] })
     ] }),
-    showSearchBox ? /* @__PURE__ */ jsx32("div", { className: "gbo-search-row", children: /* @__PURE__ */ jsxs29("label", { className: "text-input gbo-search", children: [
-      /* @__PURE__ */ jsx32(IconSearch, {}),
-      /* @__PURE__ */ jsx32(
+    showSearchBox ? /* @__PURE__ */ jsx33("div", { className: "gbo-search-row", children: /* @__PURE__ */ jsxs30("label", { className: "text-input gbo-search", children: [
+      /* @__PURE__ */ jsx33(IconSearch, {}),
+      /* @__PURE__ */ jsx33(
         "input",
         {
           autoFocus: searching,
@@ -64824,56 +65279,56 @@ function RosterPane() {
           }
         }
       ),
-      view.showFilters ? /* @__PURE__ */ jsxs29("span", { className: "gbo-search-filter", children: [
-        /* @__PURE__ */ jsx32(
+      view.showFilters ? /* @__PURE__ */ jsxs30("span", { className: "gbo-search-filter", children: [
+        /* @__PURE__ */ jsx33(
           MenuButton,
           {
             entries: filterMenuEntries(view, groupCount),
             label: view.activeFilterCount ? `Filter roster, ${view.activeFilterCount} active` : "Filter roster",
             className: `icon-btn icon-btn--plain${view.activeFilterCount ? " has-filters" : ""}`,
-            children: /* @__PURE__ */ jsx32(IconFilter, {})
+            children: /* @__PURE__ */ jsx33(IconFilter, {})
           }
         ),
-        view.activeFilterCount ? /* @__PURE__ */ jsx32("span", { className: "gbo-filter-count", children: view.activeFilterCount }) : null
+        view.activeFilterCount ? /* @__PURE__ */ jsx33("span", { className: "gbo-filter-count", children: view.activeFilterCount }) : null
       ] }) : null
     ] }) }) : null,
-    unreachable2.length ? /* @__PURE__ */ jsxs29("div", { className: "gbo-source-retry", role: "status", children: [
-      /* @__PURE__ */ jsx32(IconWarn, {}),
-      /* @__PURE__ */ jsx32("span", { children: unreachable2.length === 1 ? `${unreachable2[0].label || unreachable2[0].connectionId} is not reachable` : `${unreachable2.length} connections are not reachable` }),
-      /* @__PURE__ */ jsx32("button", { type: "button", className: "gbo-link-btn", disabled: retrying, onClick: () => void retrySources(), children: retrying ? "Retrying…" : "Retry" })
+    unreachable2.length ? /* @__PURE__ */ jsxs30("div", { className: "gbo-source-retry", role: "status", children: [
+      /* @__PURE__ */ jsx33(IconWarn, {}),
+      /* @__PURE__ */ jsx33("span", { children: unreachable2.length === 1 ? `${unreachable2[0].label || unreachable2[0].connectionId} is not reachable` : `${unreachable2.length} connections are not reachable` }),
+      /* @__PURE__ */ jsx33("button", { type: "button", className: "gbo-link-btn", disabled: retrying, onClick: () => void retrySources(), children: retrying ? "Retrying…" : "Retry" })
     ] }) : null,
-    /* @__PURE__ */ jsxs29(
+    /* @__PURE__ */ jsxs30(
       OverlayScroll,
       {
         wrapClassName: "gbo-roster-scroll",
         className: "sidebar__scroll gbo-roster-list",
         role: "list",
         scrollRef,
-        before: /* @__PURE__ */ jsx32(UnreadPills, { sides: unreadPill.sides, jump: unreadPill.jump }),
+        before: /* @__PURE__ */ jsx33(UnreadPills, { sides: unreadPill.sides, jump: unreadPill.jump }),
         children: [
-          pinned?.shown.length ? /* @__PURE__ */ jsx32("div", { className: `pinned gbo-pins is-${pinned.shown.length}`, role: "group", "aria-label": "Pinned bots", children: pinned.shown.map((bot) => {
+          pinned?.shown.length ? /* @__PURE__ */ jsx33("div", { className: `pinned gbo-pins is-${pinned.shown.length}`, role: "group", "aria-label": "Pinned bots", children: pinned.shown.map((bot) => {
             const key = rowKey(bot);
-            return /* @__PURE__ */ jsx32(PinnedBot, { bot, size: PIN_AVATAR[pinned.shown.length - 1], selected: key === selectedKey, working: key === workingKey }, key);
+            return /* @__PURE__ */ jsx33(PinnedBot, { bot, size: PIN_AVATAR[pinned.shown.length - 1], selected: key === selectedKey, working: key === workingKey }, key);
           }) }) : null,
-          roster.rows.length === 0 ? /* @__PURE__ */ jsx32("div", { className: "gbo-roster-empty", children: roster.origin === "none" && !roster.error ? "Loading bots…" : roster.error ? /* @__PURE__ */ jsxs29("div", { className: "gbo-empty-card", children: [
-            /* @__PURE__ */ jsxs29("span", { children: [
+          roster.rows.length === 0 ? /* @__PURE__ */ jsx33("div", { className: "gbo-roster-empty", children: roster.origin === "none" && !roster.error ? "Loading bots…" : roster.error ? /* @__PURE__ */ jsxs30("div", { className: "gbo-empty-card", children: [
+            /* @__PURE__ */ jsxs30("span", { children: [
               "Could not load bots: ",
               roster.error
             ] }),
-            /* @__PURE__ */ jsxs29("button", { type: "button", className: "gbo-btn is-small", disabled: retrying, onClick: () => void retrySources(), children: [
-              /* @__PURE__ */ jsx32(IconRefresh, {}),
+            /* @__PURE__ */ jsxs30("button", { type: "button", className: "gbo-btn is-small", disabled: retrying, onClick: () => void retrySources(), children: [
+              /* @__PURE__ */ jsx33(IconRefresh, {}),
               retrying ? "Retrying…" : "Retry now"
             ] })
-          ] }) : "No bots yet." }) : view.allHidden && !hiddenExpanded ? /* @__PURE__ */ jsxs29("div", { className: "gbo-empty-card", children: [
-            /* @__PURE__ */ jsx32("strong", { children: "All bots are hidden" }),
-            /* @__PURE__ */ jsx32("span", { children: "Hidden bots keep working; they are just not listed." }),
-            /* @__PURE__ */ jsx32("button", { type: "button", className: "gbo-btn is-small", onClick: () => roster2.hiddenExpanded.set(true), children: "Show hidden" })
-          ] }) : list.length === 0 && hiddenListed.length === 0 && !pinned?.shown.length ? filters.kind === "groups" ? null : /* @__PURE__ */ jsx32("div", { className: "gbo-roster-empty", role: "status", children: query ? `No bot matches “${query}”.` : "No bot matches these filters." }) : /* @__PURE__ */ jsxs29(Fragment19, { children: [
+          ] }) : "No bots yet." }) : view.allHidden && !hiddenExpanded ? /* @__PURE__ */ jsxs30("div", { className: "gbo-empty-card", children: [
+            /* @__PURE__ */ jsx33("strong", { children: "All bots are hidden" }),
+            /* @__PURE__ */ jsx33("span", { children: "Hidden bots keep working; they are just not listed." }),
+            /* @__PURE__ */ jsx33("button", { type: "button", className: "gbo-btn is-small", onClick: () => roster2.hiddenExpanded.set(true), children: "Show hidden" })
+          ] }) : list.length === 0 && hiddenListed.length === 0 && !pinned?.shown.length ? filters.kind === "groups" ? null : /* @__PURE__ */ jsx33("div", { className: "gbo-roster-empty", role: "status", children: query ? `No bot matches “${query}”.` : "No bot matches these filters." }) : /* @__PURE__ */ jsxs30(Fragment19, { children: [
             ownCount === 0 ? newSectionField : null,
             list.map((section, index) => {
               const isCollapsed = section.own ? section.collapsed : collapsed.includes(section.name);
               const renaming = section.own && sectionEdit?.kind === "rename" && sectionEdit.id === section.id;
-              const head = renaming ? /* @__PURE__ */ jsx32(
+              const head = renaming ? /* @__PURE__ */ jsx33(
                 SectionNameField,
                 {
                   initial: section.name,
@@ -64884,7 +65339,7 @@ function RosterPane() {
                   },
                   onCancel: () => roster2.sectionEdit.set(null)
                 }
-              ) : section.own || list.length > 1 || section.name !== "Unassigned" ? /* @__PURE__ */ jsx32(ContextMenuFor, { entries: sectionMenuEntries(section), children: /* @__PURE__ */ jsxs29(
+              ) : section.own || list.length > 1 || section.name !== "Unassigned" ? /* @__PURE__ */ jsx33(ContextMenuFor, { entries: sectionMenuEntries(section), children: /* @__PURE__ */ jsxs30(
                 "button",
                 {
                   type: "button",
@@ -64892,22 +65347,22 @@ function RosterPane() {
                   "aria-expanded": !isCollapsed,
                   onClick: () => section.own ? toggleOwnSection(section.id) : toggleSection(section.name),
                   children: [
-                    /* @__PURE__ */ jsx32(IconChevronDown, {}),
+                    /* @__PURE__ */ jsx33(IconChevronDown, {}),
                     section.name,
-                    /* @__PURE__ */ jsx32("span", { className: "gbo-count", children: section.bots.length })
+                    /* @__PURE__ */ jsx33("span", { className: "gbo-count", children: section.bots.length })
                   ]
                 }
               ) }) : null;
-              return /* @__PURE__ */ jsxs29(React30.Fragment, { children: [
-                /* @__PURE__ */ jsxs29("div", { role: "group", "aria-label": section.name, className: "bot-list", children: [
+              return /* @__PURE__ */ jsxs30(React31.Fragment, { children: [
+                /* @__PURE__ */ jsxs30("div", { role: "group", "aria-label": section.name, className: "bot-list", children: [
                   head,
                   isCollapsed ? null : section.bots.map((bot) => row(bot))
                 ] }),
                 section.own && index === ownCount - 1 ? newSectionField : null
               ] }, section.own ? `own:${section.id}` : `default:${section.name}`);
             }),
-            view.showHiddenSection ? /* @__PURE__ */ jsxs29("div", { role: "group", "aria-label": "Hidden", className: "bot-list gbo-hidden-head", children: [
-              /* @__PURE__ */ jsxs29(
+            view.showHiddenSection ? /* @__PURE__ */ jsxs30("div", { role: "group", "aria-label": "Hidden", className: "bot-list gbo-hidden-head", children: [
+              /* @__PURE__ */ jsxs30(
                 "button",
                 {
                   type: "button",
@@ -64916,29 +65371,29 @@ function RosterPane() {
                   disabled: view.hasConstraint,
                   onClick: () => roster2.hiddenExpanded.set(!hiddenExpanded),
                   children: [
-                    /* @__PURE__ */ jsx32(IconChevronDown, {}),
+                    /* @__PURE__ */ jsx33(IconChevronDown, {}),
                     "Hidden",
-                    /* @__PURE__ */ jsx32("span", { className: "gbo-count", children: view.hasConstraint ? view.hidden.length : view.hiddenCount })
+                    /* @__PURE__ */ jsx33("span", { className: "gbo-count", children: view.hasConstraint ? view.hidden.length : view.hiddenCount })
                   ]
                 }
               ),
-              view.showHiddenRows ? hiddenListed.length ? hiddenListed.map((bot) => row(bot, true)) : /* @__PURE__ */ jsx32("div", { className: "gbo-roster-empty", children: "No hidden bot matches." }) : null
+              view.showHiddenRows ? hiddenListed.length ? hiddenListed.map((bot) => row(bot, true)) : /* @__PURE__ */ jsx33("div", { className: "gbo-roster-empty", children: "No hidden bot matches." }) : null
             ] }) : null
           ] }),
-          showGroups ? /* @__PURE__ */ jsx32(RoomsSection, { query }) : null
+          showGroups ? /* @__PURE__ */ jsx33(RoomsSection, { query }) : null
         ]
       }
     ),
-    /* @__PURE__ */ jsxs29("div", { className: "sidebar__footer gbo-roster-foot", title: roster.rows.length ? `${roster.rows.length} bots` : void 0, children: [
-      /* @__PURE__ */ jsx32("div", { className: "sidebar__fade" }),
-      /* @__PURE__ */ jsx32("div", { className: "account", children: /* @__PURE__ */ jsxs29("span", { className: "account__btn", children: [
-        /* @__PURE__ */ jsx32("span", { className: "account__initials gbo-user-dot", "aria-hidden": "true", children: person.initials }),
-        person.known ? /* @__PURE__ */ jsx32("span", { className: "account__name gbo-user-name", children: person.name }) : null
+    /* @__PURE__ */ jsxs30("div", { className: "sidebar__footer gbo-roster-foot", title: roster.rows.length ? `${roster.rows.length} bots` : void 0, children: [
+      /* @__PURE__ */ jsx33("div", { className: "sidebar__fade" }),
+      /* @__PURE__ */ jsx33("div", { className: "account", children: /* @__PURE__ */ jsxs30("span", { className: "account__btn", children: [
+        /* @__PURE__ */ jsx33("span", { className: "account__initials gbo-user-dot", "aria-hidden": "true", children: person.initials }),
+        person.known ? /* @__PURE__ */ jsx33("span", { className: "account__name gbo-user-name", children: person.name }) : null
       ] }) }),
-      canOpenSettings() ? /* @__PURE__ */ jsx32("button", { type: "button", className: "icon-btn gbo-foot-btn", title: "Hermes settings", "aria-label": "Open Hermes settings", onClick: () => void openSettings(), children: /* @__PURE__ */ jsx32(IconSettings, {}) }) : null
+      canOpenSettings() ? /* @__PURE__ */ jsx33("button", { type: "button", className: "icon-btn gbo-foot-btn", title: "Hermes settings", "aria-label": "Open Hermes settings", onClick: () => void openSettings(), children: /* @__PURE__ */ jsx33(IconSettings, {}) }) : null
     ] }),
-    /* @__PURE__ */ jsx32(RosterDialogs, {}),
-    /* @__PURE__ */ jsx32(
+    /* @__PURE__ */ jsx33(RosterDialogs, {}),
+    /* @__PURE__ */ jsx33(
       Confirm,
       {
         open: Boolean(sectionDelete),
@@ -65095,10 +65550,10 @@ function contractNotice(result) {
 }
 
 // src/ui/UsageMeter.tsx
-import { jsx as jsx33, jsxs as jsxs30 } from "react/jsx-runtime";
+import { jsx as jsx34, jsxs as jsxs31 } from "react/jsx-runtime";
 function Bar2({ percent }) {
   if (percent === null) return null;
-  return /* @__PURE__ */ jsx33("span", { className: `gbo-meter-bar${percent >= 80 ? " is-high" : ""}`, role: "meter", "aria-valuemin": 0, "aria-valuemax": 100, "aria-valuenow": percent, "aria-label": "Context used", children: /* @__PURE__ */ jsx33("span", { style: { width: `${percent}%` } }) });
+  return /* @__PURE__ */ jsx34("span", { className: `gbo-meter-bar${percent >= 80 ? " is-high" : ""}`, role: "meter", "aria-valuemin": 0, "aria-valuemax": 100, "aria-valuenow": percent, "aria-label": "Context used", children: /* @__PURE__ */ jsx34("span", { style: { width: `${percent}%` } }) });
 }
 function UsageStatusChip() {
   const u = useStore(roster2.usage);
@@ -65106,10 +65561,10 @@ function UsageStatusChip() {
   const label = usageContextLabel(u.usage);
   if (!enabled || !u.runtimeId || !label) return null;
   const cost = costLabel(u.usage);
-  return /* @__PURE__ */ jsxs30("span", { "data-gbo-root": "", className: "gbo-status-meter", style: { height: "auto", width: "auto" }, title: "Open Bot Chat: context used", children: [
-    /* @__PURE__ */ jsx33(Bar2, { percent: contextPercent(u.usage) }),
-    /* @__PURE__ */ jsx33("span", { children: label }),
-    cost ? /* @__PURE__ */ jsxs30("span", { children: [
+  return /* @__PURE__ */ jsxs31("span", { "data-gbo-root": "", className: "gbo-status-meter", style: { height: "auto", width: "auto" }, title: "Open Bot Chat: context used", children: [
+    /* @__PURE__ */ jsx34(Bar2, { percent: contextPercent(u.usage) }),
+    /* @__PURE__ */ jsx34("span", { children: label }),
+    cost ? /* @__PURE__ */ jsxs31("span", { children: [
       "· ",
       cost
     ] }) : null
@@ -65179,7 +65634,7 @@ function unwireParity() {
 }
 
 // src/index.tsx
-import { jsx as jsx34 } from "react/jsx-runtime";
+import { jsx as jsx35 } from "react/jsx-runtime";
 var contractEvents = createEventLog();
 var NOTICE_FLAG = "__grokbotOverrideContractNoticed";
 var CONTRACT_PROBE_MS = 8e3;
@@ -65265,13 +65720,13 @@ var index_default = {
   description: 'A chat-app Bot Mode screen (roster, Bot Chat, profile panel) on the same chats and gateway as Hermes Bot Mode. Command palette (⌘K / Ctrl+K): "Grokbot Override: toggle" switches back to stock Bot Mode instantly.',
   register(ctx) {
     setRenderers({
-      roster: () => /* @__PURE__ */ jsx34(OverrideBoundary, { area: "roster", children: /* @__PURE__ */ jsx34(RosterPane, {}) }),
-      workspace: () => /* @__PURE__ */ jsx34(OverrideBoundary, { area: "chat", children: /* @__PURE__ */ jsx34(ChatWorkspace, {}) }),
+      roster: () => /* @__PURE__ */ jsx35(OverrideBoundary, { area: "roster", children: /* @__PURE__ */ jsx35(RosterPane, {}) }),
+      workspace: () => /* @__PURE__ */ jsx35(OverrideBoundary, { area: "chat", children: /* @__PURE__ */ jsx35(ChatWorkspace, {}) }),
       tab: (slot) => {
         trackChatSlot(slot);
-        return /* @__PURE__ */ jsx34(OverrideBoundary, { area: "chat", children: /* @__PURE__ */ jsx34(ChatWorkspace, { slot }) });
+        return /* @__PURE__ */ jsx35(OverrideBoundary, { area: "chat", children: /* @__PURE__ */ jsx35(ChatWorkspace, { slot }) });
       },
-      room: (slot) => /* @__PURE__ */ jsx34(OverrideBoundary, { area: "room", children: /* @__PURE__ */ jsx34(RoomWorkspace, { slot }) })
+      room: (slot) => /* @__PURE__ */ jsx35(OverrideBoundary, { area: "room", children: /* @__PURE__ */ jsx35(RoomWorkspace, { slot }) })
     });
     ctx.registerMany([
       {
@@ -65364,7 +65819,7 @@ var index_default = {
         id: "usage-meter",
         area: sdk.STATUSBAR_AREAS?.right ?? "statusBar.right",
         order: 90,
-        render: () => /* @__PURE__ */ jsx34(OverrideBoundary, { area: "usage", compact: true, children: /* @__PURE__ */ jsx34(UsageStatusChip, {}) })
+        render: () => /* @__PURE__ */ jsx35(OverrideBoundary, { area: "usage", compact: true, children: /* @__PURE__ */ jsx35(UsageStatusChip, {}) })
       },
       {
         id: "palette-self-check",

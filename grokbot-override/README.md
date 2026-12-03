@@ -105,6 +105,16 @@ go back to the override's tab or roster.
   "Not supported by this model"); **Default** removes the setting; one Save writes all four to the bot's own
   Hermes profile. The model lists load in the background, once per machine. The open chat's context and cost
   meter is in the status bar.
+- Under Model, a **Usage** card shows how much of each signed-in subscription is left on the bot's machine
+  (from Hermes's own usage numbers; click for every limit window and its reset time). When the bot's own
+  plan is used up or at 20% or less, it offers **Switch until reset**: pick another connected model,
+  confirm, and the bot moves to it; once the plan resets the override puts the original model back, but
+  only if the bot is still on the one it switched to. The switch back runs while Hermes Desktop is open
+  (checked every few minutes) or the next time it opens; **Switch back now** and **Keep** are on the card.
+  The model list in the sheet shows only providers this machine is signed in to.
+- With the kit's [today](../today/README.md) agent plugin on the bot, a **Today** card at the top of the
+  panel shows the bot's Today list (deadlines, events, emails, packages, tasks): tick done (Undo for a day),
+  dismiss, or open its link. Hidden for a bot without the plugin.
 - Replies are **formatted live while they stream**: bold, lists, headings, links, inline code and code blocks
   (with Copy) appear as the bot types, through the same renderer and the same bubble markup as a finished
   reply, so settled formatting does not jump when the reply completes. A half-typed `**`, link, table row,

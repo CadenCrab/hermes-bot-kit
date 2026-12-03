@@ -48,6 +48,7 @@ import { looksUnsupported } from '../core/outcomes.js'
 import { resetMarker, SEEN_KEY, seenFrom, stepMarker } from '../core/newMarker.js'
 import { createRoom, createRoomController, createRoomRequester, listRooms, ROOM_LIST_MS, roomRoute } from '../core/rooms.js'
 import { createBackgroundPolls, createIdleRotation } from '../core/backgroundPolls.js'
+import { checkSwitchBack, pendingSwitchKeys, SWITCH_BACK_MS } from './modelSwitch'
 import { CANONICAL_HYDRATION_TIMEOUT_MS, host, queryClient, readPluginStorage, sdk } from './sdk'
 // ── roster-side parity (R6 R9 R11-R13 R15 P3 P4 P6 C21 C25) ──
 import { effectiveMeta } from '../core/botMeta.js'
@@ -347,7 +348,7 @@ let unwatchComputer: null | (() => void) = null
 
 // ── storage ──────────────────────────────────────────────────────────────
 
-function storageGet<T>(key: string, fallback: T): T {
+export function storageGet<T>(key: string, fallback: T): T {
   try {
     const value = app.ctx?.storage?.get?.(key, fallback)
     return value === undefined ? fallback : value
@@ -356,7 +357,7 @@ function storageGet<T>(key: string, fallback: T): T {
   }
 }
 
-function storageSet(key: string, value: unknown) {
+export function storageSet(key: string, value: unknown) {
   try {
     app.ctx?.storage?.set?.(key, value)
   } catch {
@@ -657,6 +658,12 @@ function pumpPolls() {
   }
   for (const [chatLane, chats] of idleChatsByLane()) {
     after(polls.run(chatLane, 'idle', IDLE_REFRESH_MS, live => idleRotation.pass(chatLane, chats, live, isVisible)))
+  }
+  // "Switch until reset" (ui/modelSwitch.ts): put a bot's model back once
+  // its plan has reset.
+  for (const key of pendingSwitchKeys()) {
+    const bot = findBot(key)
+    if (bot) after(polls.run(botLane(bot), `switch-back:${key}`, SWITCH_BACK_MS, live => checkSwitchBack(key, live)))
   }
 }
 
